@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#DAD9D3">
+<title>Console · Chants du Diacre</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* Direction O · Console. L'appli comme un petit appareil qu'on tient en main : coque grise,
+   un écran à cristaux orange, de vraies touches à presser, un bouton rond pour la vitesse.
+   Tout se lit en capitales fines, comme une étiquette d'appareil. */
+:root {
+  --shell: #D5D7DA; --key: #F4F5F6; --ink: #1A1B1D; --mute: #4C4E52;
+  --lcd: #141412; --glow: #FF7A1A; --dim: #6B3A16; --hot: #D23B15;
+  --ease: cubic-bezier(.23, 1, .32, 1);
+}
+body { background: var(--shell); color: var(--ink); font: 600 15px/1.35 system-ui, -apple-system, sans-serif; }
+.mono { font-family: ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing: .02em; }
+.lab { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.pad { padding: 0 16px; }
+.status { margin: 0 -16px; }
+.brand { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+.brand b { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; }
+.brand i { width: 8px; height: 8px; border-radius: 50%; background: var(--hot); box-shadow: 0 0 0 3px rgba(232,70,30,.2); }
+
+/* Écran */
+.lcd { margin-top: 10px; background: var(--lcd); color: var(--glow); border-radius: 18px; padding: 16px; box-shadow: inset 0 2px 0 rgba(0,0,0,.4), 0 0 0 6px #C4C7CB; }
+.lcd .row { display: flex; justify-content: space-between; font-size: 12px; color: #C76A2A; }
+.lcd .big { font-size: 40px; line-height: 1.02; margin-top: 10px; font-weight: 700; }
+.lcd .big .lettrine { font-weight: 400; }
+.lcd p { margin-top: 16px; font-size: 14px; color: #E59A5F; }
+.lcd .meter { display: flex; gap: 3px; margin-top: 14px; align-items: flex-end; height: 34px; }
+.lcd .meter i { flex: 1; height: var(--h); background: var(--dim); border-radius: 1px; }
+.lcd .meter i.hit { background: var(--glow); }
+
+/* Touches */
+.keys { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.keyb { position: relative; height: 104px; border-radius: 18px; background: var(--key); padding: 12px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: inset 0 -4px 0 rgba(0,0,0,.08), 0 1px 0 rgba(255,255,255,.8), 0 6px 12px -8px rgba(0,0,0,.35); transition: transform .1s var(--ease), box-shadow .1s ease; }
+.keyb:active { transform: translateY(2px); box-shadow: inset 0 -1px 0 rgba(0,0,0,.08), 0 2px 4px -2px rgba(0,0,0,.3); }
+.keyb b { font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
+.keyb .led { position: absolute; right: 12px; top: 12px; width: 8px; height: 8px; border-radius: 50%; background: #BDBCB5; }
+.keyb .led.on { background: var(--glow); box-shadow: 0 0 8px var(--glow); }
+.keyb.hot { background: var(--hot); color: #fff; }
+.keyb.hot .lab { color: #fff; }
+.keyb.dark { background: var(--ink); color: #F2F1EC; }
+.keyb.dark .lab { color: #A9A8A1; }
+.strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 16px 0 120px; }
+.strip span { height: 56px; border-radius: 10px; background: #CBCED2; display: grid; place-items: center; text-align: center; font-size: 11px; color: var(--mute); line-height: 1.15; }
+.strip b { display: block; font-size: 17px; color: var(--ink); }
+.strip .now { background: var(--ink); color: #A9A8A1; }
+.strip .now b { color: var(--glow); }
+.strip .fe { background: var(--hot); color: #FFE0D6; }
+.strip .fe b { color: #fff; }
+
+/* Sélecteur du bas */
+.sel { position: fixed; left: 16px; right: 16px; bottom: 18px; z-index: 10; height: 66px; border-radius: 22px; background: #C4C7CB; padding: 6px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.sel a { border-radius: 16px; display: grid; place-items: center; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+.sel a[aria-current] { background: var(--key); color: var(--ink); box-shadow: 0 2px 4px -2px rgba(0,0,0,.3); }
+
+/* Liste sur écran */
+.lcdlist { list-style: none; margin: 12px 0 0; padding: 0; }
+.lcdlist li { display: flex; justify-content: space-between; padding: 7px 10px; border-radius: 6px; font-size: 16px; color: #E59A5F; }
+.lcdlist li.cur { background: var(--glow); color: var(--lcd); }
+.nav4 { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 10px; margin-top: 14px; }
+.nav4 button { height: 72px; border-radius: 18px; background: var(--key); font-weight: 800; font-size: 15px; box-shadow: inset 0 -4px 0 rgba(0,0,0,.08), 0 6px 12px -8px rgba(0,0,0,.35); transition: transform .1s var(--ease); }
+.nav4 button:active { transform: translateY(2px); }
+.nav4 .ok { background: var(--ink); color: #F2F1EC; }
+.hint { margin-top: 12px; text-align: center; }
+
+/* Lecture */
+.lyrl { margin-top: 12px; min-height: 64px; }
+.lyrl li { list-style: none; display: none; }
+.lyrl li.cur, .lyrl li:first-child:not(.done):not(.cur) { display: block; }
+.lyrl { padding: 0; }
+.lyrl b { font-size: 24px; color: var(--glow); font-weight: 700; display: block; }
+.lyrl small { font-size: 14px; color: #E59A5F; }
+.prog { height: 6px; background: var(--dim); border-radius: 3px; margin-top: 12px; overflow: hidden; }
+.prog i { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: var(--glow); }
+.transport { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 10px; margin-top: 16px; }
+.transport button, .transport span { height: 86px; border-radius: 20px; background: var(--key); display: grid; place-items: center; box-shadow: inset 0 -4px 0 rgba(0,0,0,.08), 0 6px 12px -8px rgba(0,0,0,.35); transition: transform .1s var(--ease); }
+.transport button:active { transform: translateY(2px); }
+.transport .go { background: var(--hot); color: #fff; }
+.transport .go .pause, .transport .go.playing .tri { display: none; }
+.transport .go.playing .pause { display: block; }
+.knobrow { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; margin-top: 18px; background: #CBCED2; border-radius: 20px; padding: 14px 16px; }
+.knob { width: 78px; height: 78px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FBFAF6, #D9D8D2 70%); box-shadow: 0 6px 12px -6px rgba(0,0,0,.45), inset 0 -3px 0 rgba(0,0,0,.08); position: relative; cursor: pointer; transition: transform .25s var(--ease); }
+.knob::after { content: ''; position: absolute; left: 50%; top: 8px; width: 4px; height: 18px; margin-left: -2px; border-radius: 2px; background: var(--hot); }
+.knobrow b { display: block; font-size: 26px; font-weight: 800; }
+</style>
+</head>
+<body>
+
+<section class="screen pad" id="s-accueil">
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <div class="brand"><b>Chants du Diacre</b><i aria-hidden="true"></i></div>
+  <div class="lcd mono">
+    <div class="row"><span>VEN 04.12</span><span>25 HATOUR</span></div>
+    <div class="big"><span class="sr-only">Encore debout, Marc ?</span><span aria-hidden="true">ENCORE DEBOUT, <span class="lettrine">M</span>ARC ?</span></div>
+    <p>JEÛNE DE LA NATIVITÉ · COURS ST ANTOINE</p>
+  </div>
+  <div class="keys">
+    <a class="keyb dark" href="#chant"><span class="lab">Reprendre</span><b>Doxologie</b><span class="led on"></span></a>
+    <a class="keyb" href="#chants"><span class="lab">Kiahk dans</span><b class="num">6 jours</b><span class="led"></span></a>
+    <a class="keyb" href="#chants"><span class="lab">Chants</span><b class="num">415</b><span class="led"></span></a>
+    <a class="keyb hot" href="#accueil"><span class="lab">Au cours</span><b>Présent</b></a>
+  </div>
+  <div class="strip mono" aria-label="La semaine">
+    <span class="now"><b>25</b>VEN</span><span><b>26</b>SAM</span><span><b>27</b>DIM</span><span><b>28</b>LUN</span><span><b>29</b>MAR</span><span><b>30</b>MER</span><span class="fe"><b>1</b>KIAHK</span>
+  </div>
+  <nav class="sel" aria-label="Navigation"><a href="#accueil" aria-current="page">Accueil</a><a href="#chants">Chants</a><a href="#accueil">Moi</a></nav>
+</section>
+
+<section class="screen pad" id="s-chants">
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <div class="brand"><b>Chants · périodes</b><i aria-hidden="true"></i></div>
+  <div class="lcd mono">
+    <div class="row"><span>415 CHANTS</span><span id="pos">1/8</span></div>
+    <ol class="lcdlist" id="list">
+      <li class="cur"><span>KIAHK  · 6 J</span><span>63</span></li>
+      <li><span>NATIVITÉ</span><span>16</span></li>
+      <li><span>NAYROUZ</span><span>17</span></li>
+      <li><span>CROIX</span><span>41</span></li>
+      <li><span>SEMAINE SAINTE</span><span>44</span></li>
+      <li><span>RÉSURRECTION</span><span>24</span></li>
+      <li><span>TASBEHA</span><span>46</span></li>
+      <li><span>MESSE</span><span>18</span></li>
+    </ol>
+  </div>
+  <div class="nav4">
+    <button id="up" aria-label="Monter"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" style="margin:auto"><path d="M6 15l6-6 6 6"/></svg></button>
+    <button id="down" aria-label="Descendre"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" style="margin:auto"><path d="M6 9l6 6 6-6"/></svg></button>
+    <button class="ok" onclick="location.hash='#chant'">OUVRIR</button>
+  </div>
+  <p class="hint lab">Les flèches déplacent la sélection</p>
+  <nav class="sel" aria-label="Navigation"><a href="#accueil">Accueil</a><a href="#chants" aria-current="page">Chants</a><a href="#accueil">Moi</a></nav>
+</section>
+
+<section class="screen pad" id="s-chant" data-player>
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <div class="brand"><a href="#chants" class="lab" style="color:var(--ink)">← Semaine sainte</a><i aria-hidden="true"></i></div>
+  <div class="lcd mono">
+    <div class="row"><span>LECTURE</span><span class="num"><span data-time>0:00</span> / 0:08</span></div>
+    <div class="big"><span class="sr-only">Agios</span><span aria-hidden="true"><span class="lettrine">A</span>GIOS</span></div>
+    <ol class="lyrl">
+      <li data-line><b>AGIOS O THEOS</b><small>Saint Dieu</small></li>
+      <li data-line><b>AGIOS ISCHYROS</b><small>Saint Fort</small></li>
+      <li data-line><b>AGIOS ATHANATOS</b><small>Saint Immortel</small></li>
+      <li data-line><b>O STAVROTHEIS DI IMAS</b><small>qui as été crucifié pour nous</small></li>
+      <li data-line><b>ELEISON IMAS</b><small>aie pitié de nous</small></li>
+    </ol>
+    <div class="meter" id="meter"></div>
+    <div class="prog"><i></i></div>
+  </div>
+  <div class="transport">
+    <button aria-label="Reculer de 10 secondes"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M11 6v12L2.5 12zM21 6v12l-8.5-6z"/></svg></button>
+    <button class="go" data-play aria-label="Écouter"><svg class="tri" width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="pause" width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+    <button aria-label="Boucle" class="lab" style="color:var(--ink)">BOUCLE</button>
+  </div>
+  <div class="knobrow">
+    <div class="knob" id="knob" role="button" tabindex="0" aria-label="Changer la vitesse"></div>
+    <div><span class="lab">Vitesse · tourne le bouton</span><b class="mono" id="speed">1,00×</b></div>
+  </div>
+</section>
+
+<script>
+(function () {
+  // Vumètre
+  var m = document.getElementById('meter'), s = 3, h = '';
+  for (var i = 0; i < 28; i++) { s = (s * 9301 + 49297) % 233280; h += '<i data-beat style="--h:' + (20 + Math.round(s / 233280 * 80)) + '%"></i>'; }
+  m.innerHTML = h;
+  // Sélection dans la liste
+  var items = document.querySelectorAll('#list li'), cur = 0, pos = document.getElementById('pos');
+  function sel(d) { items[cur].classList.remove('cur'); cur = (cur + d + items.length) % items.length; items[cur].classList.add('cur'); pos.textContent = (cur + 1) + '/' + items.length; }
+  document.getElementById('up').onclick = function () { sel(-1); };
+  document.getElementById('down').onclick = function () { sel(1); };
+  // Bouton rond de vitesse
+  var speeds = ['0,75×', '0,85×', '1,00×', '1,15×'], k = 2, knob = document.getElementById('knob'), out = document.getElementById('speed');
+  function turn() { k = (k + 1) % speeds.length; out.textContent = speeds[k]; knob.style.transform = 'rotate(' + ((k - 2) * 45) + 'deg)'; }
+  knob.addEventListener('click', turn);
+  knob.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); turn(); } });
+})();
+</script>
+<script src="screens.js"></script>
+</body>
+</html>

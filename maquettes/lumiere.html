@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
+<title>Lumière · Chants du Diacre</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* Direction M · Lumière. Le premium en clair : du blanc, de la feuille d'or, et une seule forme,
+   l'arche des niches d'icônes et des fenêtres d'église. Tout est centré, comme un iconostase :
+   l'icône dans son arche, le titre dessous, une seule action. */
+:root {
+  --paper: #FFFFFF; --stone: #F3F1EC; --ink: #16140F; --mute: #6B665C;
+  --leaf: #B08227; --leaf-2: #E3C77E; --lapis: #1E3A8A;
+  --ease: cubic-bezier(.23, 1, .32, 1);
+}
+body { background: var(--paper); color: var(--ink); font: 400 16px/1.45 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+.serif { font-family: 'Newsreader', Georgia, serif; font-weight: 400; letter-spacing: -.01em; }
+.press { transition: transform .18s var(--ease), opacity .18s ease; }
+.press:active { transform: scale(.98); opacity: .85; }
+.pad { padding: 0 24px; }
+.status { margin: 0 -24px; }
+.c { text-align: center; }
+.k { font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
+.leafk { color: #7E5C12; }
+
+/* L'arche */
+.arch { border-radius: 999px 999px 22px 22px; overflow: hidden; position: relative; background: var(--stone); }
+.arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+.gild { padding: 5px; border-radius: 999px 999px 26px 26px; background: linear-gradient(160deg, var(--leaf-2), var(--leaf) 45%, var(--leaf-2) 70%, var(--leaf)); }
+
+/* Accueil */
+.top { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 14px; color: var(--mute); }
+.top b { font-family: 'Newsreader', serif; font-weight: 500; font-size: 18px; color: var(--ink); }
+.niche { width: 196px; margin: 26px auto 0; }
+.niche .arch { height: 250px; }
+.hello { font-size: 34px; line-height: 1.1; margin-top: 22px; }
+.hello .lettrine { color: var(--leaf); }
+.hello + p { margin-top: 6px; color: var(--mute); font-size: 15px; }
+.tonight { margin: 24px 0 0; display: flex; align-items: center; gap: 14px; padding: 12px 12px 12px 20px; border-radius: 999px; border: 1px solid rgba(22,20,15,.12); }
+.tonight div { flex: 1; }
+.tonight small { display: block; font-size: 12px; color: var(--mute); font-weight: 600; }
+.tonight b { font-family: 'Newsreader', serif; font-weight: 500; font-size: 22px; }
+.go { width: 52px; height: 52px; border-radius: 50%; background: var(--ink); color: var(--paper); display: grid; place-items: center; flex: none; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0 120px; }
+.duo a { border-radius: 22px; background: var(--stone); padding: 16px; display: flex; flex-direction: column; gap: 2px; min-height: 122px; }
+.duo .serif { font-size: 40px; line-height: 1; margin-top: auto; }
+.duo p { font-size: 14px; color: var(--mute); }
+.duo .lap { background: var(--lapis); color: #fff; }
+.duo .lap p, .duo .lap .k { color: #DCE3F5; }
+
+/* Barre du bas */
+.tabs { position: fixed; left: 24px; right: 24px; bottom: 22px; z-index: 10; height: 62px; border-radius: 999px; background: rgba(255,255,255,.88); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 0 0 1px rgba(22,20,15,.1), 0 12px 30px -12px rgba(22,20,15,.25); display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; }
+.tabs a { display: flex; justify-content: center; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; color: var(--mute); height: 100%; }
+.tabs a[aria-current] { color: var(--ink); }
+.tabs a[aria-current]::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--leaf); }
+
+/* Chants : des arches */
+.lib h1 { font-size: 40px; margin-top: 18px; }
+.find { margin-top: 16px; height: 48px; border-radius: 999px; background: var(--stone); display: flex; align-items: center; gap: 10px; padding: 0 18px; color: var(--mute); font-size: 15px; }
+.arches { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 14px; margin-top: 22px; padding-bottom: 120px; }
+.arches a { text-align: center; }
+.arches .arch { height: 150px; display: grid; place-items: center; }
+.arches .arch .lettrine { font-size: 58px; color: var(--leaf); }
+.arches b { display: block; font-family: 'Newsreader', serif; font-weight: 500; font-size: 20px; margin-top: 8px; line-height: 1.1; }
+.arches span { font-size: 13px; color: var(--mute); }
+.arches .soon .arch { background: var(--lapis); }
+.arches .soon .arch .lettrine { color: var(--leaf-2); }
+.arches .soon span { color: var(--lapis); font-weight: 600; }
+
+/* Un chant */
+.back { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 15px; color: var(--mute); }
+.back a { display: flex; align-items: center; gap: 4px; }
+.cover { width: 172px; margin: 16px auto 0; position: relative; }
+.cover .arch { height: 220px; }
+.ring { position: absolute; left: 50%; bottom: -26px; width: 56px; height: 56px; margin-left: -28px; border-radius: 50%; background: conic-gradient(var(--leaf) calc(var(--p, 0) * 360deg), var(--stone) 0); display: grid; place-items: center; }
+.ring .go { width: 46px; height: 46px; }
+.ring .go .pause, .ring .go.playing .tri { display: none; }
+.ring .go.playing .pause { display: block; }
+.st { margin-top: 38px; }
+.st h1 { font-size: 46px; line-height: 1; }
+.st h1 .lettrine { color: var(--leaf); }
+.st p { color: var(--mute); font-size: 14px; margin-top: 4px; }
+.verses { list-style: none; margin: 22px 0 0; padding: 0 0 40px; display: grid; gap: 12px; }
+.verses li { font-family: 'Newsreader', serif; font-size: 21px; line-height: 1.2; color: rgba(22,20,15,.56); transition: color .25s ease; }
+.verses li small { display: block; font-family: system-ui, sans-serif; font-size: 13px; }
+.verses li.done { color: rgba(22,20,15,.65); }
+.verses li.cur { color: var(--ink); }
+.verses li.cur small { color: var(--leaf); font-weight: 600; }
+.opts { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
+.opts span { height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(22,20,15,.14); display: grid; place-items: center; font-size: 13px; font-weight: 600; }
+.time { font-size: 13px; color: var(--mute); margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<section class="screen pad c" id="s-accueil">
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <div class="top"><b>Chants du Diacre</b><span>Ven. 4 déc. · 25 Hatour</span></div>
+  <div class="niche gild"><div class="arch"><img src="../img/antoine-portrait.jpg" alt="Saint Antoine"></div></div>
+  <p class="hello serif"><span class="sr-only">Encore debout, Marc ?</span><span aria-hidden="true">Encore debout, <span class="lettrine">M</span>arc ?</span></p>
+  <p>Cours de Saint Antoine · Jeûne de la Nativité</p>
+
+  <a class="tonight press" href="#chant" style="text-align:left"><div><small>Ce soir</small><b>Doxologie</b></div><span class="go" aria-label="Écouter"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span></a>
+  <div class="duo" style="text-align:left">
+    <a class="lap press" href="#chants"><span class="k">Kiahk dans</span><span class="serif num">6 j</span><p>63 chants à préparer</p></a>
+    <a class="press" href="#accueil"><span class="k leafk">Au cours</span><span class="serif">Présent</span><p>Scanner l’appel</p></a>
+  </div>
+  <nav class="tabs" aria-label="Navigation"><a href="#accueil" aria-current="page">Accueil</a><a href="#chants">Chants</a><a href="#accueil">Moi</a></nav>
+</section>
+
+<section class="screen pad lib" id="s-chants">
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <h1 class="serif c">Les chants</h1>
+  <div class="find"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Rechercher parmi 415 chants</div>
+  <div class="arches">
+    <a class="soon press" href="#chant"><div class="arch"><span class="lettrine">K</span></div><b>Kiahk</b><span>63 chants · dans 6 jours</span></a>
+    <a class="press" href="#chant"><div class="arch"><span class="lettrine">N</span></div><b>Nativité</b><span>16 chants</span></a>
+    <a class="press" href="#chant"><div class="arch"><img src="../img/antoine-portrait.jpg" alt=""></div><b>Nayrouz</b><span>17 chants</span></a>
+    <a class="press" href="#chant"><div class="arch"><span class="lettrine">C</span></div><b>Fête de la Croix</b><span>41 chants</span></a>
+    <a class="press" href="#chant"><div class="arch"><img src="../img/michel-portrait.jpg" alt=""></div><b>Semaine sainte</b><span>44 chants</span></a>
+    <a class="press" href="#chant"><div class="arch"><span class="lettrine">T</span></div><b>Tasbeha</b><span>46 chants</span></a>
+  </div>
+  <nav class="tabs" aria-label="Navigation"><a href="#accueil">Accueil</a><a href="#chants" aria-current="page">Chants</a><a href="#accueil">Moi</a></nav>
+</section>
+
+<section class="screen pad c" id="s-chant" data-player>
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <div class="back"><a href="#chants"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>Chants</a><span>Semaine sainte</span></div>
+  <div class="cover">
+    <div class="gild"><div class="arch"><img src="../img/michel-portrait.jpg" alt=""></div></div>
+    <div class="ring"><button class="go press" data-play aria-label="Écouter"><svg class="tri" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button></div>
+  </div>
+  <div class="st"><h1 class="serif"><span class="sr-only">Agios</span><span aria-hidden="true"><span class="lettrine">A</span>gios</span></h1><p class="time num"><span data-time>0:00</span> / 0:08 · Trisagion</p></div>
+  <div class="opts"><span>0,75×</span><span>Boucle</span><span>Phrase par phrase</span></div>
+  <ol class="verses">
+    <li data-line>Agios o Theos<small>Saint Dieu</small></li>
+    <li data-line>Agios ischyros<small>Saint Fort</small></li>
+    <li data-line>Agios athanatos<small>Saint Immortel</small></li>
+    <li data-line>O stavrotheis di imas<small>qui as été crucifié pour nous</small></li>
+    <li data-line>Eleison imas<small>aie pitié de nous</small></li>
+  </ol>
+</section>
+
+<script src="screens.js"></script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E7E0FF">
+<title>Cartes · Chants du Diacre</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* Direction H · Cartes. Chaque chant est une carte à collectionner.
+   L'accueil est une pile de révision qu'on fait glisser (je la connais / à revoir),
+   la bibliothèque est un classeur où les cartes pas encore apprises sont des silhouettes,
+   et un chant est une carte qui se retourne : l'illustration devant, les paroles derrière. */
+:root {
+  --felt: #E7E0FF; --ink: #1B1446; --card: #FFFFFF; --mute: #5D5682;
+  --c1: #D93D22; --c2: #19B98C; --c3: #3C5BFF; --c4: #FFC23D;
+  --ease: cubic-bezier(.23, 1, .32, 1);
+}
+body { background: var(--felt); color: var(--ink); font: 500 16px/1.4 'Alegreya Sans', system-ui, sans-serif; overflow-x: hidden; }
+.x { font-weight: 800; letter-spacing: -.02em; line-height: .95; }
+.press { transition: transform .16s var(--ease); }
+.press:active { transform: scale(.96); }
+.pad { padding: 0 20px; }
+.status { margin: 0 -20px; }
+.top { display: flex; align-items: center; justify-content: space-between; padding-top: 4px; }
+.top b { font-size: 17px; font-weight: 800; }
+.top img { width: 40px; height: 40px; border-radius: 50%; box-shadow: 0 0 0 3px var(--ink); }
+.hello { font-size: 30px; margin-top: 14px; }
+.hello .lettrine { color: var(--c3); font-size: 1.1em; vertical-align: -.08em; }
+.tally { margin-top: 8px; display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
+.pips { display: flex; gap: 4px; }
+.pips i { width: 18px; height: 6px; border-radius: 3px; background: rgba(27,20,70,.18); }
+.pips i.on { background: var(--ink); }
+
+/* Pile de cartes */
+.stack { position: relative; height: 430px; margin-top: 18px; perspective: 1200px; }
+.cd { position: absolute; left: 50%; top: 0; width: 290px; height: 410px; margin-left: -145px; border-radius: 26px; background: var(--card); box-shadow: 0 0 0 3px var(--ink), 0 18px 30px -18px rgba(27,20,70,.5); padding: 12px; display: flex; flex-direction: column; touch-action: pan-y; user-select: none; transition: transform .45s var(--ease), opacity .3s ease; }
+.cd:nth-last-child(2) { transform: rotate(-5deg) translateY(10px) scale(.96); }
+.cd:nth-last-child(3) { transform: rotate(5deg) translateY(18px) scale(.92); }
+.cd:nth-last-child(n+4) { opacity: 0; }
+.cd.out-r { transform: translateX(380px) rotate(18deg) !important; opacity: 0; }
+.cd.out-l { transform: translateX(-380px) rotate(-18deg) !important; opacity: 0; }
+.art { flex: 1; border-radius: 18px; background: var(--bg); position: relative; display: grid; place-items: center; overflow: hidden; }
+.art .g { font-family: 'Avva Marcos'; font-size: 190px; line-height: 1; color: var(--fg, #fff); }
+.art .per { z-index: 1; position: absolute; left: 12px; top: 12px; background: var(--card); color: var(--ink); border-radius: 999px; padding: 3px 10px; font-weight: 800; font-size: 13px; }
+.art .no { position: absolute; right: 12px; top: 12px; z-index: 1; background: var(--ink); color: #fff; border-radius: 999px; padding: 3px 10px; font-weight: 800; font-size: 13px; }
+.cd h2 { font-size: 34px; margin: 12px 6px 0; }
+.stats { display: flex; gap: 6px; margin: 10px 6px 4px; }
+.stats span { flex: 1; border-radius: 12px; background: #F1EEFF; padding: 6px 8px; font-size: 12px; font-weight: 700; color: var(--mute); }
+.stats b { display: block; font-size: 16px; color: var(--ink); }
+.b1 { --bg: var(--c1); } .b2 { --bg: var(--c2); } .b3 { --bg: var(--c3); } .b4 { --bg: var(--c4); --fg: var(--ink); }
+.verdict { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+.verdict button { height: 60px; border-radius: 18px; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 0 0 3px var(--ink); }
+.verdict .no { background: var(--card); }
+.verdict .yes { background: var(--ink); color: #fff; }
+.soon { margin: 16px 0 130px; display: flex; align-items: center; gap: 12px; background: var(--c3); color: #fff; border-radius: 20px; padding: 14px 16px; }
+.soon .x { font-size: 26px; }
+.soon p { font-size: 14px; font-weight: 600; }
+.soon em { margin-left: auto; font-style: normal; font-weight: 800; font-size: 28px; }
+
+/* Barre du bas */
+.tray { position: fixed; left: 50%; bottom: 16px; z-index: 10; transform: translateX(-50%); display: flex; gap: 6px; padding: 6px; border-radius: 999px; background: var(--ink); }
+.tray a { height: 52px; padding: 0 18px; border-radius: 999px; color: #fff; display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15px; }
+.tray a[aria-current] { background: var(--c4); color: var(--ink); }
+.tray .pres { background: var(--c1); }
+
+/* Classeur */
+.bind h1 { font-size: 46px; margin-top: 10px; }
+.meter { margin-top: 10px; height: 14px; border-radius: 7px; background: rgba(27,20,70,.12); overflow: hidden; box-shadow: inset 0 0 0 2px var(--ink); }
+.meter i { display: block; height: 100%; width: 9%; background: var(--c2); box-shadow: 2px 0 0 var(--ink); }
+.meter + p { margin-top: 6px; font-weight: 700; font-size: 15px; }
+.filters { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 16px -20px 0; padding: 0 20px 4px; }
+.filters span { flex: none; height: 40px; padding: 0 16px; border-radius: 999px; display: grid; place-items: center; font-weight: 800; font-size: 15px; box-shadow: inset 0 0 0 2px var(--ink); }
+.filters .on { background: var(--ink); color: #fff; }
+.set { margin-top: 22px; }
+.set header { display: flex; align-items: baseline; justify-content: space-between; }
+.set h2 { font-size: 26px; }
+.set header span { font-weight: 700; font-size: 14px; color: var(--mute); }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.mini { aspect-ratio: 5 / 7; border-radius: 14px; background: var(--card); box-shadow: 0 0 0 2.5px var(--ink); padding: 6px; display: flex; flex-direction: column; }
+.mini .art { min-height: 0; } .mini .art .g { font-size: 56px; }
+.mini b { font-size: 13px; font-weight: 800; line-height: 1.1; margin: 6px 2px 2px; }
+.mini.lock { background: transparent; box-shadow: none; border: 2.5px dashed rgba(27,20,70,.35); align-items: center; justify-content: center; color: var(--mute); font-weight: 800; font-size: 28px; }
+.mini.lock small { font-size: 12px; font-weight: 700; }
+.bind .last { padding-bottom: 120px; }
+
+/* Un chant : la carte qui se retourne */
+.back { display: inline-flex; align-items: center; gap: 4px; font-weight: 800; font-size: 16px; margin-top: 4px; }
+.flip { position: relative; width: 320px; height: 470px; margin: 14px auto 0; perspective: 1400px; }
+.flip .inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .7s var(--ease); }
+.flip.turned .inner { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 28px; background: var(--card); box-shadow: 0 0 0 3px var(--ink), 0 20px 34px -20px rgba(27,20,70,.55); padding: 12px; display: flex; flex-direction: column; }
+.face.rear { transform: rotateY(180deg); background: var(--ink); color: #fff; padding: 22px 20px; }
+.face h1 { font-size: 46px; margin: 12px 6px 0; }
+.face h1 .lettrine { color: var(--c1); }
+.rear h2 { font-size: 15px; font-weight: 800; color: var(--c4); }
+.rear ol { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 12px; }
+.rear li { opacity: .45; transition: opacity .2s ease, transform .25s var(--ease); transform-origin: left center; }
+.rear li b { display: block; font-size: 22px; font-weight: 800; line-height: 1.1; }
+.rear li small { font-size: 14px; color: #CFCBEA; }
+.rear li.done { opacity: .8; }
+.rear li.cur { opacity: 1; transform: scale(1.04); }
+.rear li.cur b { color: var(--c4); }
+.ctrl { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; margin: 22px 0 40px; }
+.ctrl .go { width: 74px; height: 74px; border-radius: 50%; background: var(--c1); color: #fff; display: grid; place-items: center; box-shadow: 0 0 0 3px var(--ink); }
+.ctrl .go .pause, .ctrl .go.playing .tri { display: none; }
+.ctrl .go.playing .pause { display: block; }
+.ctrl .turn { justify-self: end; height: 48px; padding: 0 16px; border-radius: 16px; background: var(--card); box-shadow: 0 0 0 2.5px var(--ink); font-weight: 800; }
+.ctrl .t { font-weight: 800; font-size: 18px; }
+.ring { height: 10px; margin: 0 6px; border-radius: 5px; background: #ECE8FF; overflow: hidden; }
+.ring i { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: var(--c1); }
+</style>
+</head>
+<body>
+
+<section class="screen pad" id="s-accueil">
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <div class="top"><b>Chants du Diacre</b><img src="../img/antoine-rond.jpg" alt="Mon compte"></div>
+  <p class="hello x"><span class="sr-only">Encore debout, Marc ?</span><span aria-hidden="true">Encore debout, <span class="lettrine">M</span>arc ?</span></p>
+  <div class="tally"><span>Révision du soir</span><span class="pips" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="num" id="left">5 cartes</span></div>
+
+  <div class="stack" id="stack">
+    <article class="cd"><div class="art b2"><span class="per">Messe</span><span class="no num">n° 212</span><span class="g">A</span></div><h2 class="x">Aspasmos</h2><div class="stats"><span>Durée<b class="num">2:10</b></span><span>Revue<b>il y a 9 j</b></span><span>Niveau<b>●●○</b></span></div></article>
+    <article class="cd"><div class="art b3"><span class="per">Kiahk</span><span class="no num">n° 088</span><span class="g">T</span></div><h2 class="x">Tiparthenos</h2><div class="stats"><span>Durée<b class="num">4:05</b></span><span>Revue<b>hier</b></span><span>Niveau<b>●○○</b></span></div></article>
+    <article class="cd"><div class="art b1"><span class="per">Semaine sainte</span><span class="no num">n° 361</span><span class="g">A</span></div><h2 class="x">Agios</h2><div class="stats"><span>Durée<b class="num">3:40</b></span><span>Revue<b>il y a 3 j</b></span><span>Niveau<b>●●○</b></span></div></article>
+    <article class="cd"><div class="art b4"><span class="per">Nayrouz</span><span class="no num">n° 004</span><span class="g">D</span></div><h2 class="x">Doxologie</h2><div class="stats"><span>Durée<b class="num">3:20</b></span><span>Appris<b>20 sept.</b></span><span>Niveau<b>●●●</b></span></div></article>
+  </div>
+  <div class="verdict">
+    <button class="no press" data-v="l"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>À revoir</button>
+    <button class="yes press" data-v="r"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>Je la connais</button>
+  </div>
+  <a class="soon press" href="#chants"><div><span class="x">Kiahk</span><p>63 nouvelles cartes, jeudi 10 déc.</p></div><em class="num">6 j</em></a>
+
+  <nav class="tray" aria-label="Navigation">
+    <a href="#accueil" aria-current="page">Révision</a><a href="#chants">Classeur</a><a href="#accueil" class="pres press">Présent</a>
+  </nav>
+</section>
+
+<section class="screen pad bind" id="s-chants">
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <h1 class="x">Mon classeur</h1>
+  <div class="meter" aria-hidden="true"><i></i></div>
+  <p><span class="num">38</span> cartes sur 415</p>
+  <div class="filters"><span class="on">Toutes</span><span>Kiahk · bientôt</span><span>Nayrouz</span><span>Messe</span><span>Semaine sainte</span><span>Tasbeha</span></div>
+  <section class="set">
+    <header><h2 class="x">Kiahk</h2><span class="num">2 / 63</span></header>
+    <div class="grid">
+      <a class="mini press" href="#chant"><div class="art b3"><span class="g">T</span></div><b>Tiparthenos</b></a>
+      <a class="mini press" href="#chant"><div class="art b3"><span class="g">H</span></div><b>Hos de kiahk</b></a>
+      <div class="mini lock">?<small>Tenen</small></div>
+      <div class="mini lock">?<small>Psalie du samedi</small></div>
+      <div class="mini lock">?<small>et 59 autres</small></div>
+    </div>
+  </section>
+  <section class="set last">
+    <header><h2 class="x">Nayrouz</h2><span class="num">9 / 17</span></header>
+    <div class="grid">
+      <a class="mini press" href="#chant"><div class="art b4"><span class="g">D</span></div><b>Doxologie</b></a>
+      <a class="mini press" href="#chant"><div class="art b4"><span class="g">K</span></div><b>Quatrain</b></a>
+      <a class="mini press" href="#chant"><div class="art b4"><span class="g">M</span></div><b>Mohayyer</b></a>
+    </div>
+  </section>
+  <nav class="tray" aria-label="Navigation">
+    <a href="#accueil">Révision</a><a href="#chants" aria-current="page">Classeur</a><a href="#accueil" class="pres press">Présent</a>
+  </nav>
+</section>
+
+<section class="screen pad" id="s-chant" data-player>
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <a class="back" href="#chants"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>Mon classeur</a>
+  <div class="flip" id="flip">
+    <div class="inner">
+      <article class="face">
+        <div class="art b1"><span class="per">Semaine sainte</span><span class="no num">n° 361</span><span class="g">A</span></div>
+        <h1 class="x"><span class="sr-only">Agios</span><span aria-hidden="true"><span class="lettrine">A</span>gios</span></h1>
+        <div class="stats"><span>Durée<b class="num">3:40</b></span><span>Revue<b>il y a 3 j</b></span><span>Niveau<b>●●○</b></span></div>
+        <div class="ring" aria-hidden="true"><i></i></div>
+      </article>
+      <article class="face rear">
+        <h2>Les paroles · touche Retourner</h2>
+        <ol>
+          <li data-line><b>Agios o Theos</b><small>Saint Dieu</small></li>
+          <li data-line><b>Agios ischyros</b><small>Saint Fort</small></li>
+          <li data-line><b>Agios athanatos</b><small>Saint Immortel</small></li>
+          <li data-line><b>O stavrotheis di imas</b><small>qui as été crucifié pour nous</small></li>
+          <li data-line><b>Eleison imas</b><small>aie pitié de nous</small></li>
+        </ol>
+      </article>
+    </div>
+  </div>
+  <div class="ctrl">
+    <span class="t num"><span data-time>0:00</span> / 0:08</span>
+    <button class="go press" data-play aria-label="Écouter"><svg class="tri" width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="pause" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+    <button class="turn press" id="turn">Retourner</button>
+  </div>
+</section>
+
+<script src="screens.js"></script>
+<script>
+{
+  // La pile : boutons ou glisser la carte du dessus vers la droite (je la connais) ou la gauche (à revoir)
+  const stack = document.getElementById('stack'), left = document.getElementById('left');
+  const pips = document.querySelectorAll('.pips i');
+  let done = 0;
+  function send(dir) {
+    const top = stack.lastElementChild; if (!top || top.classList.contains('out-l') || top.classList.contains('out-r')) return;
+    top.style.transform = '';
+    top.classList.add(dir === 'r' ? 'out-r' : 'out-l');
+    done = Math.min(5, done + 1);
+    pips.forEach((p, i) => p.classList.toggle('on', i <= done));
+    left.textContent = (5 - done) + (5 - done > 1 ? ' cartes' : ' carte');
+    setTimeout(() => { top.classList.remove('out-r', 'out-l'); stack.prepend(top); }, 380);
+  }
+  document.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => send(b.dataset.v)));
+  let x0 = null, card = null;
+  stack.addEventListener('pointerdown', e => { card = stack.lastElementChild; x0 = e.clientX; card.style.transition = 'none'; card.setPointerCapture(e.pointerId); });
+  stack.addEventListener('pointermove', e => { if (x0 === null) return; const dx = e.clientX - x0; card.style.transform = 'translateX(' + dx + 'px) rotate(' + dx / 18 + 'deg)'; });
+  stack.addEventListener('pointerup', e => {
+    if (x0 === null) return; const dx = e.clientX - x0; x0 = null; card.style.transition = '';
+    if (Math.abs(dx) > 90) send(dx > 0 ? 'r' : 'l'); else card.style.transform = '';
+  });
+  // Retourner la carte du chant
+  const flip = document.getElementById('flip');
+  document.getElementById('turn').addEventListener('click', () => flip.classList.toggle('turned'));
+  document.querySelector('#s-chant [data-play]').addEventListener('click', () => flip.classList.add('turned'));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>Nateega · Chants du Diacre</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* Direction B · Nateega : le calendrier copte à effeuiller. Papier blanc, impression deux couleurs (noir et rouge),
+   grands chiffres, filets, perforations. L'application est organisée autour du jour liturgique. */
+:root {
+  --paper: #FFFFFF; --wall: #ECEBE7; --ink: #121212; --ink-2: #4A4A47; --mute: #6F6E69;
+  --red: #D22B1F; --rule: #121212; --hair: rgba(18, 18, 18, .14);
+  --ease: cubic-bezier(.23, 1, .32, 1);
+}
+body { background: var(--paper); color: var(--ink); font: 400 15px/1.45 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+.serif { font-family: 'Newsreader', Georgia, serif; font-optical-sizing: auto; }
+.press { transition: transform .16s var(--ease), opacity .15s ease; }
+.press:active { transform: scale(.97); }
+
+/* En-tête : onglets texte, sceau « Présent » */
+.head { position: sticky; top: 0; z-index: 5; background: var(--paper); padding: 0 16px; border-bottom: 2px solid var(--rule); }
+.nav { height: 56px; display: flex; align-items: center; gap: 18px; font-weight: 600; font-size: 15px; }
+.nav a { color: var(--mute); height: 56px; display: flex; align-items: center; position: relative; }
+.nav a[aria-current] { color: var(--ink); }
+.nav a[aria-current]::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 4px; background: var(--red); }
+.stamp { margin-left: auto; height: 36px !important; padding: 0 12px; flex: none; border-radius: 999px; border: 2px solid var(--red); color: var(--red) !important; display: inline-flex !important; align-items: center; gap: 4px; transform: rotate(-4deg); font: 800 13px/1 system-ui, sans-serif; }
+.stamp span { display: inline-flex; align-items: center; gap: 4px; }
+
+/* La feuille du jour */
+.sheet { margin: 14px 12px 0; background: var(--paper); border: 1px solid var(--hair); box-shadow: 0 1px 0 var(--hair), 0 18px 30px -24px rgba(0,0,0,.35); position: relative; }
+.perf { height: 14px; background: radial-gradient(circle at 50% 0, var(--wall) 4px, transparent 4.5px) 0 0 / 14px 14px repeat-x; border-bottom: 1px dashed var(--hair); }
+.day { display: grid; grid-template-columns: auto 1fr; gap: 0 14px; padding: 8px 18px 16px; align-items: end; }
+.big { font-size: 148px; font-weight: 700; line-height: .82; letter-spacing: -.05em; color: var(--ink); }
+.month { padding-bottom: 8px; }
+.month b { display: block; font-size: 30px; font-weight: 600; line-height: 1; letter-spacing: -.02em; }
+.month span { display: block; margin-top: 6px; color: var(--ink-2); font-size: 14px; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--rule); }
+.facts div { padding: 10px 18px 12px; }
+.facts div + div { border-left: 1px solid var(--hair); }
+.facts dt { font-size: 12px; color: var(--mute); }
+.facts dd { margin: 2px 0 0; font-weight: 600; font-size: 15px; line-height: 1.3; }
+.facts .red { color: var(--red); }
+.greet { padding: 14px 18px 18px; border-top: 1px solid var(--hair); font-size: 26px; line-height: 1.2; letter-spacing: -.01em; }
+.greet .lettrine { color: var(--red); font-size: 1.12em; vertical-align: -.12em; }
+
+.sec { margin: 26px 16px 0; display: flex; align-items: baseline; justify-content: space-between; border-bottom: 2px solid var(--rule); padding-bottom: 6px; }
+.sec h2 { font-size: 13px; font-weight: 800; letter-spacing: .01em; }
+.sec span { font-size: 13px; color: var(--mute); }
+.rows { list-style: none; margin: 0 16px; padding: 0; }
+.rows li a { display: grid; grid-template-columns: 30px 1fr auto; gap: 12px; align-items: center; min-height: 62px; border-bottom: 1px solid var(--hair); }
+.rows .n { font-size: 22px; font-weight: 600; color: var(--red); }
+.rows b { display: block; font-weight: 600; font-size: 16px; }
+.rows small { display: block; color: var(--mute); font-size: 13px; margin-top: 1px; }
+.play { width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--ink); display: grid; place-items: center; }
+.play svg { margin-left: 2px; }
+.tomorrow { margin: 26px 16px 40px; padding: 14px 0; border-top: 1px dashed var(--ink); display: flex; justify-content: space-between; color: var(--mute); font-size: 14px; }
+.tomorrow b { color: var(--ink); font-weight: 600; }
+
+/* ---------- L'année liturgique (bibliothèque) ---------- */
+.year-intro { padding: 20px 16px 6px; }
+.year-intro h1 { font-size: 40px; font-weight: 600; line-height: 1; letter-spacing: -.03em; }
+.year-intro p { margin-top: 8px; color: var(--ink-2); }
+.search { margin: 14px 16px 6px; height: 44px; display: flex; align-items: center; gap: 10px; border-bottom: 2px solid var(--rule); color: var(--mute); }
+.year { list-style: none; margin: 8px 16px 40px; padding: 0; }
+.year li a { display: grid; grid-template-columns: 58px 1fr auto; gap: 12px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--hair); }
+.year .m { font-size: 12px; color: var(--mute); font-weight: 600; }
+.year b { font-size: 19px; font-weight: 600; letter-spacing: -.01em; }
+.year .c { font-size: 14px; color: var(--mute); }
+.year li.feast b { color: var(--red); }
+.year li.here { position: relative; }
+.year li.here::before { content: 'Nous sommes ici · 25 Hatour'; display: block; margin: 8px 0 0 70px; font-size: 12px; font-weight: 700; color: var(--paper); background: var(--red); padding: 4px 10px; width: max-content; }
+.year li.here::after { content: ''; position: absolute; left: 58px; right: 0; top: 19px; border-top: 2px solid var(--red); z-index: -1; }
+
+/* ---------- Chant ---------- */
+.crumbs { padding: 14px 16px 0; font-size: 14px; color: var(--mute); display: flex; gap: 6px; align-items: center; }
+.title { padding: 22px 16px 0; font-size: 58px; font-weight: 600; line-height: .95; letter-spacing: -.035em; }
+.title .lettrine { color: var(--red); font-size: .9em; vertical-align: -.04em; }
+.meta { margin: 18px 16px 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--rule); border-bottom: 1px solid var(--hair); }
+.meta div { padding: 10px 0 12px; }
+.meta div + div { border-left: 1px solid var(--hair); padding-left: 12px; }
+.meta dt { font-size: 12px; color: var(--mute); }
+.meta dd { margin: 2px 0 0; font-weight: 600; font-size: 14px; }
+.listen { --p: 0; margin: 18px 16px 0; display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; }
+.listen .play { width: 64px; height: 64px; border: 0; background: var(--red); color: #fff; }
+.listen .play .pause, .listen .play.playing .tri { display: none; }
+.listen .play.playing .pause { display: block; }
+.track { position: relative; height: 34px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 9px); opacity: .9; }
+.track::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, var(--red) 0 2px, transparent 2px 9px); clip-path: inset(0 calc(100% - var(--p) * 100%) 0 0); }
+.track-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--mute); margin-top: 4px; }
+.note { margin: 22px 16px 0; padding: 12px 0 0; border-top: 1px solid var(--hair); display: grid; grid-template-columns: 24px 1fr; gap: 8px; }
+.note i { font-style: normal; color: var(--red); font-weight: 800; }
+.note p { color: var(--ink-2); }
+.note b { color: var(--ink); }
+.lyr { margin: 22px 16px 40px; border: 1px solid var(--hair); aspect-ratio: 1 / 1.3; background: #F6F5F2; position: relative; }
+.lyr::before { content: 'Paroles · 1 page'; position: absolute; left: 12px; top: 10px; font-size: 12px; font-weight: 700; background: var(--paper); padding: 2px 6px; }
+</style>
+</head>
+<body>
+
+<!-- ================= AUJOURD'HUI ================= -->
+<section class="screen" id="s-accueil" style="background:var(--wall)">
+  <header class="head">
+    <div class="status"><span>23:12</span><i><b></b></i></div>
+    <nav class="nav" aria-label="Navigation">
+      <a href="#accueil" aria-current="page">Aujourd’hui</a><a href="#chants">L’année</a><a href="#chant">Mon cours</a>
+      <a class="stamp press" href="#accueil" aria-label="Je suis présent"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 3v18M6 9h12"/></svg>Présent</span></a>
+    </nav>
+  </header>
+
+  <article class="sheet">
+    <div class="perf"></div>
+    <div class="day">
+      <span class="big serif num">25</span>
+      <div class="month"><b class="serif">Hatour</b><span>1743 A.M. · vendredi 4 décembre 2026</span></div>
+    </div>
+    <dl class="facts">
+      <div><dt>Temps liturgique</dt><dd>Jeûne de la Nativité</dd></div>
+      <div><dt>Fête du jour</dt><dd class="red">Saint Mercure (Philopater)</dd></div>
+    </dl>
+    <p class="greet serif"><span class="sr-only">Encore debout, Marc ?</span><span aria-hidden="true">Encore debout, <span class="lettrine">M</span>arc ?</span></p>
+  </article>
+
+  <div style="background:var(--paper);margin-top:18px;padding:2px 0 1px">
+    <div class="sec"><h2>À revoir · Cours de Saint Antoine</h2><span>2 chants</span></div>
+    <ol class="rows">
+      <li><a class="press" href="#chant"><span class="n serif num">1</span><span><b>Doxologie</b><small>Nayrouz · appris le 20 septembre</small></span><span class="play" aria-label="Écouter"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span></a></li>
+      <li><a class="press" href="#chant"><span class="n serif num">2</span><span><b>Quatrain</b><small>Nayrouz · appris le 13 septembre</small></span><span class="play" aria-label="Écouter"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span></a></li>
+    </ol>
+    <div class="sec"><h2>Dans 6 jours · 1 Kiahk</h2><span>63 chants</span></div>
+    <ol class="rows">
+      <li><a class="press" href="#chants"><span class="n serif num">·</span><span><b>Tiparthenos</b><small>Doxologies de Kiahk</small></span><span class="play" aria-label="Écouter"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span></a></li>
+      <li><a class="press" href="#chants"><span class="n serif num">·</span><span><b>Hos de kiahk</b><small>Tasbeha de Kiahk</small></span><span class="play" aria-label="Écouter"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span></a></li>
+    </ol>
+    <p class="tomorrow"><span>Demain</span><b>26 Hatour · samedi 5 décembre</b></p>
+  </div>
+</section>
+
+<!-- ================= L'ANNÉE (bibliothèque) ================= -->
+<section class="screen" id="s-chants">
+  <header class="head">
+    <div class="status"><span>23:12</span><i><b></b></i></div>
+    <nav class="nav" aria-label="Navigation">
+      <a href="#accueil">Aujourd’hui</a><a href="#chants" aria-current="page">L’année</a><a href="#chant">Mon cours</a>
+      <a class="stamp press" href="#accueil" aria-label="Je suis présent"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 3v18M6 9h12"/></svg>Présent</span></a>
+    </nav>
+  </header>
+  <div class="year-intro"><h1 class="serif">L’année liturgique</h1><p>415 chants, rangés au fil des mois coptes.</p></div>
+  <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Rechercher un chant</div>
+  <ol class="year">
+    <li class="feast"><a href="#chant"><span class="m">1 Tout</span><b class="serif">Nayrouz</b><span class="c num">17</span></a></li>
+    <li class="feast"><a href="#chant"><span class="m">17 Tout</span><b class="serif">Fête de la Croix</b><span class="c num">41</span></a></li>
+    <li class="here"><a href="#chant"><span class="m">Kiahk</span><b class="serif">Kiahk</b><span class="c num">63</span></a></li>
+    <li class="feast"><a href="#chant"><span class="m">29 Kiahk</span><b class="serif">Nativité</b><span class="c num">16</span></a></li>
+    <li class="feast"><a href="#chant"><span class="m">11 Touba</span><b class="serif">Épiphanie</b><span class="c num">7</span></a></li>
+    <li><a href="#chant"><span class="m">13 Touba</span><b class="serif">Noces de Cana</b><span class="c num">1</span></a></li>
+    <li><a href="#chant"><span class="m">55 jours</span><b class="serif">Grand Carême</b><span class="c num">19</span></a></li>
+    <li class="feast"><a href="#chant"><span class="m">Mobile</span><b class="serif">Rameaux</b><span class="c num">37</span></a></li>
+    <li><a href="#chant"><span class="m">Mobile</span><b class="serif">Semaine sainte</b><span class="c num">44</span></a></li>
+    <li class="feast"><a href="#chant"><span class="m">Mobile</span><b class="serif">Résurrection</b><span class="c num">24</span></a></li>
+  </ol>
+</section>
+
+<!-- ================= CHANT ================= -->
+<section class="screen" id="s-chant" data-player>
+  <header class="head">
+    <div class="status"><span>23:12</span><i><b></b></i></div>
+    <nav class="nav" aria-label="Navigation">
+      <a href="#accueil">Aujourd’hui</a><a href="#chants">L’année</a><a href="#chant" aria-current="page">Mon cours</a>
+      <a class="stamp press" href="#accueil" aria-label="Je suis présent"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 3v18M6 9h12"/></svg>Présent</span></a>
+    </nav>
+  </header>
+  <p class="crumbs"><a href="#accueil">Cours de Saint Antoine</a> / Chant 1 sur 2</p>
+  <h1 class="title serif"><span class="sr-only">Doxologie</span><span aria-hidden="true"><span class="lettrine">D</span>oxologie</span></h1>
+  <dl class="meta">
+    <div><dt>Période</dt><dd>Nayrouz</dd></div>
+    <div><dt>Appris le</dt><dd>20 sept.</dd></div>
+    <div><dt>Durée</dt><dd class="num">0:08</dd></div>
+  </dl>
+  <div class="listen">
+    <button class="play press" data-play aria-label="Écouter la Doxologie"><svg class="tri" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="pause" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+    <div><div class="track"></div><div class="track-row num"><span data-time>0:00</span><span>−10 s · 1× · boucle</span><span>0:08</span></div></div>
+  </div>
+  <div class="note"><i>※</i><p><b>Point rite.</b> Moment ou contexte du rite où ce chant est chanté.</p></div>
+  <div class="lyr" role="img" aria-label="Page de paroles"></div>
+</section>
+
+<script src="screens.js"></script>
+</body>
+</html>

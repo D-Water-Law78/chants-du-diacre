@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F3EF">
+<title>Naqus · Chants du Diacre</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* Direction C · Naqus : les cymbales et le triangle du diacre. L'écoute d'abord.
+   Le laiton fait toute la couleur ; la signature, ce sont les points de battue (● ○ ● ○)
+   qui servent à la fois de barre de lecture, de progression et de rythme. */
+:root {
+  --ground: #F4F3EF; --card: #FFFFFF; --ink: #111111; --ink-2: #3D3D3A; --mute: #6B6A65;
+  --brass: #D9A21B; --brass-deep: #A87A06; --brass-soft: #F6E7B8;
+  --night: #121212; --night-2: #1D1D1C; --night-ink: #F4F3EF; --night-mute: #A3A19A;
+  --ease: cubic-bezier(.23, 1, .32, 1);
+}
+body { background: var(--ground); color: var(--ink); font: 400 15px/1.45 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+.d { font-weight: 800; letter-spacing: -.035em; line-height: 1; }
+.press { transition: transform .16s var(--ease); }
+.press:active { transform: scale(.96); }
+.pad { padding-bottom: 130px; }
+
+/* Points de battue */
+.beats { display: flex; gap: 6px; align-items: center; }
+.beats i { width: 9px; height: 9px; border-radius: 50%; border: 1.6px solid currentColor; flex: none; transition: background-color .12s ease; }
+.beats i.hit, .beats i.on { background: currentColor; }
+.beats i.big { width: 13px; height: 13px; }
+
+/* Barre flottante */
+.dock { position: fixed; left: 14px; right: 14px; bottom: calc(env(safe-area-inset-bottom) + 18px); z-index: 9; height: 64px; border-radius: 22px; background: var(--ink); color: #fff; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; padding: 0 6px; }
+.dock a { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; font-weight: 600; color: #9C9A93; }
+.dock a[aria-current] { color: #fff; }
+.dock .present span { width: 46px; height: 46px; border-radius: 15px; background: var(--brass); color: var(--ink); display: grid; place-items: center; }
+
+/* ---------- Accueil ---------- */
+.bar { display: flex; align-items: center; justify-content: space-between; padding: 6px 20px 0; height: 52px; }
+.bar .mark { display: flex; align-items: center; gap: 8px; font: 700 17px/1 'DCO', serif; }
+.bar .mark img { width: 28px; height: 28px; border-radius: 8px; }
+.bar .who { width: 36px; height: 36px; border-radius: 50%; overflow: hidden; }
+.bar .who img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
+.hey { padding: 18px 20px 0; }
+.hey p { color: var(--mute); font-size: 14px; }
+.hey h1 { margin-top: 6px; font-size: 30px; }
+.hey .lettrine { color: var(--brass-deep); font-size: .95em; vertical-align: -.06em; letter-spacing: 0; }
+
+.resume { --p: 0; margin: 20px 14px 0; background: var(--brass); border-radius: 28px; padding: 20px 20px 18px; color: var(--ink); position: relative; overflow: hidden; }
+.resume small { font-size: 13px; font-weight: 700; }
+.resume h2 { margin-top: 10px; font-size: 46px; }
+.resume p { margin-top: 6px; font-size: 14px; font-weight: 500; color: rgba(17,17,17,.72); }
+.resume .beats { margin-top: 22px; gap: 7px; }
+.resume .row { margin-top: 16px; display: flex; align-items: center; justify-content: space-between; }
+.resume .t { font-weight: 700; font-size: 14px; }
+.bigplay { width: 64px; height: 64px; border-radius: 50%; background: var(--ink); color: var(--brass); display: grid; place-items: center; }
+.bigplay svg { margin-left: 3px; }
+.bigplay .pause, .bigplay.playing .tri { display: none; }
+.bigplay.playing .pause { display: block; margin: 0; }
+.cymbal { position: absolute; right: -46px; top: -46px; width: 170px; height: 170px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.35) 0 9%, transparent 9.5% 15%, rgba(255,255,255,.18) 15.5% 16.5%, transparent 17% 30%, rgba(255,255,255,.14) 30.5% 31.5%, transparent 32% 46%, rgba(255,255,255,.12) 46.5% 47.5%, transparent 48%); pointer-events: none; }
+
+.stats { margin: 12px 14px 0; display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; }
+.stat { background: var(--card); border-radius: 22px; padding: 16px; }
+.stat small { color: var(--mute); font-size: 13px; }
+.stat b { display: block; margin-top: 4px; font-size: 32px; }
+.stat .beats { margin-top: 10px; color: var(--ink); gap: 4px; flex-wrap: wrap; }
+.stat .beats i { width: 7px; height: 7px; border-width: 1.4px; }
+
+.shelf-h { margin: 28px 20px 12px; display: flex; justify-content: space-between; align-items: baseline; }
+.shelf-h h2 { font-size: 20px; }
+.shelf-h a { font-size: 14px; font-weight: 600; color: #7A5A00; }
+.shelf { display: grid; grid-auto-flow: column; grid-auto-columns: 148px; gap: 12px; overflow-x: auto; padding: 0 20px 4px; scrollbar-width: none; scroll-snap-type: x mandatory; }
+.cover { scroll-snap-align: start; }
+.cover .art { aspect-ratio: 1; border-radius: 18px; background: var(--night); color: var(--brass); display: grid; place-items: center; position: relative; overflow: hidden; }
+.cover .art svg { width: 56px; height: 56px; }
+.cover .art .beats { position: absolute; left: 12px; bottom: 12px; gap: 4px; color: var(--brass); }
+.cover .art .beats i { width: 6px; height: 6px; border-width: 1.3px; }
+.cover b { display: block; margin-top: 8px; font-size: 15px; font-weight: 700; }
+.cover span { font-size: 13px; color: var(--mute); }
+
+/* ---------- Bibliothèque ---------- */
+.lib-top { padding: 8px 20px 0; }
+.lib-top h1 { font-size: 40px; margin-top: 8px; }
+.find { margin: 16px 14px 0; height: 48px; border-radius: 16px; background: var(--card); display: flex; align-items: center; gap: 10px; padding: 0 16px; color: var(--mute); }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 14px 14px 4px; scrollbar-width: none; }
+.chips a { flex: none; height: 36px; padding: 0 14px; border-radius: 999px; background: var(--card); display: flex; align-items: center; font-size: 14px; font-weight: 600; }
+.chips a[aria-current] { background: var(--ink); color: #fff; }
+.tracks { list-style: none; margin: 12px 14px 0; padding: 6px; background: var(--card); border-radius: 22px; }
+.tracks li a { display: grid; grid-template-columns: 30px 1fr auto; gap: 12px; align-items: center; min-height: 58px; padding: 0 10px; border-radius: 16px; }
+.tracks .n { color: var(--mute); font-weight: 600; font-size: 14px; text-align: right; }
+.tracks b { display: block; font-weight: 600; font-size: 15px; }
+.tracks small { color: var(--mute); font-size: 13px; }
+.tracks .dur { color: var(--mute); font-size: 13px; }
+.tracks li.now a { background: var(--brass-soft); }
+.tracks li.now .n { color: var(--brass-deep); }
+.tracks li.now small, .tracks li.now .dur { color: #5A4A1A; }
+.tracks li.now .beats { color: var(--brass-deep); gap: 3px; }
+.tracks li.now .beats i { width: 6px; height: 6px; border-width: 1.3px; animation: beat 1.2s infinite steps(1); }
+.tracks li.now .beats i:nth-child(2) { animation-delay: .3s; } .tracks li.now .beats i:nth-child(3) { animation-delay: .6s; } .tracks li.now .beats i:nth-child(4) { animation-delay: .9s; }
+@keyframes beat { 0%, 24% { background: currentColor; } 25%, 100% { background: transparent; } }
+
+/* ---------- Chant : écran d'écoute ---------- */
+#s-chant { background: var(--night); color: var(--night-ink); }
+.np-top { display: flex; align-items: center; justify-content: space-between; padding: 4px 16px 0; height: 52px; color: var(--night-mute); font-size: 14px; font-weight: 600; }
+.np-top a { width: 44px; height: 44px; display: grid; place-items: center; color: var(--night-ink); }
+.np-art { margin: 10px 24px 0; aspect-ratio: 1; border-radius: 28px; background: var(--brass); color: var(--ink); position: relative; overflow: hidden; display: grid; align-content: end; padding: 22px; }
+.np-art .cymbal { width: 300px; height: 300px; right: -70px; top: -70px; }
+.np-art svg.ic { position: absolute; top: 24px; left: 24px; width: 44px; height: 44px; }
+.np-art .d { font-size: 56px; }
+.np-art .lettrine { font-size: .82em; vertical-align: -.02em; color: var(--ink); letter-spacing: 0; }
+.np-art p { margin-top: 6px; font-weight: 600; font-size: 14px; opacity: .75; }
+.np-body { --p: 0; padding: 22px 24px 0; }
+.np-body .beats { justify-content: space-between; color: var(--brass); }
+.np-body .beats i { width: 11px; height: 11px; }
+.np-times { display: flex; justify-content: space-between; margin-top: 8px; font-size: 13px; color: var(--night-mute); }
+.np-ctrl { margin-top: 16px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.np-ctrl .side { height: 44px; border-radius: 14px; background: var(--night-2); color: var(--night-ink); font-weight: 700; font-size: 14px; width: 72px; }
+.np-ctrl .side:last-child { justify-self: end; }
+.np-ctrl .bigplay { width: 78px; height: 78px; background: var(--brass); color: var(--ink); }
+.np-sheet { margin: 26px 0 0; background: var(--night-2); border-radius: 26px 26px 0 0; padding: 10px 20px 40px; }
+.grab { width: 40px; height: 5px; border-radius: 3px; background: #3A3A38; margin: 0 auto 12px; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; background: var(--night); border-radius: 12px; padding: 3px; font-size: 14px; font-weight: 600; }
+.seg span { text-align: center; padding: 8px 0; border-radius: 10px; color: var(--night-mute); }
+.seg span.on { background: var(--night-2); color: var(--night-ink); box-shadow: 0 0 0 1px #343432; }
+.np-sheet p { margin-top: 14px; color: var(--night-mute); line-height: 1.55; }
+</style>
+</head>
+<body>
+
+<!-- ================= ACCUEIL ================= -->
+<section class="screen pad" id="s-accueil">
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <div class="bar"><span class="mark"><img src="../img/marque/logo-tunique.png" alt="">Chants du Diacre</span><a class="who" href="#accueil" aria-label="Mon compte"><img src="../img/antoine-rond.jpg" alt=""></a></div>
+  <div class="hey">
+    <p>Vendredi 4 décembre · 25 Hatour</p>
+    <h1 class="d"><span class="sr-only">Encore debout, Marc ?</span><span aria-hidden="true">Encore debout, <span class="lettrine">M</span>arc ?</span></h1>
+  </div>
+
+  <div class="resume" data-player>
+    <span class="cymbal"></span>
+    <small>Reprendre · Cours de Saint Antoine</small>
+    <h2 class="d">Doxologie</h2>
+    <p>Nayrouz · appris le 20 septembre</p>
+    <div class="beats" aria-hidden="true"><i data-beat class="big"></i><i data-beat></i><i data-beat></i><i data-beat></i><i data-beat class="big"></i><i data-beat></i><i data-beat></i><i data-beat></i><i data-beat class="big"></i><i data-beat></i><i data-beat></i><i data-beat></i><i data-beat class="big"></i><i data-beat></i><i data-beat></i><i data-beat></i></div>
+    <div class="row"><span class="t num"><span data-time>0:00</span> / 0:08</span>
+      <button class="bigplay press" data-play aria-label="Écouter la Doxologie"><svg class="tri" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="pause" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button></div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><small>Chants appris en cours</small><b class="d num">2</b><div class="beats" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <a class="stat press" href="#chants"><small>Bibliothèque</small><b class="d num">415</b><small>chants · 17 périodes</small></a>
+  </div>
+
+  <div class="shelf-h"><h2 class="d">Kiahk, dans 6 jours</h2><a href="#chants">Tout voir</a></div>
+  <div class="shelf">
+    <a class="cover press" href="#chant"><span class="art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 3c1.6 2 1.6 3.4 0 4.6C10.4 6.4 10.4 5 12 3z"/><rect x="9.5" y="9" width="5" height="11" rx="1"/><path d="M7 21h10"/></svg><span class="beats"><i class="on"></i><i></i><i></i><i></i></span></span><b>Tiparthenos</b><span>Doxologies</span></a>
+    <a class="cover press" href="#chant"><span class="art" style="background:#2A2318"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></svg><span class="beats"><i class="on"></i><i></i><i class="on"></i><i></i></span></span><b>Hos de kiahk</b><span>Tasbeha</span></a>
+    <a class="cover press" href="#chant"><span class="art" style="background:#3B2E10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 21c-5-3-8-6-8-10a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 4-3 7-8 10z"/></svg><span class="beats"><i class="on"></i><i class="on"></i><i></i><i></i></span></span><b>Tenen</b><span>Kiahk</span></a>
+  </div>
+
+  <nav class="dock" aria-label="Navigation">
+    <a href="#accueil" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v10h-6v-6H9v6H3z"/></svg>Accueil</a>
+    <a href="#chants"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Chants</a>
+    <a href="#accueil" class="present" aria-label="Je suis présent"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M6 9h12"/></svg></span></a>
+    <a href="#chant"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Mon cours</a>
+    <a href="#accueil"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Compte</a>
+  </nav>
+</section>
+
+<!-- ================= BIBLIOTHÈQUE ================= -->
+<section class="screen pad" id="s-chants">
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <div class="lib-top"><h1 class="d">Chants</h1></div>
+  <div class="find"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Rechercher parmi 415 chants</div>
+  <div class="chips"><a href="#chants">Nayrouz</a><a href="#chants">Croix</a><a href="#chants" aria-current="true">Kiahk</a><a href="#chants">Nativité</a><a href="#chants">Épiphanie</a><a href="#chants">Carême</a></div>
+  <ol class="tracks">
+    <li class="now"><a class="press" href="#chant"><span class="n"><span class="beats" aria-label="En lecture"><i></i><i></i><i></i><i></i></span></span><span><b>Tiparthenos</b><small>Doxologies</small></span><span class="dur num">1:42</span></a></li>
+    <li><a class="press" href="#chant"><span class="n num">2</span><span><b>Doxologie 1</b><small>Kiahk</small></span><span class="dur num">2:05</span></a></li>
+    <li><a class="press" href="#chant"><span class="n num">3</span><span><b>Doxologie 2</b><small>Kiahk</small></span><span class="dur num">1:58</span></a></li>
+    <li><a class="press" href="#chant"><span class="n num">4</span><span><b>Hiten</b><small>Kiahk</small></span><span class="dur num">0:47</span></a></li>
+    <li><a class="press" href="#chant"><span class="n num">5</span><span><b>Pachois</b><small>Kiahk</small></span><span class="dur num">1:12</span></a></li>
+    <li><a class="press" href="#chant"><span class="n num">6</span><span><b>Psaume kiahk (4 semaines)</b><small>Kiahk</small></span><span class="dur num">3:20</span></a></li>
+    <li><a class="press" href="#chant"><span class="n num">7</span><span><b>Hos de kiahk</b><small>Tasbeha</small></span><span class="dur num">4:05</span></a></li>
+  </ol>
+  <nav class="dock" aria-label="Navigation">
+    <a href="#accueil"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v10h-6v-6H9v6H3z"/></svg>Accueil</a>
+    <a href="#chants" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Chants</a>
+    <a href="#accueil" class="present" aria-label="Je suis présent"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M6 9h12"/></svg></span></a>
+    <a href="#chant"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Mon cours</a>
+    <a href="#accueil"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Compte</a>
+  </nav>
+</section>
+
+<!-- ================= CHANT ================= -->
+<section class="screen" id="s-chant">
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <div class="np-top"><a href="#accueil" aria-label="Fermer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></a><span>Cours de Saint Antoine</span><a href="#chant" aria-label="Plus"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></a></div>
+  <div class="np-art">
+    <span class="cymbal"></span>
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M12 13v4M10 15h4"/></svg>
+    <h1 class="d"><span class="sr-only">Doxologie</span><span aria-hidden="true"><span class="lettrine">D</span>oxologie</span></h1>
+    <p>Nayrouz · appris le 20 septembre</p>
+  </div>
+  <div class="np-body" data-player>
+    <div class="beats" aria-hidden="true"><i data-beat></i><i data-beat></i><i data-beat></i><i data-beat></i><i data-beat></i><i data-beat></i><i data-beat></i><i data-beat></i><i data-beat></i><i data-beat></i><i data-beat></i><i data-beat></i><i data-beat></i><i data-beat></i><i data-beat></i><i data-beat></i></div>
+    <div class="np-times num"><span data-time>0:00</span><span>0:08</span></div>
+    <div class="np-ctrl"><button class="side press">−10 s</button>
+      <button class="bigplay press" data-play aria-label="Écouter la Doxologie"><svg class="tri" width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="pause" width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+      <button class="side press">1×</button></div>
+  </div>
+  <div class="np-sheet"><div class="grab"></div><div class="seg"><span class="on">Paroles</span><span>Point rite</span></div><p>Glisse vers le haut pour lire les paroles pendant l’écoute.</p></div>
+</section>
+
+<script src="screens.js"></script>
+</body>
+</html>

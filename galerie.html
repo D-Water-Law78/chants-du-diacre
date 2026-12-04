@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chants du Diacre · versions</title>
+<link rel="icon" href="img/icons/favicon-32.png">
+<style>
+/* VOICE  calme et précis : un banc d'essai, les versions sont les seules choses en couleur
+   IDEA   la table lumineuse d'un atelier : des téléphones posés côte à côte, un à la fois ou tous
+   PICTURE le téléphone vivant de chaque version, qu'on touche
+   COLOUR pierre claire et encre ; la couleur ne vient que des versions
+   TYPE   system-ui, quatre tailles ; LAYOUT liste des versions à gauche, téléphones au centre, fiche à droite */
+:root { --bg: #E6E4DF; --panel: #FFFFFF; --ink: #161614; --ink2: #3E3D39; --mute: #6A6862; --line: rgba(22,22,20,.12); --sel: #161614; --ease: cubic-bezier(.23, 1, .32, 1); }
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.app { display: grid; grid-template-columns: 280px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); height: 100dvh; }
+
+/* Barre du haut */
+.bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 14px 20px; border-bottom: 1px solid var(--line); background: var(--bg); }
+.bar h1 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -.01em; margin-right: auto; }
+.bar h1 span { color: var(--mute); font-weight: 500; }
+.seg { display: inline-flex; background: rgba(22,22,20,.07); border-radius: 12px; padding: 3px; }
+.seg button { border: 0; background: none; height: 38px; padding: 0 14px; border-radius: 9px; font-weight: 600; font-size: 14px; color: var(--ink2); transition: background-color .15s ease, transform .16s var(--ease); }
+.seg button:active { transform: scale(.97); }
+.seg button[aria-pressed="true"] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+
+/* Liste des versions */
+.rail { border-right: 1px solid var(--line); overflow-y: auto; padding: 14px 12px 24px; }
+.rail h2 { margin: 14px 8px 8px; font-size: 13px; font-weight: 700; color: var(--mute); }
+.rail h2:first-child { margin-top: 2px; }
+.ver { width: 100%; display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; text-align: left; border: 0; background: none; padding: 10px; border-radius: 14px; transition: background-color .15s ease, transform .16s var(--ease); }
+.ver:active { transform: scale(.98); }
+.ver[aria-current="true"], .ver[aria-pressed="true"] { background: var(--panel); box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+.ver .sw, .sw { display: grid; width: 44px; height: 44px; border-radius: 12px; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; box-shadow: inset 0 0 0 1px rgba(0,0,0,.1); }
+.sw i:first-child { grid-row: span 2; }
+.ver b { display: block; font-size: 15px; font-weight: 700; }
+.ver span { display: block; font-size: 13px; color: var(--mute); line-height: 1.3; }
+.ver .tick { width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--line); display: none; place-items: center; }
+.compare .ver .tick { display: grid; }
+.ver:not([aria-pressed="true"]) .tick svg { visibility: hidden; }
+.ver[aria-pressed="true"] .tick { background: var(--ink); border-color: var(--ink); color: #fff; }
+@media (hover: hover) and (pointer: fine) { .ver:hover { background: rgba(255,255,255,.55); } }
+
+/* Scène */
+.stage { overflow: auto; padding: 22px 24px 40px; }
+.single { display: grid; grid-template-columns: auto minmax(260px, 380px); gap: 32px; align-items: start; justify-content: center; }
+.phones { display: grid; gap: 24px; justify-content: center; }
+.phone { margin: 0; }
+.frame { position: relative; width: var(--pw, 360px); aspect-ratio: 390 / 844; border-radius: calc(var(--pw, 360px) * .1); overflow: hidden; background: #000; box-shadow: 0 0 0 7px #161614, 0 28px 50px -26px rgba(0,0,0,.5); }
+.frame iframe { position: absolute; top: 0; left: 0; width: 390px; height: 844px; border: 0; transform-origin: 0 0; }
+.phone figcaption { margin-top: 16px; display: flex; justify-content: space-between; gap: 10px; align-items: baseline; font-size: 14px; }
+.phone figcaption b { font-size: 15px; }
+.phone figcaption a, .card a { color: var(--mute); }
+.card { background: var(--panel); border-radius: 22px; padding: 22px; position: sticky; top: 0; }
+.card .k { font-size: 13px; font-weight: 700; color: var(--mute); }
+.card h2 { margin: 4px 0 0; font-size: 40px; line-height: 1.02; font-weight: 800; letter-spacing: -.035em; }
+.card p { margin: 12px 0 0; color: var(--ink2); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.chip { display: flex; align-items: center; gap: 8px; font: 12px/1 ui-monospace, Menlo, monospace; color: var(--ink2); }
+.chip i { width: 26px; height: 26px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+.card h3 { margin: 20px 0 0; font-size: 14px; font-weight: 700; }
+.card h3 span { display: block; font-weight: 500; color: var(--mute); font-size: 13px; }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.presets button { height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); font-weight: 600; font-size: 13px; transition: transform .16s var(--ease); }
+.presets button:active { transform: scale(.96); }
+.presets button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.allscr h4 { font-size: 12px; font-weight: 700; color: var(--mute); margin-top: 12px; }
+.allscr .presets { margin-top: 6px; }
+.picks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.pick { display: flex; align-items: center; gap: 10px; padding: 6px; border-radius: 12px; border: 1px solid var(--line); cursor: pointer; }
+.pick input { width: 34px; height: 34px; border: 0; padding: 0; border-radius: 9px; background: none; cursor: pointer; flex: none; }
+.pick input::-webkit-color-swatch-wrapper { padding: 0; }
+.pick input::-webkit-color-swatch { border: 0; border-radius: 9px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
+.pick input::-moz-color-swatch { border: 0; border-radius: 9px; }
+.pick b { display: block; font-size: 13px; }
+.pick code { font: 12px/1.2 ui-monospace, Menlo, monospace; color: var(--mute); }
+.picks.sm { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; align-items: center; }
+.pick.sm { padding: 0; border: 0; }
+.pick.sm input { width: 28px; height: 28px; }
+.reset.sm { width: 28px; height: 28px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel); font-weight: 700; }
+.acts { display: flex; gap: 8px; margin-top: 10px; }
+.acts button { flex: 1; height: 38px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); font-weight: 600; font-size: 13px; transition: transform .16s var(--ease); }
+.acts button:active { transform: scale(.97); }
+.card dl { margin: 18px 0 0; display: grid; gap: 12px; }
+.card dt { font-weight: 700; font-size: 14px; }
+.card dd { margin: 2px 0 0; color: var(--ink2); font-size: 14px; }
+.nav2 { display: flex; gap: 8px; margin-top: 18px; }
+.nav2 button { flex: 1; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); font-weight: 700; transition: transform .16s var(--ease); }
+.nav2 button:active { transform: scale(.97); }
+.hint { margin-top: 10px; font-size: 13px; color: var(--mute); }
+.empty { text-align: center; color: var(--mute); padding: 60px 20px; }
+.tag { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: rgba(22,22,20,.08); font-size: 12px; font-weight: 700; color: var(--ink2); vertical-align: 2px; }
+
+@media (max-width: 900px) {
+  .app { grid-template-columns: 1fr; grid-template-rows: auto auto minmax(0, 1fr); height: auto; min-height: 100dvh; }
+  .rail { border-right: 0; border-bottom: 1px solid var(--line); display: flex; gap: 6px; overflow-x: auto; padding: 10px 12px; scroll-snap-type: x mandatory; }
+  .rail h2 { display: none; }
+  .ver { width: auto; flex: none; grid-template-columns: 36px auto auto; scroll-snap-align: start; padding: 8px 10px; }
+  .ver .sw { width: 36px; height: 36px; }
+  .ver span span { display: none; }
+  .single { grid-template-columns: 1fr; justify-items: center; }
+  .card { position: static; width: 100%; max-width: 520px; }
+  .stage { padding: 18px 12px 40px; overflow: visible; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="bar">
+    <h1>Chants du Diacre <span>· les versions</span></h1>
+    <div class="seg" role="group" aria-label="Affichage" id="modes">
+      <button data-mode="single">Une version</button><button data-mode="compare">Comparer</button><button data-mode="all">Toutes</button>
+    </div>
+    <div class="seg" role="group" aria-label="Écran" id="screens">
+      <button data-screen="accueil">Accueil</button><button data-screen="chants">Chants</button><button data-screen="chant">Un chant</button>
+    </div>
+  </header>
+  <nav class="rail" id="rail" aria-label="Versions"></nav>
+  <main class="stage" id="stage"></main>
+</div>
+
+<script>
+{
+  const V = [
+    { id: 'lumiere', round: 7, name: 'Lumière', file: 'lumiere', insp: 'Le premium en clair : blanc, feuille d’or et arches',
+      vars: [['--paper', '#FFFFFF', 'Fond'], ['--stone', '#F3F1EC', 'Pierre'], ['--ink', '#16140F', 'Encre'], ['--leaf', '#B08227', 'Or'], ['--lapis', '#1E3A8A', 'Lapis']],
+      presets: { 'Or et lapis': {}, 'Or et pourpre': { '--lapis': '#6A1F3A' }, 'Or et vert': { '--lapis': '#1F5A43' }, 'Argent': { '--leaf': '#8C939C', '--leaf-2': '#D7DCE2', '--lapis': '#22303F' } },
+      text: 'Tout en clair, sobre et lumineux. Une seule forme revient partout : l’arche des niches d’icônes et des fenêtres d’église, bordée de feuille d’or. Tout est centré comme sur une iconostase : l’icône dans son arche, le titre dessous, une seule action.',
+      changes: ['Accueil : l’icône dans son arche dorée, puis « Ce soir » et deux cartes', 'Chants : chaque période dans une arche', 'Un chant : l’arche avec un anneau d’or qui se remplit pendant l’écoute'] },
+    { id: 'studio', round: 7, name: 'Studio', file: 'studio', insp: 'Une salle de répétition : on travaille les chants',
+      vars: [['--bg', '#F4F5F2', 'Fond'], ['--ink', '#101418', 'Encre'], ['--go', '#007A55', 'Par cœur'], ['--sky', '#3D7BFF', 'À l’oreille'], ['--sun', '#FFB020', 'Les paroles'], ['--rec', '#D9342B', 'Enregistrer']],
+      presets: { 'Studio': {}, 'Doux': { '--go': '#3E9C7E', '--sky': '#6C8FD6', '--sun': '#E0A94A', '--rec': '#D9665D' } },
+      text: 'On ne regarde pas les chants, on les travaille. C’est la version la plus complète : tous les écrans de l’appli, côté élève et côté serviteur. Les réglages marchent vraiment (Moi : mode clair, sombre ou auto, taille des paroles, traduction français ou arabe, vitesse, rappel, écoute sans réseau), et ce que le serviteur valide arrive dans l’appli de l’élève. Une séance du soir avec un objectif, trois niveaux par chant (à l’oreille, les paroles, par cœur), deux exercices, le cours, la présence par QR code, le compte, puis l’appel, « Faire réciter » et le tableau du cours pour le serviteur.',
+      all: [['Élève', [['connexion', 'Connexion'], ['accueil', 'Séance'], ['chants', 'Chants'], ['chant', 'Un chant'], ['quiz', 'Exercice paroles'], ['atoi', 'À toi de chanter'], ['cours', 'Mon cours'], ['present', 'Je suis présent'], ['moi', 'Moi']]], ['Serviteur', [['serv', 'Espace serviteur'], ['appel', 'Appel'], ['reciter', 'Faire réciter'], ['tableau', 'Tableau du cours']]]],
+      changes: ['Séance : l’objectif du soir, les 3 chants, ce que le serviteur a validé', 'Un chant : phrases, boucle A-B, deux exercices', 'Moi : série, statistiques, réglages d’écoute, compte, accès serviteur', 'Serviteur : appel par QR code, faire réciter et valider, tableau qui sait quoi'] },
+    { id: 'console', round: 7, name: 'Console', file: 'console', insp: 'Un petit appareil : écran orange et vraies touches',
+      vars: [['--shell', '#D5D7DA', 'Coque'], ['--key', '#F4F5F6', 'Touches'], ['--lcd', '#141412', 'Écran'], ['--glow', '#FF7A1A', 'Lumière'], ['--hot', '#D23B15', 'Touche vive']],
+      presets: { 'Orange': {}, 'Vert phosphore': { '--glow': '#59F28A', '--dim': '#1E5A31', '--hot': '#1F8A4C' }, 'Bleu': { '--glow': '#5CC8FF', '--dim': '#1B4A66', '--hot': '#2563EB' }, 'Noir': { '--shell': '#2A2A28', '--key': '#3A3A37', '--ink': '#F2F1EC', '--mute': '#A9A8A1' } },
+      text: 'L’appli comme un objet qu’on tient en main : une coque grise, un écran à cristaux orange, de vraies touches qui s’enfoncent, un bouton rond qu’on tourne pour la vitesse. La bibliothèque se parcourt avec des flèches, comme sur un baladeur.',
+      changes: ['Accueil : l’écran du jour et quatre grosses touches', 'Chants : une liste sur l’écran, flèches et « Ouvrir »', 'Un chant : vumètre, paroles sur l’écran, bouton rond de vitesse'] },
+    { id: 'veillee', round: 6, name: 'Veillée', file: 'veillee', insp: 'Calquée sur les meilleures applis de prière et d’audio guidé',
+      vars: [['--night', '#0B0B12', 'Nuit'], ['--surface', '#171722', 'Cartes'], ['--candle', '#F3B562', 'Cierge'], ['--plum', '#5A1F2B', 'Vin'], ['--sea', '#1E3D2F', 'Vert icône'], ['--rust', '#8A3A1E', 'Brique'], ['--ochre', '#6B5420', 'Ocre']],
+      presets: { 'Cierge': {}, 'Aube': { '--candle': '#F0C9A8', '--plum': '#6A3A40', '--sea': '#3E4A3A' }, 'Or': { '--candle': '#E8C46A', '--plum': '#3E2418', '--sea': '#24301F', '--rust': '#6B2414' }, 'Lapis': { '--night': '#070B1A', '--surface': '#121A33', '--candle': '#E8C46A', '--plum': '#1C2C66', '--sea': '#163A5A' } },
+      text: 'Le modèle : les applications de prière et de méditation les plus soignées (du type Hallow ou Calm). Un rendez-vous chaque soir, des parcours sur plusieurs soirs, des séances illustrées par les icônes, une série de soirs pour garder le rythme, et un lecteur pensé pour apprendre : vitesse 0,75×, répéter une phrase, paroles en volet.',
+      changes: ['Accueil : le chant du soir en grand, le parcours « Prêt pour Kiahk » en 6 soirs, les chants du cours', 'Chants : des parcours à commencer, puis les périodes en tuiles', 'Un chant : pochette, lecture lente, répétition phrase par phrase, paroles en volet'] },
+    { id: 'onyx', round: 5, name: 'Onyx', file: 'onyx', insp: 'Premium et sobre : graphite et champagne',
+      vars: [['--ground', '#0F0F10', 'Fond'], ['--surface', '#1A1A1C', 'Cartes'], ['--text', '#EEECE7', 'Texte'], ['--accent', '#D9C4A0', 'Accent']],
+      presets: { 'Champagne': {}, 'Platine': { '--accent': '#C9CFD8' }, 'Jade': { '--accent': '#7CC6A4' }, 'Rubis': { '--accent': '#E0727A' },
+        'Clair': { '--ground': '#F5F3EF', '--surface': '#FFFFFF', '--text': '#161513', '--mute': '#6E6B64', '--hair': 'rgba(0,0,0,.1)', '--accent': '#86652E', '--on-accent': '#FFFFFF' } },
+      text: 'Une seule couleur, des filets très fins, une grande serif légère et rien d’inutile. Chaque écran n’a qu’une action principale : reprendre, puis une liste nette. Pendant l’écoute, seul le vers chanté est allumé.',
+      changes: ['Accueil : une carte « Reprendre » et trois lignes, pas plus', 'Chants : la période qui arrive en carte champagne, puis l’index', 'Un chant : plein écran, les vers s’allument un à un'] },
+    { id: 'ligne', round: 5, name: 'Ligne', file: 'ligne', insp: 'L’année liturgique comme un plan de métro',
+      vars: [['--paper', '#FFFFFF', 'Fond'], ['--ink', '#121316', 'Encre'], ['--l1', '#E2231A', 'Ligne 1'], ['--l2', '#0057B8', 'Ligne Kiahk'], ['--l3', '#7B2D9B', 'Ligne 3'], ['--l4', '#00804F', 'Ligne 4'], ['--l5', '#F2A900', 'Ligne 5']],
+      presets: { 'Réseau': {}, 'Primaires': { '--l1': '#E10600', '--l2': '#0033A0', '--l3': '#111111', '--l4': '#00843D', '--l5': '#FFD100' }, 'Doux': { '--l1': '#E46A5E', '--l2': '#4A78C2', '--l3': '#9A6FB0', '--l4': '#4FA37E', '--l5': '#E8B44C' } },
+      text: 'Chaque période est une station, et « vous êtes ici » est marqué sur la ligne. Les familles de chants sont des lignes de couleur. Pendant l’écoute, un repère descend d’arrêt en arrêt le long des paroles.',
+      changes: ['Accueil : le prochain arrêt (Kiahk) et la ligne de l’année', 'Chants : le réseau, une ligne par famille, stations à faire défiler', 'Un chant : panneau de station et paroles en arrêts'] },
+    { id: 'cartes', round: 5, name: 'Cartes', file: 'cartes', insp: 'Des cartes à collectionner pour réviser',
+      vars: [['--felt', '#E7E0FF', 'Fond'], ['--ink', '#1B1446', 'Encre'], ['--c1', '#D93D22', 'Tomate'], ['--c2', '#19B98C', 'Menthe'], ['--c3', '#3C5BFF', 'Bleu'], ['--c4', '#FFC23D', 'Soleil']],
+      presets: { 'Lilas': {}, 'Menthe': { '--felt': '#D9F3E6', '--ink': '#0F2A22' }, 'Pêche': { '--felt': '#FFE2D2', '--ink': '#2A1410' }, 'Ciel': { '--felt': '#DCEBFF', '--ink': '#0E1B3D' } },
+      text: 'Chaque chant est une carte. L’accueil est une pile de révision qu’on fait glisser : « je la connais » ou « à revoir ». Le classeur montre les cartes gagnées et des silhouettes pour celles à apprendre. Un chant est une carte qui se retourne.',
+      changes: ['Accueil : la pile de révision du soir, à faire glisser', 'Chants : le classeur, 38 cartes sur 415', 'Un chant : la carte se retourne et montre les paroles'] },
+    { id: 'signal', round: 4, name: 'Signal', file: 'signal', insp: 'Le noir et jaune, poussé au maximum',
+      vars: [['--k', '#0B0B0B', 'Noir'], ['--y', '#FFD60A', 'Jaune'], ['--r', '#FF5A36', 'Rouge'], ['--w', '#F6F5EF', 'Texte']],
+      presets: { 'Jaune': {}, 'Orange': { '--y': '#FF8A00', '--r': '#FF3D7F' }, 'Bleu': { '--k': '#06123A', '--k2': '#11204F', '--y': '#FFD60A' }, 'Rouge': { '--y': '#FF3B2F', '--r': '#FFD60A' } },
+      text: 'Une seule chose par écran, comme des affiches. L’accueil se fait défiler en trois pages pleines : reprendre, Kiahk dans 6 jours, Présent. Pas de barre d’onglets : un gros bouton jaune ouvre un menu plein écran.',
+      changes: ['Accueil : trois pages pleines qui s’enclenchent', 'Chants : les périodes en très gros, la période qui arrive en jaune', 'Un chant : les paroles s’allument ligne à ligne pendant l’écoute'] },
+    { id: 'vitrail', round: 4, name: 'Vitrail', file: 'vitrail', insp: 'Les vitraux : verres de couleur sertis de plomb',
+      vars: [['--lead', '#0E0E12', 'Plomb'], ['--ruby', '#C8102E', 'Rubis'], ['--sapphire', '#1546C9', 'Saphir'], ['--emerald', '#0A7F50', 'Émeraude'], ['--amber', '#F2A900', 'Ambre'], ['--rose', '#C93A6C', 'Rose']],
+      text: 'Des verres rubis, saphir, émeraude et ambre, séparés par des joints noirs. L’accueil est une mosaïque de vitres. La bibliothèque est une rosace qu’on touche. Pendant la lecture, les pétales s’allument un à un.',
+      changes: ['Accueil : une mosaïque de vitres, chacune une action', 'Chants : une rosace des périodes, à toucher', 'Un chant : une rosace de lecture qui s’allume'] },
+    { id: 'tissu', round: 4, name: 'Tissu', file: 'tissu', insp: 'Les bandes tissées des textiles coptes',
+      vars: [['--saffron', '#F7A600', 'Safran'], ['--indigo', '#22339A', 'Indigo'], ['--madder', '#C63B22', 'Garance'], ['--leaf', '#2E7D4F', 'Feuille'], ['--soft', '#FFF4D6', 'Lin']],
+      text: 'Safran, indigo et garance, avec des lisières en zigzag. L’accueil défile de côté, chapitre par chapitre, puis la semaine se lit comme une frise avec les dates coptes.',
+      changes: ['Accueil : des chapitres qui défilent de côté et la frise de la semaine', 'Chants : une bande de couleur par période', 'Un chant : un fil qui avance et les paroles en deux colonnes'] },
+    { id: 'naqus', round: 3, name: 'Naqus', file: 'naqus', insp: 'Les cymbales et le triangle du diacre',
+      vars: [['--brass', '#D9A21B', 'Laiton'], ['--ink', '#111111', 'Encre'], ['--ground', '#F4F3EF', 'Fond'], ['--night', '#121212', 'Nuit']],
+      text: 'L’écoute d’abord, comme une application de musique, avec les points de battue comme signature.',
+      changes: ['Accueil : carte laiton « Reprendre »', 'Chants : liste de pistes avec filtres', 'Un chant : écran d’écoute sombre'] },
+    { id: 'nateega', round: 3, name: 'Nateega', file: 'nateega', insp: 'Le calendrier copte à effeuiller',
+      vars: [['--paper', '#FFFFFF', 'Papier'], ['--ink', '#121212', 'Encre'], ['--red', '#D22B1F', 'Rouge'], ['--wall', '#ECEBE7', 'Mur']],
+      text: 'La feuille du jour : grand chiffre copte, saint fêté, temps liturgique, impression noir et rouge.',
+      changes: ['Accueil : la feuille du 25 Hatour', 'Chants : l’année copte en liste', 'Un chant : titre, faits, piste à traits'] },
+    { id: 'fanous', round: 3, name: 'Fanous', file: 'fanous', insp: 'Les icônes néo-coptes',
+      vars: [['--ochre', '#E3A73A', 'Ocre'], ['--red', '#B3301E', 'Rouge'], ['--cobalt', '#1D4C9E', 'Cobalt'], ['--ink', '#16120E', 'Encre'], ['--gold', '#F2C14E', 'Or']],
+      text: 'Aplats ocre, rouge et cobalt, contours noirs, auréoles d’or.',
+      changes: ['Accueil : champ ocre et carte à cheval', 'Chants : mosaïque de panneaux', 'Un chant : auréole de lecture'] }
+  ];
+  const ROUNDS = [[7, 'Tour 7 · nouvelles'], [6, 'Tour 6 · modèle premium'], [5, 'Tour 5'], [4, 'Tour 4'], [3, 'Tour 3 · historique']];
+  const SCREENS = { accueil: 'Accueil', chants: 'Chants', chant: 'Un chant' };
+  const store = { get(k, d) { try { return localStorage.getItem('galerie-' + k) || d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('galerie-' + k, v); } catch (e) {} } };
+  let mode = store.get('mode', 'single'), screen = store.get('screen', 'accueil');
+  let current = (location.hash.slice(1) && V.some(v => v.id === location.hash.slice(1))) ? location.hash.slice(1) : 'lumiere';
+  let picked = store.get('picked4', 'lumiere,veillee').split(',').filter(id => V.some(v => v.id === id));
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const byId = id => V.find(v => v.id === id);
+
+  // Couleurs modifiées en direct : gardées par version dans le navigateur
+  const over = {};
+  V.forEach(v => { try { over[v.id] = JSON.parse(store.get('colors-' + v.id, '{}')); } catch (e) { over[v.id] = {}; } });
+  const col = (v, name, def) => over[v.id][name] || def;
+  const save = v => store.set('colors-' + v.id, JSON.stringify(over[v.id]));
+  function apply(f) {
+    const v = byId(f.dataset.id); let d; try { d = f.contentDocument; } catch (e) { return; }
+    if (!v || !d || !d.documentElement) return;
+    const st = d.documentElement.style;
+    for (let i = st.length - 1; i >= 0; i--) if (st[i].startsWith('--')) st.removeProperty(st[i]);
+    Object.entries(over[v.id]).forEach(([k, val]) => { if (k.startsWith('--')) st.setProperty(k, val); });
+  }
+  function refresh(v) {
+    document.querySelectorAll('.frame iframe[data-id="' + v.id + '"]').forEach(apply);
+    document.querySelectorAll('[data-sw="' + v.id + '"]').forEach(el => { el.outerHTML = sw(v); });
+    document.querySelectorAll('input[type=color][data-v="' + v.id + '"]').forEach(inp => {
+      const def = v.vars.find(x => x[0] === inp.dataset.k)[1]; inp.value = col(v, inp.dataset.k, def);
+      const code = inp.closest('label').querySelector('code'); if (code) code.textContent = inp.value.toUpperCase();
+    });
+    document.querySelectorAll('[data-preset-of="' + v.id + '"] button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.preset === (over[v.id].__preset || Object.keys(v.presets || {})[0]))));
+  }
+  const sw = v => '<span class="sw" data-sw="' + v.id + '" aria-hidden="true">' + v.vars.slice(0, 3).map(x => '<i style="background:' + col(v, x[0], x[1]) + '"></i>').join('') + '</span>';
+  function editor(v, compact) {
+    const inputs = v.vars.map(x => '<label class="pick' + (compact ? ' sm' : '') + '" title="' + esc(x[2]) + '"><input type="color" data-v="' + v.id + '" data-k="' + x[0] + '" value="' + col(v, x[0], x[1]) + '">' +
+      (compact ? '' : '<span><b>' + esc(x[2]) + '</b><code>' + col(v, x[0], x[1]).toUpperCase() + '</code></span>') + '</label>').join('');
+    if (compact) return '<div class="picks sm">' + inputs + '<button class="reset sm" data-reset="' + v.id + '" title="Couleurs d’origine">↺</button></div>';
+    const pre = v.presets ? '<div class="presets" data-preset-of="' + v.id + '">' + Object.keys(v.presets).map((n, i) => '<button data-preset="' + esc(n) + '" aria-pressed="' + ((over[v.id].__preset || Object.keys(v.presets)[0]) === n) + '">' + esc(n) + '</button>').join('') + '</div>' : '';
+    return '<h3>Couleurs <span>touche une pastille pour la changer, le téléphone suit</span></h3>' + pre + '<div class="picks">' + inputs + '</div>' +
+      '<div class="acts"><button data-reset="' + v.id + '">Couleurs d’origine</button><button data-copy="' + v.id + '">Copier pour Claude</button></div>';
+  }
+
+  function rail() {
+    const group = r => V.filter(v => v.round === r).map(v => {
+      const on = mode === 'compare' ? picked.includes(v.id) : v.id === current;
+      const attr = mode === 'compare' ? 'aria-pressed="' + on + '"' : (on ? 'aria-current="true"' : '');
+      return '<button class="ver" data-id="' + v.id + '" ' + attr + '>' + sw(v) + '<span><b>' + esc(v.name) + '</b><span>' + esc(v.insp) + '</span></span>' +
+        '<span class="tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span></button>';
+    }).join('');
+    $('rail').innerHTML = ROUNDS.map(([r, t]) => '<h2>' + t + '</h2>' + group(r)).join('');
+    $('app').classList.toggle('compare', mode === 'compare');
+  }
+  function phone(v, w, withEditor) {
+    return '<figure class="phone" style="--pw:' + w + 'px"><div class="frame"><iframe data-id="' + v.id + '" title="' + esc(v.name + ', ' + SCREENS[screen]) + '" src="maquettes/' + v.file + '.html#' + screen + '" style="transform:scale(' + (w / 390) + ')"></iframe></div>' +
+      '<figcaption><b>' + esc(v.name) + (v.round < 7 ? '<span class="tag">tour ' + v.round + '</span>' : '') + '</b><a href="maquettes/' + v.file + '.html#' + screen + '" target="_blank" rel="noopener">Ouvrir seule</a></figcaption>' +
+      (withEditor ? editor(v, true) : '') + '</figure>';
+  }
+  function allScreens(v) {
+    if (!v.all) return '';
+    return '<div class="allscr"><h3>Tous les écrans <span>touche pour afficher l’écran dans le téléphone</span></h3>' + v.all.map(([g, list]) => '<h4>' + esc(g) + '</h4><div class="presets">' + list.map(([h, n]) => '<button data-goto="' + h + '" aria-pressed="' + (h === screen) + '">' + esc(n) + '</button>').join('') + '</div>').join('') + '</div>';
+  }
+  function phoneWidth(n) {
+    const st = $('stage'), avail = st.clientWidth - 48, h = Math.max(520, window.innerHeight - st.getBoundingClientRect().top - 150);
+    const byH = Math.floor(h * 390 / 844);
+    if (n === 1) return Math.max(280, Math.min(byH, 390, avail));
+    return Math.max(220, Math.min(byH, 390, Math.floor((avail - (n - 1) * 24) / n)));
+  }
+  function wire() { document.querySelectorAll('.frame iframe').forEach(f => { f.addEventListener('load', () => apply(f)); apply(f); }); }
+  function render() {
+    document.querySelectorAll('#modes button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+    document.querySelectorAll('#screens button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.screen === screen)));
+    rail();
+    const st = $('stage');
+    if (mode === 'single') {
+      const v = byId(current), i = V.indexOf(v);
+      st.innerHTML = '<div class="single"><div class="phones">' + phone(v, phoneWidth(1)) + '</div>' +
+        '<aside class="card"><span class="k">' + (v.round === 7 ? 'Nouvelle version · tour 7' : 'Version précédente · tour ' + v.round) + '</span><h2>' + esc(v.name) + '</h2>' +
+        '<p><b>' + esc(v.insp) + '.</b> ' + esc(v.text) + '</p>' + allScreens(v) + editor(v, false) +
+        '<dl>' + v.changes.map(c => { const [a, b] = c.split(' : '); return '<div><dt>' + esc(a) + '</dt><dd>' + esc(b) + '</dd></div>'; }).join('') + '</dl>' +
+        '<div class="nav2"><button id="prev">← ' + esc(V[(i + V.length - 1) % V.length].name) + '</button><button id="next">' + esc(V[(i + 1) % V.length].name) + ' →</button></div>' +
+        '<p class="hint">Flèches gauche et droite du clavier pour changer de version. Le téléphone se touche : boutons, onglets, lecture.</p></aside></div>';
+      $('prev').onclick = () => go(-1); $('next').onclick = () => go(1);
+    } else if (mode === 'compare') {
+      const list = picked.map(byId).filter(Boolean);
+      st.innerHTML = list.length ? '<div class="phones" style="grid-template-columns:repeat(' + list.length + ', auto)">' + list.map(v => phone(v, phoneWidth(list.length), true)).join('') + '</div>' +
+        '<p class="hint" style="text-align:center">Coche jusqu’à 3 versions dans la liste. Les pastilles sous chaque téléphone changent ses couleurs.</p>'
+        : '<p class="empty">Coche 2 ou 3 versions dans la liste pour les comparer.</p>';
+    } else {
+      const w = Math.max(220, Math.min(300, Math.floor((st.clientWidth - 48 - 2 * 24) / 3)));
+      st.innerHTML = '<div class="phones" style="grid-template-columns:repeat(auto-fill, ' + w + 'px)">' + V.map(v => phone(v, w)).join('') + '</div>';
+    }
+    wire();
+  }
+  function go(d) { const i = V.findIndex(v => v.id === current); current = V[(i + d + V.length) % V.length].id; location.hash = current; }
+
+  $('modes').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mode = b.dataset.mode; store.set('mode', mode); render(); });
+  $('screens').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; screen = b.dataset.screen; store.set('screen', screen);
+    document.querySelectorAll('#screens button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll('.frame iframe').forEach(f => { f.src = f.src.replace(/#.*$/, '') + '#' + screen; });
+    document.querySelectorAll('.phone figcaption a').forEach(a => { a.href = a.href.replace(/#.*$/, '') + '#' + screen; });
+  });
+  $('rail').addEventListener('click', e => {
+    const b = e.target.closest('.ver'); if (!b) return;
+    const id = b.dataset.id;
+    if (mode === 'compare') {
+      picked = picked.includes(id) ? picked.filter(x => x !== id) : picked.concat(id).slice(-3);
+      store.set('picked4', picked.join(',')); render();
+    } else if (mode === 'all') { mode = 'single'; store.set('mode', mode); current = id; location.hash = id; render(); }
+    else { current = id; location.hash = id; }
+  });
+  // Éditeur de couleurs
+  $('stage').addEventListener('input', e => {
+    const inp = e.target.closest('input[type=color]'); if (!inp) return;
+    const v = byId(inp.dataset.v); over[v.id][inp.dataset.k] = inp.value; delete over[v.id].__preset; save(v); refresh(v);
+  });
+  $('stage').addEventListener('click', e => {
+    const g = e.target.closest('[data-goto]');
+    if (g) {
+      document.querySelectorAll('[data-goto]').forEach(b => b.setAttribute('aria-pressed', String(b === g)));
+      document.querySelectorAll('.frame iframe').forEach(f => { f.src = f.src.replace(/#.*$/, '') + '#' + g.dataset.goto; });
+      document.querySelectorAll('.phone figcaption a').forEach(a => { a.href = a.href.replace(/#.*$/, '') + '#' + g.dataset.goto; });
+      return;
+    }
+    const p = e.target.closest('[data-preset]'), r = e.target.closest('[data-reset]'), c = e.target.closest('[data-copy]');
+    if (p) { const v = byId(p.closest('[data-preset-of]').dataset.presetOf); over[v.id] = Object.assign({}, v.presets[p.dataset.preset], { __preset: p.dataset.preset }); save(v); refresh(v); }
+    if (r) { const v = byId(r.dataset.reset); over[v.id] = {}; save(v); refresh(v); }
+    if (c) {
+      const v = byId(c.dataset.copy), txt = v.name + ' : ' + v.vars.map(x => x[2] + ' ' + col(v, x[0], x[1]).toUpperCase()).join(', ');
+      const done = () => { c.textContent = 'Copié, colle-le dans le chat'; setTimeout(() => { c.textContent = 'Copier pour Claude'; }, 2200); };
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, () => prompt('Copie ce texte :', txt)); else prompt('Copie ce texte :', txt);
+    }
+  });
+  addEventListener('hashchange', () => { const id = location.hash.slice(1); if (byId(id)) { current = id; if (mode !== 'compare') render(); } });
+  addEventListener('keydown', e => {
+    if (mode !== 'single' || e.target.closest('input, textarea')) return;
+    if (e.key === 'ArrowRight') go(1); else if (e.key === 'ArrowLeft') go(-1);
+  });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(render, 150); });
+  render();
+}
+</script>
+</body>
+</html>

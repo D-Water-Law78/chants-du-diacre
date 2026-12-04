@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F4F5F2">
+<title>Studio · Chants du Diacre</title>
+<link rel="icon" href="../img/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../img/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Chants">
+<link rel="stylesheet" href="base.css">
+<style>
+/* Direction N · Studio, application complète. L'appli comme une salle de répétition :
+   côté élève, une séance du soir, trois niveaux par chant (à l'oreille, les paroles, par cœur),
+   des exercices, le cours, la présence et le compte ; côté serviteur, l'appel, « Faire réciter »
+   et le tableau du cours. Chaque écran a son adresse (#accueil, #moi, #reciter…). */
+:root {
+  --bg: #F4F5F2; --panel: #FFFFFF; --ink: #101418; --mute: #5F6670; --line: rgba(16,20,24,.1);
+  --go: #007A55; --rec: #D9342B; --sky: #3D7BFF; --sun: #FFB020; --track: #E6E9E4;
+  --inv: #101418; --on-inv: #FFFFFF; --inv-mute: #AEB5BE; --soft: #F0F2EE; --bar: #C9CEC8; --seg-on: #FFFFFF;
+  --g-tint: #DDF4EC; --g-text: #00684A; --g-ink: #00412E; --b-tint: #E3ECFF; --b-text: #1E4DB8; --b-soft: #BFD3FF;
+  --y-tint: #FFF0CC; --y-text: #7A4F00; --y-ink: #4A3000; --r-tint: #FDE3E1; --r-text: #A61E16;
+  --lyric: 26px;
+  --ease: cubic-bezier(.23, 1, .32, 1);
+  color-scheme: light;
+}
+/* Mode sombre : choisi dans Moi > Apparence (ou « Auto », qui suit le téléphone) */
+:root[data-theme="dark"] {
+  --bg: #0D1013; --panel: #171B20; --ink: #EEF1EC; --mute: #9AA3AD; --line: rgba(255,255,255,.09);
+  --go: #0B8560; --rec: #D9342B; --sky: #5B8EFF; --sun: #FFB020; --track: #2A3037;
+  --inv: #EEF1EC; --on-inv: #0D1013; --inv-mute: #4F5761; --soft: #222830; --bar: #3A424B; --seg-on: #3A424B;
+  --g-tint: #11342A; --g-text: #6FD8AE; --g-ink: #C9F2E0; --b-tint: #1A2747; --b-text: #9CB8FF; --b-soft: #2F4778;
+  --y-tint: #3A2E10; --y-text: #FFCF70; --y-ink: #FFE7B0; --r-tint: #3D1715; --r-text: #FF9890;
+  color-scheme: dark;
+}
+:root[data-size="l"] { --lyric: 31px; }
+:root[data-size="xl"] { --lyric: 37px; }
+:root[data-tr="ar"] .tr-fr, :root[data-tr="fr"] .tr-ar, :root[data-tr="none"] .tr-fr, :root[data-tr="none"] .tr-ar { display: none !important; }
+body { transition: background-color .25s ease, color .25s ease; }
+body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: -.01em; }
+.x { font-weight: 800; letter-spacing: -.035em; line-height: 1; }
+.press { transition: transform .16s var(--ease); }
+.press:active { transform: scale(.97); }
+.pad { padding: 0 18px 120px; }
+.status { margin: 0 -18px; }
+.k { font-size: 13px; font-weight: 700; color: var(--mute); }
+.card { background: var(--panel); border-radius: 22px; padding: 16px; }
+.h1 { font-size: 36px; margin-top: 12px; }
+.sub { color: var(--mute); font-size: 15px; margin-top: 4px; }
+.sec { display: flex; justify-content: space-between; align-items: baseline; margin: 22px 2px 10px; }
+.sec h2 { font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
+.sec a, .sec span { font-size: 14px; font-weight: 700; color: var(--mute); }
+.btn { height: 50px; border-radius: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 800; font-size: 16px; width: 100%; }
+.btn.dark { background: var(--inv); color: var(--on-inv); }
+.btn.go { background: var(--go); color: #fff; }
+.btn.line { background: var(--panel); box-shadow: 0 0 0 1px var(--line); }
+.btn.red { background: var(--r-tint); color: var(--r-text); }
+.bk { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; min-height: 30px; }
+.bk a { display: flex; align-items: center; gap: 4px; font-weight: 700; color: var(--mute); }
+.pill { font-size: 13px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+.pill.g { color: var(--g-text); background: var(--g-tint); }
+.pill.b { color: var(--b-text); background: var(--b-tint); }
+.pill.y { color: var(--y-text); background: var(--y-tint); }
+.pill.r { color: var(--r-text); background: var(--r-tint); }
+.lettrine { font-weight: 400; }
+.hello .lettrine, .ttl .lettrine { color: var(--go); vertical-align: -.06em; }
+
+/* Accueil */
+.top { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+.top img { width: 38px; height: 38px; border-radius: 12px; }
+.hello { font-size: 30px; margin-top: 14px; }
+.goal { margin-top: 16px; display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; }
+.donut { width: 92px; height: 92px; border-radius: 50%; background: conic-gradient(var(--go) 0 33%, var(--track) 0); display: grid; place-items: center; }
+.donut span { width: 68px; height: 68px; border-radius: 50%; background: var(--panel); display: grid; place-items: center; font-weight: 800; font-size: 22px; }
+.goal b { font-size: 20px; display: block; }
+.goal p { color: var(--mute); font-size: 14px; }
+.todo { margin-top: 12px; display: grid; gap: 8px; }
+.todo a { display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; background: var(--panel); border-radius: 18px; padding: 10px 12px 10px 10px; }
+.ic { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; color: #fff; flex: none; }
+.todo b { display: block; font-size: 17px; }
+.todo span span { font-size: 13px; color: var(--mute); }
+.todo .ok { color: var(--g-text); }
+.lvl { display: flex; gap: 3px; }
+.lvl i { width: 8px; height: 22px; border-radius: 3px; background: var(--track); }
+.lvl i.on { background: var(--go); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.row2 a { border-radius: 20px; padding: 14px; min-height: 104px; display: flex; flex-direction: column; justify-content: space-between; }
+.row2 .x { font-size: 34px; }
+.kiahk { background: var(--inv); color: var(--on-inv); }
+.kiahk .k { color: var(--inv-mute); }
+.here { background: var(--rec); color: #fff; }
+.here .k { color: #fff; }
+
+/* Onglets */
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; height: 86px; display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 12px 0; gap: 6px; background: linear-gradient(transparent, var(--bg) 24%); }
+.tabs a { height: 54px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-weight: 700; font-size: 12px; color: var(--mute); background: var(--panel); box-shadow: 0 0 0 1px var(--line); }
+.tabs a[aria-current] { background: var(--inv); color: var(--on-inv); box-shadow: none; }
+.tabs.serv a[aria-current] { background: var(--go); }
+
+/* Chants */
+.filters { display: flex; gap: 8px; margin-top: 14px; overflow-x: auto; scrollbar-width: none; }
+.filters span { flex: none; height: 36px; padding: 0 14px; border-radius: 12px; background: var(--panel); display: grid; place-items: center; font-weight: 700; font-size: 14px; box-shadow: 0 0 0 1px var(--line); }
+.filters .on { background: var(--inv); color: var(--on-inv); box-shadow: none; }
+.search { margin-top: 14px; height: 46px; border-radius: 14px; background: var(--panel); box-shadow: 0 0 0 1px var(--line); display: flex; align-items: center; gap: 8px; padding: 0 14px; color: var(--mute); }
+.legend { display: flex; gap: 14px; margin-top: 14px; font-size: 13px; color: var(--mute); font-weight: 600; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.mast { margin-top: 10px; display: grid; gap: 8px; }
+.mast a { background: var(--panel); border-radius: 18px; padding: 12px 14px; display: grid; grid-template-columns: 1fr auto; gap: 8px 10px; align-items: center; }
+.mast b { font-size: 17px; }
+.mast small { font-size: 13px; color: var(--mute); font-weight: 600; }
+.bars3 { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; }
+.bars3 i { height: 8px; border-radius: 4px; background: var(--track); position: relative; overflow: hidden; }
+.bars3 i::after { content: ''; position: absolute; inset: 0; width: var(--w, 0%); background: var(--c); border-radius: 4px; }
+.mast .grp { font-size: 14px; font-weight: 800; color: var(--mute); margin-top: 8px; display: flex; justify-content: space-between; }
+
+/* Atelier */
+.ttl { font-size: 46px; margin-top: 12px; }
+.wave { margin-top: 16px; background: var(--panel); border-radius: 22px; padding: 14px 12px 12px; }
+.phr { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.phr div { border-radius: 10px; padding: 8px 4px 6px; background: var(--soft); }
+.phr div.loop { background: var(--b-tint); box-shadow: inset 0 0 0 2px var(--sky); }
+.bars { display: flex; align-items: center; gap: 2px; height: 46px; }
+.bars i { flex: 1; border-radius: 2px; background: var(--bar); height: var(--h); transition: background-color .1s linear; }
+.bars i.hit { background: var(--go); }
+.phr small { display: block; text-align: center; font-size: 11px; font-weight: 700; color: var(--mute); margin-top: 4px; }
+.loopk { display: flex; justify-content: space-between; margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--b-text); }
+.lineb { margin-top: 14px; text-align: center; padding: 0; min-height: 66px; }
+.lineb li { list-style: none; display: none; }
+.lineb li.cur, .lineb li:first-child:not(.done):not(.cur) { display: block; }
+.lineb b { font-size: var(--lyric); font-weight: 800; letter-spacing: -.02em; }
+.lineb small { display: block; color: var(--mute); font-size: 15px; }
+.deck { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-top: 12px; }
+.deck .go { width: 70px; height: 70px; border-radius: 50%; background: var(--inv); color: var(--on-inv); display: grid; place-items: center; }
+.deck .go .pause, .deck .go.playing .tri { display: none; }
+.deck .go.playing .pause { display: block; }
+.deck .sp { justify-self: start; height: 44px; padding: 0 14px; border-radius: 14px; background: var(--panel); box-shadow: 0 0 0 1px var(--line); font-weight: 800; display: grid; place-items: center; }
+.deck .rec { justify-self: end; height: 44px; padding: 0 14px; border-radius: 14px; background: var(--r-tint); color: var(--r-text); font-weight: 800; display: flex; align-items: center; gap: 6px; }
+.deck .rec i { width: 10px; height: 10px; border-radius: 50%; background: var(--rec); }
+.ex { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.ex a { border-radius: 20px; padding: 14px; min-height: 110px; display: flex; flex-direction: column; justify-content: space-between; }
+.ex b { font-size: 18px; }
+.ex span { font-size: 13px; }
+.ex .e1 { background: var(--y-tint); color: var(--y-ink); }
+.ex .e2 { background: var(--inv); color: var(--on-inv); }
+.ex .e2 span { color: var(--inv-mute); }
+.valid { margin-top: 12px; display: flex; gap: 12px; align-items: center; }
+.valid img { width: 40px; height: 40px; border-radius: 12px; }
+.valid p { font-size: 14px; color: var(--mute); }
+.valid b { color: var(--ink); }
+
+/* Exercice paroles */
+.qprog { display: flex; gap: 4px; margin-top: 14px; }
+.qprog i { flex: 1; height: 6px; border-radius: 3px; background: var(--track); }
+.qprog i.on { background: var(--sun); }
+.qcard { margin-top: 18px; }
+.qcard .k { display: block; }
+.qcard .seq { margin-top: 10px; display: grid; gap: 6px; }
+.qcard .seq span { font-size: 20px; font-weight: 800; color: var(--mute); }
+.qcard .seq .gap { color: var(--ink); background: var(--y-tint); border-radius: 10px; padding: 6px 10px; border: 2px dashed var(--sun); }
+.choices { margin-top: 16px; display: grid; gap: 8px; }
+.choices button { text-align: left; background: var(--panel); border-radius: 16px; padding: 16px; font-weight: 800; font-size: 17px; box-shadow: 0 0 0 1px var(--line); transition: background-color .15s ease, box-shadow .15s ease, transform .16s var(--ease); }
+.choices button:active { transform: scale(.98); }
+.choices button.ok { background: var(--g-tint); box-shadow: 0 0 0 2px var(--go); }
+.choices button.no { background: var(--r-tint); box-shadow: 0 0 0 2px var(--rec); }
+.feedback { margin-top: 14px; min-height: 52px; font-weight: 700; }
+
+/* À toi de chanter */
+.stage { margin-top: 22px; text-align: center; }
+.big-ring { width: 220px; height: 220px; margin: 0 auto; border-radius: 50%; background: conic-gradient(var(--ringc, var(--sky)) calc(var(--r, 0) * 360deg), var(--track) 0); display: grid; place-items: center; transition: background .2s linear; }
+.big-ring div { width: 184px; height: 184px; border-radius: 50%; background: var(--panel); display: grid; place-items: center; padding: 18px; }
+.big-ring b { display: block; font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+.big-ring small { display: block; font-size: 13px; color: var(--mute); font-weight: 700; margin-bottom: 6px; }
+.steps { display: flex; justify-content: center; gap: 6px; margin-top: 18px; }
+.steps span { font-size: 13px; font-weight: 800; padding: 6px 10px; border-radius: 999px; background: var(--panel); color: var(--mute); box-shadow: 0 0 0 1px var(--line); }
+.steps span.on { background: var(--inv); color: var(--on-inv); box-shadow: none; }
+.verdict { display: none; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+.verdict.show { display: grid; }
+#atoi-msg { margin-top: 14px; min-height: 44px; font-weight: 700; text-align: center; }
+
+/* Cours */
+.course { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; }
+.course img { width: 64px; height: 64px; border-radius: 18px; object-fit: cover; }
+.course b { font-size: 20px; display: block; }
+.course p { font-size: 14px; color: var(--mute); }
+.next { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; background: var(--inv); color: var(--on-inv); border-radius: 18px; padding: 14px 16px; }
+.next span { font-size: 13px; color: var(--inv-mute); font-weight: 700; display: block; }
+.next b { font-size: 18px; }
+.timeline { display: grid; gap: 8px; }
+.timeline a { display: grid; grid-template-columns: 54px 1fr auto; gap: 12px; align-items: center; background: var(--panel); border-radius: 18px; padding: 10px 12px 10px 10px; }
+.date { width: 54px; height: 54px; border-radius: 14px; background: var(--soft); display: grid; place-items: center; text-align: center; line-height: 1; font-size: 12px; font-weight: 700; color: var(--mute); }
+.date b { display: block; font-size: 20px; color: var(--ink); }
+.timeline b.t { display: block; font-size: 17px; }
+.timeline small { font-size: 13px; color: var(--mute); }
+.dots { display: flex; gap: 6px; flex-wrap: wrap; }
+.dots i { width: 26px; height: 26px; border-radius: 8px; background: var(--g-tint); display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 800; color: var(--g-text); }
+.dots i.ab { background: var(--r-tint); color: var(--r-text); }
+
+/* Présent */
+.cam { margin-top: 16px; height: 360px; border-radius: 26px; background: #1B1F24; position: relative; overflow: hidden; display: grid; place-items: center; cursor: pointer; }
+.cam::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 40% 30%, #2C333B, #121518 70%); }
+.frame { position: relative; width: 200px; height: 200px; border-radius: 26px; box-shadow: 0 0 0 4px rgba(255,255,255,.9), 0 0 0 999px rgba(0,0,0,.25); }
+.frame::after { content: ''; position: absolute; left: 12px; right: 12px; height: 3px; border-radius: 2px; background: var(--go); top: 12px; animation: scan 2s ease-in-out infinite alternate; }
+@keyframes scan { to { top: calc(100% - 15px); } }
+.cam p { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; color: #fff; font-weight: 700; font-size: 14px; }
+.okbox { display: none; margin-top: 16px; text-align: center; }
+.okbox .ic { width: 84px; height: 84px; border-radius: 28px; margin: 0 auto; background: var(--go); }
+.okbox b { display: block; font-size: 26px; margin-top: 14px; }
+#s-present.done .cam { display: none; }
+#s-present.done .okbox { display: block; }
+
+/* Moi */
+.me { display: grid; grid-template-columns: 72px 1fr; gap: 14px; align-items: center; margin-top: 12px; }
+.av { width: 72px; height: 72px; border-radius: 24px; background: var(--inv); color: var(--on-inv); display: grid; place-items: center; font-size: 32px; }
+.av .lettrine { color: var(--on-inv); vertical-align: 0; }
+.me b { font-size: 24px; font-weight: 800; letter-spacing: -.03em; display: block; }
+.me p { font-size: 14px; color: var(--mute); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+.stats div { background: var(--panel); border-radius: 18px; padding: 12px; }
+.stats b { display: block; font-size: 26px; font-weight: 800; letter-spacing: -.03em; }
+.stats span { font-size: 12px; color: var(--mute); font-weight: 700; }
+.week { display: flex; justify-content: space-between; align-items: flex-end; height: 76px; margin-top: 10px; gap: 6px; }
+.week div { flex: 1; text-align: center; font-size: 11px; font-weight: 700; color: var(--mute); }
+.week i { display: block; border-radius: 6px; background: var(--go); margin-bottom: 4px; height: var(--h); }
+.week i.z { background: var(--track); height: 6px; }
+.list { background: var(--panel); border-radius: 20px; overflow: hidden; }
+.list > * { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; min-height: 56px; }
+.list > * + * { border-top: 1px solid var(--line); }
+.list span { font-size: 15px; }
+.list small { display: block; font-size: 13px; color: var(--mute); }
+.list em { font-style: normal; color: var(--mute); font-size: 15px; }
+.sw { width: 50px; height: 30px; border-radius: 999px; background: var(--track); position: relative; flex: none; transition: background-color .2s ease; }
+.sw::after { content: ''; position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.2); transition: transform .2s var(--ease); }
+.sw[aria-checked="true"] { background: var(--go); }
+.sw[aria-checked="true"]::after { transform: translateX(20px); }
+.seg3 { display: flex; background: var(--soft); border-radius: 10px; padding: 2px; }
+.seg3 button { height: 30px; padding: 0 10px; border-radius: 8px; font-weight: 700; font-size: 13px; color: var(--mute); }
+.seg3 button[aria-pressed="true"] { background: var(--seg-on); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.note { font-size: 13px; color: var(--mute); margin-top: 8px; padding: 0 4px; }
+.servlink { margin-top: 14px; display: flex; align-items: center; gap: 12px; background: var(--g-tint); color: var(--g-ink); border-radius: 18px; padding: 14px 16px; }
+.servlink div { flex: 1; }
+.servlink b { display: block; }
+.servlink span { font-size: 13px; }
+
+/* Connexion */
+#s-connexion { background: #101418; color: #fff; }
+.logo { width: 84px; height: 84px; margin-top: 40px; }
+.logo img { width: 84px; height: 84px; display: block; border-radius: 22px; }
+.brand { display: flex; align-items: center; gap: 8px; }
+.brand img { width: 30px; height: 30px; border-radius: 8px; }
+#s-connexion .h1 { font-size: 40px; margin-top: 22px; }
+#s-connexion .sub { color: #AEB5BE; }
+.field { margin-top: 12px; }
+.field label { display: block; font-size: 13px; font-weight: 700; color: #AEB5BE; margin-bottom: 6px; }
+.field div { height: 52px; border-radius: 14px; background: #1E242B; display: flex; align-items: center; padding: 0 14px; color: #E8EBEE; }
+.field div.empty { color: #7D8691; }
+.link { display: block; text-align: center; margin-top: 14px; font-weight: 700; color: #AEB5BE; font-size: 15px; }
+.or { display: flex; align-items: center; gap: 10px; margin: 18px 0 4px; color: #7D8691; font-size: 13px; font-weight: 700; }
+.or::before, .or::after { content: ''; flex: 1; height: 1px; background: #2A3139; }
+
+/* Serviteur */
+.servhead { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+.servhead .pill { background: var(--go); color: #fff; }
+.servhead a { font-weight: 700; color: var(--mute); font-size: 14px; }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.actions a { border-radius: 20px; padding: 14px; min-height: 118px; display: flex; flex-direction: column; justify-content: space-between; background: var(--panel); }
+.actions a.a1 { background: var(--inv); color: var(--on-inv); }
+.actions a.a1 span { color: var(--inv-mute); }
+.actions a.a2 { background: var(--go); color: #fff; }
+.actions a.a2 span { color: #fff; }
+.actions a.a2 b { color: #fff; }
+.actions b { font-size: 19px; }
+.actions span { font-size: 13px; color: var(--mute); font-weight: 600; }
+.alert { margin-top: 10px; display: flex; gap: 12px; align-items: center; background: var(--y-tint); color: var(--y-ink); border-radius: 18px; padding: 14px 16px; font-size: 14px; }
+.qr { margin: 16px auto 0; width: 236px; height: 236px; border-radius: 22px; background: #fff; padding: 16px; box-shadow: 0 0 0 1px var(--line); }
+.qr svg { width: 100%; height: 100%; }
+.count { text-align: center; margin-top: 12px; }
+.count b { font-size: 34px; font-weight: 800; letter-spacing: -.03em; }
+.count span { color: var(--mute); font-weight: 700; }
+.who { display: grid; gap: 6px; margin-top: 12px; }
+.who button { display: flex; align-items: center; gap: 12px; background: var(--panel); border-radius: 16px; padding: 10px 12px; text-align: left; }
+.who .chk { width: 26px; height: 26px; border-radius: 8px; box-shadow: inset 0 0 0 2px var(--line); display: grid; place-items: center; color: #fff; flex: none; }
+.who button[aria-pressed="true"] .chk { background: var(--go); box-shadow: none; }
+.who b { flex: 1; font-size: 16px; }
+.who small { font-size: 12px; color: var(--mute); font-weight: 700; }
+.initial { width: 36px; height: 36px; border-radius: 12px; background: var(--soft); display: grid; place-items: center; font-weight: 800; font-size: 14px; flex: none; }
+.chantpick { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; background: var(--panel); border-radius: 18px; padding: 14px 16px; }
+.chantpick b { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+.stu { background: var(--panel); border-radius: 18px; padding: 12px; display: grid; grid-template-columns: 36px 1fr; gap: 10px 12px; align-items: center; }
+.stu .bars3 { grid-column: 2; }
+.stu .vb { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.stu .vb button { height: 42px; border-radius: 12px; font-weight: 800; font-size: 14px; box-shadow: 0 0 0 1px var(--line); transition: transform .16s var(--ease); }
+.stu .vb button:active { transform: scale(.97); }
+.stu.ok .vb .y { background: var(--go); color: #fff; box-shadow: none; }
+.stu.ko .vb .n { background: var(--r-tint); color: var(--r-text); box-shadow: none; }
+.stu .res { grid-column: 1 / -1; font-size: 13px; font-weight: 700; color: var(--mute); display: none; }
+.stu.ok .res, .stu.ko .res { display: block; }
+.stack { display: grid; gap: 8px; margin-top: 12px; }
+.matrix { margin-top: 12px; background: var(--panel); border-radius: 20px; padding: 12px; overflow-x: auto; }
+.matrix table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.matrix th { font-weight: 800; color: var(--mute); padding: 6px 4px; text-align: center; white-space: nowrap; }
+.matrix th:first-child, .matrix td:first-child { text-align: left; }
+.matrix td { padding: 6px 4px; text-align: center; border-top: 1px solid var(--line); font-weight: 700; }
+.m { display: inline-block; width: 18px; height: 18px; border-radius: 6px; vertical-align: middle; }
+.m.v { background: var(--go); } .m.p { background: var(--sun); } .m.e { background: var(--b-soft); } .m.z { background: var(--track); }
+.mlegend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: 12px; font-weight: 700; color: var(--mute); }
+.mlegend .m { width: 12px; height: 12px; border-radius: 4px; margin-right: 4px; vertical-align: -1px; }
+
+/* Réglages vivants */
+.toast { position: fixed; left: 18px; right: 18px; bottom: 100px; z-index: 30; background: var(--inv); color: var(--on-inv); border-radius: 16px; padding: 14px 16px; font-weight: 700; font-size: 15px; display: flex; gap: 10px; align-items: center; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .2s ease, transform .25s var(--ease); }
+.toast.show { opacity: 1; transform: none; }
+.toast::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--go); flex: none; }
+.dl { display: none; height: 4px; border-radius: 2px; background: var(--track); margin-top: 6px; overflow: hidden; }
+.dl i { display: block; height: 100%; width: var(--d, 0%); background: var(--go); }
+.dl.on { display: block; }
+.offline { display: none; }
+:root[data-offline="1"] .offline { display: inline-flex; }
+.sheet-bg { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.4); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 41; background: var(--bg); border-radius: 26px 26px 0 0; padding: 10px 18px 34px; transform: translateY(105%); transition: transform .3s var(--ease); }
+.sheet::before { content: ''; display: block; width: 40px; height: 5px; border-radius: 3px; background: var(--bar); margin: 0 auto 14px; }
+.sheet.open { transform: none; }
+.sheet.open + .sheet-bg, .sheet-bg.open { opacity: 1; pointer-events: auto; }
+.sheet h2 { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+.inp { margin-top: 10px; height: 50px; border-radius: 14px; background: var(--panel); box-shadow: 0 0 0 1px var(--line); display: flex; align-items: center; padding: 0 14px; color: var(--mute); }
+.list button.rowbtn { width: 100%; text-align: left; }
+.list .val { color: var(--mute); font-size: 15px; display: flex; align-items: center; gap: 4px; }
+.preview { margin-top: 10px; text-align: center; padding: 14px; }
+.preview b { display: block; font-size: var(--lyric); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+.preview small { display: block; color: var(--mute); font-size: 15px; margin-top: 2px; }
+.lineb small.tr-ar, .preview small.tr-ar { font-size: 17px; font-family: 'Geeza Pro', 'Noto Naskh Arabic', system-ui, sans-serif; }
+.stu-note { grid-column: 1 / -1; }
+</style>
+</head>
+<body>
+
+<!-- ==================== CONNEXION ==================== -->
+<section class="screen pad" id="s-connexion">
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <div class="logo"><img src="../img/marque/logo-etole.png" alt="Logo Chants du Diacre : l’étole du diacre"></div>
+  <h1 class="h1 x">Chants du Diacre</h1>
+  <p class="sub">Diocèse de Paris et du Nord de la France. Les chants du cours, chaque soir.</p>
+  <div class="field"><label>Adresse e-mail</label><div>marc@exemple.fr</div></div>
+  <div class="field"><label>Mot de passe</label><div>••••••••••</div></div>
+  <a class="btn go press" href="#accueil" style="margin-top:18px">Se connecter</a>
+  <a class="link" href="#connexion">Mot de passe oublié</a>
+  <div class="or">ou</div>
+  <a class="btn line press" href="#accueil" style="background:#1E242B;color:#fff;box-shadow:none">Continuer avec Google</a>
+  <a class="link" href="#connexion">Pas encore de compte ? <b style="color:#fff">Créer un compte</b></a>
+</section>
+
+<!-- ==================== SÉANCE ==================== -->
+<section class="screen pad" id="s-accueil">
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <div class="top"><span class="brand"><img src="../img/marque/logo-etole.png" alt=""><span class="k">Ven. 4 déc. · 25 Hatour</span></span><a href="#moi"><img src="../img/antoine-rond.jpg" alt="Moi"></a></div>
+  <p class="hello x"><span class="sr-only">Encore debout, Marc ?</span><span aria-hidden="true">Encore debout, <span class="lettrine">M</span>arc ?</span></p>
+  <div class="goal card">
+    <div class="donut"><span class="num">1/3</span></div>
+    <div><b>Séance du soir</b><p>3 chants à travailler, environ 12 minutes. Il en reste deux.</p></div>
+  </div>
+  <div class="todo">
+    <a class="press" href="#chant"><span class="ic" style="background:var(--go)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Doxologie</b><span class="ok">Fait · par cœur</span></span><span class="lvl" aria-label="Niveau 3 sur 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></a>
+    <a class="press" href="#chant"><span class="ic" style="background:var(--sky)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span><b>Agios</b><span>Les paroles · 4 min</span></span><span class="lvl" aria-label="Niveau 2 sur 3"><i class="on"></i><i class="on"></i><i></i></span></a>
+    <a class="press" href="#chant"><span class="ic" style="background:var(--sun);color:#101418"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span><b>Tiparthenos</b><span>Nouveau, pour Kiahk · 5 min</span></span><span class="lvl" aria-label="Niveau 0 sur 3"><i></i><i></i><i></i></span></a>
+  </div>
+  <div class="row2">
+    <a class="kiahk press" href="#chants"><span class="k">Kiahk</span><span class="x num">6 j</span><span class="k">2 chants sur 63 maîtrisés</span></a>
+    <a class="here press" href="#present" id="here-card"><span class="k">Au cours</span><span class="x" id="here-x">Présent</span><span class="k" id="here-k">Scanner l’appel</span></a>
+  </div>
+  <div class="sec"><h2>Validé par ton serviteur</h2><a href="#cours">Tout voir</a></div>
+  <div class="card valid"><img src="../img/antoine-rond.jpg" alt=""><p id="valid-msg"><b>Doxologie</b> validée le 27 nov. par le serviteur du cours de Saint Antoine.</p></div>
+  <nav class="tabs" aria-label="Navigation">
+    <a href="#accueil" aria-current="page">Séance</a><a href="#chants">Chants</a><a href="#cours">Cours</a><a href="#moi">Moi</a>
+  </nav>
+</section>
+
+<!-- ==================== CHANTS ==================== -->
+<section class="screen pad" id="s-chants">
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <h1 class="h1 x">Mes chants</h1>
+  <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Rechercher parmi 415 chants</div>
+  <div class="filters"><span class="on">À travailler</span><span>Kiahk</span><span>Vus au cours</span><span>Validés</span><span>Tous</span></div>
+  <div class="legend"><span><i style="background:var(--sky)"></i>À l’oreille</span><span><i style="background:var(--sun)"></i>Les paroles</span><span><i style="background:var(--go)"></i>Par cœur</span></div>
+  <div class="mast">
+    <div class="grp"><span>Kiahk · dans 6 jours</span><span>2 / 63</span></div>
+    <a class="press" href="#chant"><b>Tiparthenos</b><small>Nouveau</small><span class="bars3"><i style="--c:var(--sky);--w:30%"></i><i style="--c:var(--sun)"></i><i style="--c:var(--go)"></i></span></a>
+    <a class="press" href="#chant"><b>Hos de Kiahk</b><small>À reprendre</small><span class="bars3"><i style="--c:var(--sky);--w:100%"></i><i style="--c:var(--sun);--w:60%"></i><i style="--c:var(--go)"></i></span></a>
+    <div class="grp"><span>Semaine sainte</span><span>5 / 44</span></div>
+    <a class="press" href="#chant"><b>Agios</b><small id="agios-lbl">Les paroles</small><span class="bars3"><i style="--c:var(--sky);--w:100%"></i><i id="agios-sun" style="--c:var(--sun);--w:80%"></i><i id="agios-go" style="--c:var(--go);--w:20%"></i></span></a>
+    <div class="grp"><span>Nayrouz</span><span>9 / 17</span></div>
+    <a class="press" href="#chant"><b>Doxologie</b><small class="pill g">Validé</small><span class="bars3"><i style="--c:var(--sky);--w:100%"></i><i style="--c:var(--sun);--w:100%"></i><i style="--c:var(--go);--w:100%"></i></span></a>
+    <a class="press" href="#chant"><b>Quatrain</b><small>Par cœur</small><span class="bars3"><i style="--c:var(--sky);--w:100%"></i><i style="--c:var(--sun);--w:100%"></i><i style="--c:var(--go);--w:60%"></i></span></a>
+  </div>
+  <nav class="tabs" aria-label="Navigation">
+    <a href="#accueil">Séance</a><a href="#chants" aria-current="page">Chants</a><a href="#cours">Cours</a><a href="#moi">Moi</a>
+  </nav>
+</section>
+
+<!-- ==================== UN CHANT (atelier) ==================== -->
+<section class="screen pad" id="s-chant" data-player>
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <div class="bk"><a href="#chants"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>Semaine sainte</a><span style="display:flex;gap:6px"><span class="pill g offline">Hors ligne</span><span class="pill g">Niveau : les paroles</span></span></div>
+  <h1 class="ttl x"><span class="sr-only">Agios</span><span aria-hidden="true"><span class="lettrine">A</span>gios</span></h1>
+  <div class="wave">
+    <div class="phr" id="phr"></div>
+    <div class="loopk"><span>Boucle A–B sur la phrase 3</span><span class="num"><span data-time>0:00</span> / 0:08</span></div>
+  </div>
+  <ol class="lineb">
+    <li data-line><b>Agios o Theos</b><small class="tr-fr">Saint Dieu</small><small class="tr-ar" dir="rtl" lang="ar">قدوس الله</small></li>
+    <li data-line><b>Agios ischyros</b><small class="tr-fr">Saint Fort</small><small class="tr-ar" dir="rtl" lang="ar">قدوس القوي</small></li>
+    <li data-line><b>Agios athanatos</b><small class="tr-fr">Saint Immortel</small><small class="tr-ar" dir="rtl" lang="ar">قدوس الحي الذي لا يموت</small></li>
+    <li data-line><b>O stavrotheis di imas</b><small class="tr-fr">qui as été crucifié pour nous</small><small class="tr-ar" dir="rtl" lang="ar">يا من صُلبت عنا</small></li>
+    <li data-line><b>Eleison imas</b><small class="tr-fr">aie pitié de nous</small><small class="tr-ar" dir="rtl" lang="ar">ارحمنا</small></li>
+  </ol>
+  <div class="deck">
+    <button class="sp press" id="speedbtn" aria-label="Vitesse de lecture">1×</button>
+    <button class="go press" data-play aria-label="Écouter"><svg class="tri" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="pause" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+    <span class="rec"><i></i>Enregistrer</span>
+  </div>
+  <div class="ex">
+    <a class="e1 press" href="#quiz"><span>Exercice · les paroles</span><b>Trouve la phrase</b><span>4 phrases sur 5 acquises</span></a>
+    <a class="e2 press" href="#atoi"><span>Exercice · par cœur</span><b>À toi de chanter</b><span>1 phrase sur 5 réussie</span></a>
+  </div>
+</section>
+
+<!-- ==================== EXERCICE : PAROLES ==================== -->
+<section class="screen pad" id="s-quiz">
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <div class="bk"><a href="#chant"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>Fermer</a><span class="pill y">Agios · les paroles</span></div>
+  <div class="qprog" id="qprog"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  <div class="qcard">
+    <span class="k" id="qnum">Question 1 sur 5</span>
+    <h1 class="x" style="font-size:28px;margin-top:6px">Quelle phrase vient ensuite&nbsp;?</h1>
+    <div class="seq"><span>Agios o Theos</span><span>Agios ischyros</span><span class="gap">?</span></div>
+  </div>
+  <div class="choices" id="choices">
+    <button data-ok="0">Eleison imas</button>
+    <button data-ok="1">Agios athanatos</button>
+    <button data-ok="0">O stavrotheis di imas</button>
+  </div>
+  <p class="feedback" id="qfb"></p>
+  <a class="btn dark press" href="#chant" id="qnext" style="visibility:hidden">Continuer</a>
+</section>
+
+<!-- ==================== EXERCICE : À TOI DE CHANTER ==================== -->
+<section class="screen pad" id="s-atoi">
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <div class="bk"><a href="#chant"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>Fermer</a><span class="pill b">Agios · phrase 3 sur 5</span></div>
+  <h1 class="x" style="font-size:30px;margin-top:14px">À toi de chanter</h1>
+  <p class="sub">Le diacre chante la phrase. Puis le son se coupe : chante-la seul, sans regarder. Ensuite, réécoute et sois honnête.</p>
+  <div class="stage">
+    <div class="big-ring" id="ring"><div><span><small id="phase">Prêt ?</small><b id="phrase">Agios athanatos</b></span></div></div>
+    <div class="steps"><span id="st1">1 · Écoute</span><span id="st2">2 · À toi</span><span id="st3">3 · Réécoute</span></div>
+  </div>
+  <p id="atoi-msg"></p>
+  <button class="btn dark press" id="atoi-go">Commencer</button>
+  <div class="verdict" id="verdict"><button class="btn red press" data-v="no">Pas encore</button><button class="btn go press" data-v="ok">J’ai réussi</button></div>
+</section>
+
+<!-- ==================== MON COURS ==================== -->
+<section class="screen pad" id="s-cours">
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <h1 class="h1 x">Mon cours</h1>
+  <div class="card course" style="margin-top:14px"><img src="../img/antoine-portrait.jpg" alt=""><div><b>Cours de Saint Antoine</b><p>Paroisse Archange Michel · 12 élèves</p></div></div>
+  <a class="next press" href="#present"><div><span>Prochain cours</span><b>Samedi 5 déc. · 16 h</b></div><span class="pill" id="next-pill" style="background:var(--rec);color:#fff">Présent</span></a>
+  <div class="sec"><h2>Vus au cours</h2><span>par date</span></div>
+  <div class="timeline">
+    <a class="press" href="#chant"><span class="date"><b>28</b>nov.</span><span><b class="t">Agios</b><small id="agios-cours-s">À savoir par cœur pour le 12 déc.</small></span><span class="pill y" id="agios-cours-p">En cours</span></a>
+    <a class="press" href="#chant"><span class="date"><b>21</b>nov.</span><span><b class="t">Quatrain</b><small>Révision</small></span><span class="pill b">Paroles</span></a>
+    <a class="press" href="#chant"><span class="date"><b>20</b>sept.</span><span><b class="t">Doxologie</b><small>Validée le 27 nov.</small></span><span class="pill g">Validé</span></a>
+  </div>
+  <div class="sec"><h2>Mes présences</h2><span class="num">10 sur 11</span></div>
+  <div class="card"><div class="dots" aria-label="Présences des derniers cours"><i>✓</i><i>✓</i><i>✓</i><i class="ab">–</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i></div><p class="note">Une absence le 24 oct., justifiée.</p></div>
+  <nav class="tabs" aria-label="Navigation">
+    <a href="#accueil">Séance</a><a href="#chants">Chants</a><a href="#cours" aria-current="page">Cours</a><a href="#moi">Moi</a>
+  </nav>
+</section>
+
+<!-- ==================== JE SUIS PRÉSENT ==================== -->
+<section class="screen pad" id="s-present">
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <div class="bk"><a href="#cours"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>Mon cours</a></div>
+  <h1 class="h1 x">Je suis présent</h1>
+  <p class="sub">Vise le QR code affiché par ton serviteur.</p>
+  <div class="cam" id="cam" role="button" tabindex="0" aria-label="Simuler la lecture du QR code"><div class="frame"></div><p>Touche l’image pour simuler le scan</p></div>
+  <div class="okbox"><span class="ic"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span><b>Présence enregistrée</b><p class="sub">Cours de Saint Antoine · vendredi 4 décembre, 23&nbsp;h&nbsp;12</p><a class="btn dark press" href="#accueil" style="margin-top:18px">Retour à la séance</a></div>
+</section>
+
+<!-- ==================== MOI ==================== -->
+<section class="screen pad" id="s-moi">
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <div class="me"><span class="av"><span class="lettrine">M</span></span><div><b>Marc</b><p>Élève · Cours de Saint Antoine<br>Paroisse Archange Michel</p></div></div>
+  <div class="stats">
+    <div><b class="num">4</b><span>soirs de suite</span></div>
+    <div><b class="num" id="nb-valid">12</b><span>chants validés</span></div>
+    <div><b class="num">3 h</b><span>d’écoute en nov.</span></div>
+  </div>
+  <div class="sec"><h2>Cette semaine</h2><span>minutes par soir</span></div>
+  <div class="card"><div class="week"><div><i style="--h:30px"></i>sam.</div><div><i class="z"></i>dim.</div><div><i style="--h:44px"></i>lun.</div><div><i style="--h:22px"></i>mar.</div><div><i style="--h:50px"></i>mer.</div><div><i style="--h:36px"></i>jeu.</div><div><i style="--h:18px"></i>ven.</div></div></div>
+
+  <div class="sec"><h2>Apparence</h2></div>
+  <div class="list">
+    <div><span>Thème<small>Auto suit le téléphone</small></span><div class="seg3" data-set="theme"><button data-v="light">Clair</button><button data-v="dark">Sombre</button><button data-v="auto">Auto</button></div></div>
+    <div><span>Taille des paroles</span><div class="seg3" data-set="size"><button data-v="m" aria-label="Normale">A</button><button data-v="l" aria-label="Grande" style="font-size:15px">A</button><button data-v="xl" aria-label="Très grande" style="font-size:18px">A</button></div></div>
+  </div>
+  <div class="sec"><h2>Paroles et écoute</h2></div>
+  <div class="list">
+    <div><span>Traduction sous les paroles</span><div class="seg3" data-set="tr"><button data-v="fr">Français</button><button data-v="ar">عربي</button><button data-v="none">Aucune</button></div></div>
+    <div class="preview card" style="display:block;border-radius:0"><b>Agios o Theos</b><small class="tr-fr">Saint Dieu</small><small class="tr-ar" dir="rtl" lang="ar">قدوس الله</small></div>
+    <div><span>Vitesse par défaut<small>Commence lentement</small></span><div class="seg3" data-set="speed"><button data-v="0.75">0,75×</button><button data-v="1">1×</button><button data-v="1.25">1,25×</button></div></div>
+    <div><span>Répéter chaque phrase<small>Avant de passer à la suivante</small></span><button class="sw" role="switch" data-set-sw="repeat" aria-label="Répéter chaque phrase"></button></div>
+    <div style="display:block"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span>Écouter sans réseau<small id="dl-txt">Les chants de mon cours · 84 Mo</small></span><button class="sw" role="switch" data-set-sw="offline" aria-label="Écouter sans réseau"></button></div><div class="dl" id="dl"><i></i></div></div>
+  </div>
+  <div class="sec"><h2>Notifications</h2></div>
+  <div class="list">
+    <div><span>Rappel du soir<small id="rem-txt">Chaque soir à 21 h</small></span><button class="sw" role="switch" data-set-sw="reminder" aria-label="Rappel du soir"></button></div>
+    <div><span>Heure du rappel</span><div class="seg3" data-set="hour"><button data-v="20">20 h</button><button data-v="21">21 h</button><button data-v="22">22 h</button></div></div>
+    <div><span>Quand mon serviteur valide un chant</span><button class="sw" role="switch" data-set-sw="notifvalid" aria-label="Quand mon serviteur valide un chant"></button></div>
+    <div><span>Nouveau chant ajouté au cours</span><button class="sw" role="switch" data-set-sw="notifnew" aria-label="Nouveau chant ajouté au cours"></button></div>
+  </div>
+  <div class="sec"><h2>Mon compte</h2></div>
+  <div class="list">
+    <div><span>Prénom et nom</span><em>Marc</em></div>
+    <div><span>Adresse e-mail</span><em>marc@exemple.fr</em></div>
+    <button class="rowbtn" data-sheet="#pw"><span>Mot de passe</span><span class="val">Changer<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
+  </div>
+  <p class="note">Pour changer de cours ou de paroisse, demande à un serviteur de ta paroisse.</p>
+  <a class="servlink press" href="#serv"><div><b>Voir l’espace serviteur</b><span>Pour la démo : ce que voit le serviteur du cours</span></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a>
+  <a class="btn line press" href="#connexion" style="margin-top:12px;color:var(--r-text)">Se déconnecter</a>
+  <button class="btn press" id="reset-demo" style="margin-top:4px;color:var(--mute);font-weight:700;font-size:14px">Remettre la démo à zéro</button>
+  <nav class="tabs" aria-label="Navigation">
+    <a href="#accueil">Séance</a><a href="#chants">Chants</a><a href="#cours">Cours</a><a href="#moi" aria-current="page">Moi</a>
+  </nav>
+</section>
+
+<!-- ==================== SERVITEUR : ACCUEIL ==================== -->
+<section class="screen pad" id="s-serv">
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <div class="servhead"><span class="pill">Espace serviteur</span><a href="#moi">Quitter</a></div>
+  <h1 class="h1 x">Cours de Saint Antoine</h1>
+  <p class="sub">Paroisse Archange Michel · 12 élèves · samedi 5 déc., 16 h</p>
+  <div class="actions">
+    <a class="a1 press" href="#appel"><span>Pendant le cours</span><b>Lancer l’appel</b></a>
+    <a class="a2 press" href="#reciter"><span>Pendant le cours</span><b>Faire réciter</b></a>
+    <a class="press" href="#tableau"><span>Suivi</span><b>Tableau du cours</b></a>
+    <a class="press" href="#serv"><span>Après le cours</span><b>Noter les chants vus</b></a>
+  </div>
+  <div class="alert"><b class="num" style="font-size:22px">4</b><span>élèves n’ont pas encore écouté Tiparthenos. Kiahk commence dans 6 jours.</span></div>
+  <div class="sec"><h2>Derniers chants validés</h2></div>
+  <div class="list" id="last-valid">
+    <div><span>Mina<small>Agios · validé le 28 nov.</small></span><span class="pill g">Validé</span></div>
+    <div><span>Kirollos<small>Agios · à retravailler, le 28 nov.</small></span><span class="pill r">À revoir</span></div>
+    <div><span>Marc<small>Doxologie · validée le 27 nov.</small></span><span class="pill g">Validé</span></div>
+  </div>
+  <nav class="tabs serv" aria-label="Navigation serviteur">
+    <a href="#serv" aria-current="page">Cours</a><a href="#appel">Appel</a><a href="#reciter">Réciter</a><a href="#tableau">Tableau</a>
+  </nav>
+</section>
+
+<!-- ==================== SERVITEUR : APPEL ==================== -->
+<section class="screen pad" id="s-appel">
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <div class="servhead"><span class="pill">Appel en cours</span><a href="#serv">Fermer</a></div>
+  <div class="qr" aria-label="QR code de l’appel">
+    <svg viewBox="0 0 29 29" shape-rendering="crispEdges"><path fill="#101418" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM22 0h7v7h-7zm1 1v5h5V1zm1 1h3v3h-3zM0 22h7v7H0zm1 1v5h5v-5zm1 1h3v3H2zM9 0h2v2H9zm4 0h1v3h-1zm3 1h2v2h-2zm-6 3h3v1h-3zm5 1h1v2h-1zm3 0h2v1h-2zM8 8h3v1H8zm5 0h2v2h-2zm4 1h3v1h-3zm4-1h2v3h-2zm4 0h3v1h-3zM9 11h1v3H9zm3 0h3v1h-3zm5 1h2v2h-2zm4 0h1v4h-1zm3-1h3v2h-3zM0 9h2v2H0zm3 1h3v1H3zM1 13h3v1H1zm4 1h2v2H5zm6 1h2v3h-2zm4-1h3v1h-3zm4 2h2v1h-2zm4-1h1v3h-1zm3 1h2v2h-2zM8 17h2v2H8zm6 1h3v2h-3zm5 1h1v3h-1zm4 0h3v1h-3zM0 17h3v1H0zm4 1h1v3H4zM9 21h3v1H9zm4 1h1v3h-1zm3-1h2v2h-2zm5 1h2v1h-2zm4 1h3v2h-3zM9 24h2v2H9zm5 2h3v1h-3zm5-2h1v4h-1zm3 2h2v3h-2zm4 1h2v2h-2zM9 27h3v2H9zm7 1h2v1h-2z"/></svg>
+  </div>
+  <div class="count"><b class="num" id="pcount">9</b> <span>présents sur 12</span></div>
+  <div class="who" id="who">
+    <button aria-pressed="true"><span class="initial">M</span><b>Marc</b><small>scanné 23:12</small><span class="chk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span></button>
+    <button aria-pressed="true"><span class="initial">M</span><b>Mina</b><small>scanné 23:08</small><span class="chk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span></button>
+    <button aria-pressed="false"><span class="initial">K</span><b>Kirollos</b><small>pas encore scanné</small><span class="chk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span></button>
+    <button aria-pressed="false"><span class="initial">B</span><b>Bishoy</b><small>pas encore scanné</small><span class="chk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span></button>
+  </div>
+  <button class="btn dark press" style="margin-top:12px" onclick="location.hash='#serv'">Clôturer l’appel</button>
+  <p class="note">Les absents passent dans l’onglet « Absences » de l’espace serviteur.</p>
+  <nav class="tabs serv" aria-label="Navigation serviteur">
+    <a href="#serv">Cours</a><a href="#appel" aria-current="page">Appel</a><a href="#reciter">Réciter</a><a href="#tableau">Tableau</a>
+  </nav>
+</section>
+
+<!-- ==================== SERVITEUR : FAIRE RÉCITER ==================== -->
+<section class="screen pad" id="s-reciter">
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <div class="servhead"><span class="pill">Faire réciter</span><a href="#serv">Fermer</a></div>
+  <div class="chantpick"><div><span class="k">Chant</span><br><b>Agios</b></div><span class="k">Changer</span></div>
+  <p class="note">L’élève chante devant toi, sans support. Valide ou demande de retravailler : il le voit tout de suite. Essaie avec Marc, puis reviens côté élève.</p>
+  <div class="stack" id="stack">
+    <div class="stu" id="stu-marc"><span class="initial">M</span><div><b>Marc</b><span class="bars3" style="margin-top:6px"><i style="--c:var(--sky);--w:100%"></i><i style="--c:var(--sun);--w:80%"></i><i style="--c:var(--go);--w:20%"></i></span></div><div class="vb"><button class="n">À retravailler</button><button class="y">Validé</button></div><p class="res"></p></div>
+    <div class="stu ok"><span class="initial">M</span><div><b>Mina</b><span class="bars3" style="margin-top:6px"><i style="--c:var(--sky);--w:100%"></i><i style="--c:var(--sun);--w:100%"></i><i style="--c:var(--go);--w:100%"></i></span></div><div class="vb"><button class="n">À retravailler</button><button class="y">Validé</button></div><p class="res">Validé le 28 nov.</p></div>
+    <div class="stu"><span class="initial">K</span><div><b>Kirollos</b><span class="bars3" style="margin-top:6px"><i style="--c:var(--sky);--w:100%"></i><i style="--c:var(--sun);--w:40%"></i><i style="--c:var(--go)"></i></span></div><div class="vb"><button class="n">À retravailler</button><button class="y">Validé</button></div><p class="res"></p></div>
+    <div class="stu"><span class="initial">B</span><div><b>Bishoy</b><span class="bars3" style="margin-top:6px"><i style="--c:var(--sky);--w:60%"></i><i style="--c:var(--sun)"></i><i style="--c:var(--go)"></i></span></div><div class="vb"><button class="n">À retravailler</button><button class="y">Validé</button></div><p class="res"></p></div>
+  </div>
+  <nav class="tabs serv" aria-label="Navigation serviteur">
+    <a href="#serv">Cours</a><a href="#appel">Appel</a><a href="#reciter" aria-current="page">Réciter</a><a href="#tableau">Tableau</a>
+  </nav>
+</section>
+
+<!-- ==================== SERVITEUR : TABLEAU ==================== -->
+<section class="screen pad" id="s-tableau">
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <div class="servhead"><span class="pill">Tableau du cours</span><a href="#serv">Fermer</a></div>
+  <h1 class="h1 x" style="font-size:30px">Qui sait quoi ?</h1>
+  <div class="filters"><span class="on">Chants du cours</span><span>Kiahk</span><span>Présences</span></div>
+  <div class="matrix">
+    <table>
+      <thead><tr><th>Élève</th><th>Doxo.</th><th>Quatr.</th><th>Agios</th><th>Tipar.</th></tr></thead>
+      <tbody>
+        <tr><td>Marc</td><td><span class="m v"></span></td><td><span class="m p"></span></td><td><span class="m p"></span></td><td><span class="m e"></span></td></tr>
+        <tr><td>Mina</td><td><span class="m v"></span></td><td><span class="m v"></span></td><td><span class="m v"></span></td><td><span class="m p"></span></td></tr>
+        <tr><td>Kirollos</td><td><span class="m v"></span></td><td><span class="m p"></span></td><td><span class="m e"></span></td><td><span class="m z"></span></td></tr>
+        <tr><td>Bishoy</td><td><span class="m p"></span></td><td><span class="m e"></span></td><td><span class="m e"></span></td><td><span class="m z"></span></td></tr>
+        <tr><td>Youssef</td><td><span class="m v"></span></td><td><span class="m v"></span></td><td><span class="m p"></span></td><td><span class="m e"></span></td></tr>
+        <tr><td>Abanoub</td><td><span class="m v"></span></td><td><span class="m p"></span></td><td><span class="m z"></span></td><td><span class="m z"></span></td></tr>
+      </tbody>
+    </table>
+    <div class="mlegend"><span><span class="m v"></span>Validé</span><span><span class="m p"></span>Par cœur en cours</span><span><span class="m e"></span>Écouté</span><span><span class="m z"></span>Pas commencé</span></div>
+  </div>
+  <p class="note">Les prénoms sont des exemples. Touche une case pour voir le détail d’un élève.</p>
+  <nav class="tabs serv" aria-label="Navigation serviteur">
+    <a href="#serv">Cours</a><a href="#appel">Appel</a><a href="#reciter">Réciter</a><a href="#tableau" aria-current="page">Tableau</a>
+  </nav>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sheet" id="pw" role="dialog" aria-label="Changer le mot de passe">
+  <h2>Changer le mot de passe</h2>
+  <div class="inp">Mot de passe actuel</div>
+  <div class="inp">Nouveau mot de passe</div>
+  <div class="inp">Confirmer</div>
+  <button class="btn go press" id="pw-save" style="margin-top:14px">Enregistrer</button>
+</div>
+<div class="sheet-bg" id="sheet-bg"></div>
+
+<script>
+(function () {
+  // Forme d'onde découpée en 5 phrases (avant screens.js pour que les barres suivent la lecture)
+  var box = document.getElementById('phr'), seed = 7, html = '';
+  for (var p = 0; p < 5; p++) {
+    html += '<div' + (p === 2 ? ' class="loop"' : '') + '><span class="bars">';
+    for (var i = 0; i < 9; i++) { seed = (seed * 9301 + 49297) % 233280; html += '<i data-beat style="--h:' + (22 + Math.round(seed / 233280 * 74)) + '%"></i>'; }
+    html += '</span><small>' + (p + 1) + '</small></div>';
+  }
+  box.innerHTML = html;
+})();
+</script>
+<script src="screens.js"></script>
+<script>
+(function () {
+  // Exercice des paroles
+  var fb = document.getElementById('qfb'), next = document.getElementById('qnext'), done = false;
+  document.querySelectorAll('#choices button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (done) return;
+      if (b.dataset.ok === '1') {
+        b.classList.add('ok'); done = true;
+        fb.innerHTML = 'Juste ! C’est ta 2<sup>e</sup> bonne réponse pour cette phrase : elle est acquise. La barre jaune passe à 100 %.';
+        document.querySelectorAll('#qprog i')[1].classList.add('on');
+        next.style.visibility = 'visible';
+      } else {
+        b.classList.add('no');
+        fb.textContent = 'Pas tout à fait. Réécoute la phrase 3 puis réessaie.';
+      }
+    });
+  });
+  addEventListener('hashchange', function () {
+    if (location.hash !== '#quiz') return;
+    done = false; fb.textContent = ''; next.style.visibility = 'hidden';
+    document.querySelectorAll('#choices button').forEach(function (b) { b.classList.remove('ok', 'no'); });
+  });
+
+  // À toi de chanter : écoute 3 s, à toi 4 s, réécoute 3 s, puis le verdict
+  var ring = document.getElementById('ring'), phase = document.getElementById('phase'), go = document.getElementById('atoi-go');
+  var verdict = document.getElementById('verdict'), msg = document.getElementById('atoi-msg');
+  var steps = [document.getElementById('st1'), document.getElementById('st2'), document.getElementById('st3')];
+  var plan = [['Écoute', 3000, 'var(--sky)'], ['À toi, chante seul', 4000, 'var(--rec)'], ['Réécoute', 3000, 'var(--go)']];
+  function run(i) {
+    if (i >= plan.length) { phase.textContent = 'Alors ?'; ring.style.setProperty('--r', 1); verdict.classList.add('show'); steps.forEach(function (s) { s.classList.remove('on'); }); return; }
+    steps.forEach(function (s, k) { s.classList.toggle('on', k === i); });
+    phase.textContent = plan[i][0]; document.getElementById('phrase').textContent = i === 1 ? 'Phrase 3, de mémoire' : 'Agios athanatos'; ring.style.setProperty('--ringc', plan[i][2]);
+    var t0 = performance.now();
+    (function tick(now) { var r = Math.min(1, (now - t0) / plan[i][1]); ring.style.setProperty('--r', r.toFixed(3)); if (r < 1) requestAnimationFrame(tick); else run(i + 1); })(t0);
+  }
+  go.addEventListener('click', function () { go.style.display = 'none'; msg.textContent = ''; verdict.classList.remove('show'); run(0); });
+  verdict.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-v]'); if (!b) return;
+    msg.textContent = b.dataset.v === 'ok' ? 'Noté. Réussis-la encore un autre jour pour qu’elle compte dans « Par cœur ».' : 'Pas de souci : elle revient demain dans ta séance du soir.';
+    verdict.classList.remove('show'); go.style.display = ''; go.textContent = 'Recommencer';
+  });
+
+  // ---------- État de la démo (gardé dans le téléphone, comme la vraie appli) ----------
+  var KEY = 'studio-demo';
+  var D = { theme: 'light', size: 'm', tr: 'fr', speed: '1', hour: '21', repeat: false, offline: false, reminder: true, notifvalid: true, notifnew: true, present: false, agios: null };
+  var S; try { S = Object.assign({}, D, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = Object.assign({}, D); }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement, mq = matchMedia('(prefers-color-scheme: dark)');
+  var orig = {}; ['agios-lbl', 'agios-cours-s', 'agios-cours-p', 'valid-msg'].forEach(function (id) { orig[id] = $(id).outerHTML; });
+
+  var tt; function toast(m) { var t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(function () { t.classList.remove('show'); }, 2200); }
+  var fmt = function (v) { return String(v).replace('.', ',') + '×'; };
+
+  function render() {
+    var dark = S.theme === 'auto' ? mq.matches : S.theme === 'dark';
+    root.dataset.theme = dark ? 'dark' : 'light';
+    document.querySelector('meta[name=theme-color]').content = dark ? '#0D1013' : '#F4F5F2';
+    root.dataset.size = S.size; root.dataset.tr = S.tr; root.dataset.offline = S.offline ? '1' : '0';
+    document.querySelectorAll('[data-set]').forEach(function (g) { g.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === String(S[g.dataset.set]))); }); });
+    document.querySelectorAll('[data-set-sw]').forEach(function (w) { w.setAttribute('aria-checked', String(!!S[w.dataset.setSw])); });
+    $('rem-txt').textContent = S.reminder ? 'Chaque soir à ' + S.hour + ' h' : 'Désactivé';
+    if (!dlRunning) { $('dl-txt').textContent = S.offline ? 'Prêt : 84 Mo sur ce téléphone' : 'Les chants de mon cours · 84 Mo'; $('dl').classList.remove('on'); }
+
+    // Présence
+    $('here-x').textContent = S.present ? 'Noté' : 'Présent';
+    $('here-k').textContent = S.present ? 'Présence enregistrée' : 'Scanner l’appel';
+    $('here-card').style.background = S.present ? 'var(--go)' : '';
+    $('next-pill').textContent = S.present ? 'Noté' : 'Présent';
+    $('next-pill').style.background = S.present ? 'var(--go)' : 'var(--rec)';
+    var mb = document.querySelector('#who button');
+    mb.setAttribute('aria-pressed', String(S.present)); mb.querySelector('small').textContent = S.present ? 'scanné 23:12' : 'pas encore scanné';
+    countAppel();
+
+    // Agios validé ou à retravailler par le serviteur
+    ['agios-lbl', 'agios-cours-s', 'agios-cours-p', 'valid-msg'].forEach(function (id) { var el = $(id); el.outerHTML = orig[id]; });
+    var marc = $('stu-marc'); marc.classList.remove('ok', 'ko'); marc.querySelector('.res').textContent = '';
+    var lv = $('lv-marc'); if (lv) lv.remove();
+    $('agios-sun').style.setProperty('--w', '80%'); $('agios-go').style.setProperty('--w', '20%'); $('nb-valid').textContent = '12';
+    if (S.agios === 'ok') {
+      $('agios-lbl').outerHTML = '<small id="agios-lbl" class="pill g">Validé</small>';
+      $('agios-sun').style.setProperty('--w', '100%'); $('agios-go').style.setProperty('--w', '100%');
+      $('agios-cours-s').textContent = 'Validé aujourd’hui par ton serviteur';
+      $('agios-cours-p').className = 'pill g'; $('agios-cours-p').textContent = 'Validé';
+      $('valid-msg').innerHTML = '<b>Agios</b> validé aujourd’hui par le serviteur du cours de Saint Antoine. Bravo !';
+      $('nb-valid').textContent = '13';
+      marc.classList.add('ok'); marc.querySelector('.res').textContent = 'Validé aujourd’hui. Marc voit « Validé » dans son appli.';
+    } else if (S.agios === 'ko') {
+      $('agios-lbl').outerHTML = '<small id="agios-lbl" class="pill r">À retravailler</small>';
+      $('agios-cours-s').textContent = 'Ton serviteur te le redemande samedi';
+      $('agios-cours-p').className = 'pill r'; $('agios-cours-p').textContent = 'À revoir';
+      $('valid-msg').innerHTML = '<b>Agios</b> : ton serviteur te demande de le retravailler. Il revient dans ta séance du soir.';
+      marc.classList.add('ko'); marc.querySelector('.res').textContent = 'À retravailler. Agios revient dans la séance du soir de Marc.';
+    }
+    if (S.agios) {
+      $('last-valid').insertAdjacentHTML('afterbegin', '<div id="lv-marc"><span>Marc<small>Agios · ' + (S.agios === 'ok' ? 'validé' : 'à retravailler') + ' aujourd’hui</small></span><span class="pill ' + (S.agios === 'ok' ? 'g">Validé' : 'r">À revoir') + '</span></div>');
+    }
+  }
+  function countAppel() { var n = 7; document.querySelectorAll('#who button').forEach(function (b) { if (b.getAttribute('aria-pressed') === 'true') n++; }); $('pcount').textContent = n; }
+  mq.addEventListener('change', render);
+
+  // Choix à plusieurs options
+  document.querySelectorAll('[data-set]').forEach(function (g) {
+    g.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var k = g.dataset.set; S[k] = b.dataset.v; save(); render();
+      if (k === 'speed') { toast('Les chants démarreront à ' + fmt(S.speed)); setSpeed(S.speed); }
+      if (k === 'hour' && S.reminder) toast('Rappel déplacé à ' + S.hour + ' h');
+      if (k === 'tr') toast(S.tr === 'none' ? 'Paroles seules, sans traduction' : S.tr === 'ar' ? 'Traduction en arabe' : 'Traduction en français');
+    });
+  });
+  // Interrupteurs
+  var dlRunning = false;
+  document.querySelectorAll('[data-set-sw]').forEach(function (w) {
+    w.addEventListener('click', function () {
+      var k = w.dataset.setSw; S[k] = !S[k]; save();
+      if (k === 'offline' && S.offline) {
+        dlRunning = true; render(); var bar = $('dl'), t0 = performance.now(); bar.classList.add('on');
+        (function tick(now) {
+          var r = Math.min(1, (now - t0) / 1800); bar.style.setProperty('--d', Math.round(r * 100) + '%');
+          $('dl-txt').textContent = 'Téléchargement… ' + Math.round(r * 84) + ' Mo sur 84';
+          if (r < 1) requestAnimationFrame(tick); else { dlRunning = false; render(); toast('Les chants du cours marchent sans réseau'); }
+        })(t0);
+        return;
+      }
+      render();
+      var msg = { repeat: ['Chaque phrase sera répétée', 'Lecture continue'], offline: ['', 'Chants retirés du téléphone'], reminder: ['Rappel chaque soir à ' + S.hour + ' h', 'Rappel du soir désactivé'],
+        notifvalid: ['Tu seras prévenu quand ton serviteur valide', 'Plus de notification de validation'], notifnew: ['Tu seras prévenu des nouveaux chants', 'Plus de notification de nouveau chant'] }[k];
+      toast(S[k] ? msg[0] : msg[1]);
+    });
+  });
+  // Vitesse dans le lecteur
+  var speeds = ['0.75', '1', '1.25'], chantEl = $('s-chant');
+  function setSpeed(v) { chantEl.dataset.speed = v; $('speedbtn').textContent = fmt(v); }
+  $('speedbtn').addEventListener('click', function () { var i = (speeds.indexOf(chantEl.dataset.speed) + 1) % speeds.length; setSpeed(speeds[i]); });
+  // Feuille « mot de passe »
+  function closeSheets() { document.querySelectorAll('.sheet').forEach(function (x) { x.classList.remove('open'); }); $('sheet-bg').classList.remove('open'); }
+  document.querySelectorAll('[data-sheet]').forEach(function (b) { b.addEventListener('click', function () { document.querySelector(b.dataset.sheet).classList.add('open'); $('sheet-bg').classList.add('open'); }); });
+  $('sheet-bg').addEventListener('click', closeSheets);
+  $('pw-save').addEventListener('click', function () { closeSheets(); toast('Mot de passe modifié'); });
+  // Remise à zéro
+  $('reset-demo').addEventListener('click', function () { S = Object.assign({}, D); save(); render(); setSpeed(S.speed); toast('Démo remise à zéro'); });
+
+  // Présence : toucher la caméra simule le scan
+  var cam = $('cam'), pres = $('s-present');
+  function scan() { S.present = true; save(); render(); pres.classList.add('done'); }
+  cam.addEventListener('click', scan);
+  cam.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); scan(); } });
+
+  // Appel : cocher à la main (cocher Marc le note présent côté élève)
+  document.querySelectorAll('#who button').forEach(function (b, i) {
+    b.addEventListener('click', function () {
+      var on = b.getAttribute('aria-pressed') !== 'true';
+      if (i === 0) { S.present = on; save(); render(); if (on) b.querySelector('small').textContent = 'coché à la main'; return; }
+      b.setAttribute('aria-pressed', String(on)); b.querySelector('small').textContent = on ? 'coché à la main' : 'pas encore scanné'; countAppel();
+    });
+  });
+
+  // Faire réciter : la décision sur Marc arrive dans son appli
+  document.querySelectorAll('.stu').forEach(function (st) {
+    st.querySelector('.y').addEventListener('click', function () {
+      if (st.id === 'stu-marc') { S.agios = 'ok'; save(); render(); toast('Envoyé : Marc voit Agios « Validé »'); return; }
+      st.classList.remove('ko'); st.classList.add('ok'); st.querySelector('.res').textContent = 'Validé aujourd’hui.';
+    });
+    st.querySelector('.n').addEventListener('click', function () {
+      if (st.id === 'stu-marc') { S.agios = 'ko'; save(); render(); toast('Envoyé : Agios revient dans la séance de Marc'); return; }
+      st.classList.remove('ok'); st.classList.add('ko'); st.querySelector('.res').textContent = 'À retravailler.';
+    });
+  });
+
+  addEventListener('hashchange', function () {
+    closeSheets();
+    if (location.hash === '#present') pres.classList.toggle('done', S.present);
+    if (location.hash === '#chant') setSpeed(S.speed);
+  });
+  render(); setSpeed(S.speed);
+  if (location.hash === '#present') pres.classList.toggle('done', S.present);
+})();
+</script>
+</body>
+</html>

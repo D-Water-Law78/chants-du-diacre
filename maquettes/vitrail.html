@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0E0E12">
+<title>Vitrail · Chants du Diacre</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* Direction E · Vitrail. Des verres de couleur sertis de plomb noir.
+   L'accueil est une mosaïque de vitres de tailles différentes ; la bibliothèque est une rosace
+   qu'on touche ; la lecture allume les pétales de la rosace un à un. */
+:root {
+  --lead: #0E0E12; --ruby: #C8102E; --sapphire: #1546C9; --emerald: #0A7F50; --amber: #F2A900; --rose: #C93A6C;
+  --glass: rgba(255,255,255,.14); --w: #FFFFFF; --g: #A9A8B3; --ease: cubic-bezier(.23, 1, .32, 1);
+}
+body { background: var(--lead); color: var(--w); font: 500 15px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+.x { font-weight: 800; letter-spacing: -.035em; line-height: .95; }
+.press { transition: transform .16s var(--ease), filter .15s ease; }
+.press:active { transform: scale(.97); filter: brightness(1.12); }
+/* Lumière qui traverse le verre : un reflet doux en haut à gauche de chaque vitre */
+.pane { position: relative; border-radius: 22px; overflow: hidden; padding: 16px; display: flex; flex-direction: column; }
+.pane::before { content: ''; position: absolute; inset: 0; background: radial-gradient(120% 80% at 15% 0%, rgba(255,255,255,.28), transparent 55%); pointer-events: none; }
+.pane > * { position: relative; }
+.ruby { background: var(--ruby); } .sapphire { background: var(--sapphire); } .emerald { background: var(--emerald); }
+.amber { background: var(--amber); color: var(--lead); } .rose { background: var(--rose); }
+
+.head { display: flex; justify-content: space-between; align-items: center; height: 48px; padding: 0 16px; }
+.head b { font: 700 18px/1 'DCO', serif; }
+.head img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; object-position: center 15%; }
+.hello { padding: 6px 16px 14px; }
+.hello p { color: var(--g); font-size: 13px; }
+.hello h1 { margin-top: 6px; font-size: 32px; }
+.hello .lettrine { color: var(--amber); font-size: .95em; vertical-align: -.06em; letter-spacing: 0; }
+
+.mosaic { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 86px; gap: 6px; padding: 0 6px 110px; }
+.m-res { grid-column: 1 / -1; grid-row: span 3; }
+.m-kia { grid-row: span 2; }
+.m-pre { grid-row: span 2; }
+.m-cou { grid-row: span 2; }
+.m-lib { grid-row: span 2; }
+.m-res small, .pane small { font-weight: 700; font-size: 12.5px; }
+.m-res .x { margin-top: auto; font-size: 50px; }
+.m-res p { margin-top: 6px; font-weight: 600; opacity: .85; }
+.oculus { position: absolute; right: 16px; top: 16px; width: 74px; height: 74px; border-radius: 50%; background: var(--lead); color: var(--w); display: grid; place-items: center; box-shadow: 0 0 0 6px rgba(14,14,18,.25); }
+.oculus svg { margin-left: 4px; }
+.m-kia .x { font-size: 70px; margin-top: auto; }
+.m-kia p { font-weight: 700; font-size: 14px; }
+.m-pre { align-items: center; justify-content: center; text-align: center; gap: 8px; }
+.m-pre b { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+.m-cou img { position: absolute; right: -10px; bottom: -14px; width: 92px; height: 124px; object-fit: cover; object-position: top; border-radius: 46px 46px 0 0; border: 4px solid var(--lead); }
+.m-cou b, .m-lib b { margin-top: auto; font-size: 19px; font-weight: 800; letter-spacing: -.02em; line-height: 1.05; }
+.m-lib .x { font-size: 44px; margin-top: auto; }
+
+.tabs { position: fixed; left: 6px; right: 6px; bottom: 6px; height: 72px; z-index: 9; border-radius: 24px; background: #1C1C24; display: grid; grid-template-columns: repeat(4, 1fr); }
+.tabs a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 700; color: var(--g); }
+.tabs a[aria-current] { color: var(--w); }
+.tabs a[aria-current] svg { color: var(--amber); }
+
+/* ---------- Rosace ---------- */
+.lib-h { padding: 4px 16px 0; }
+.lib-h h1 { font-size: 44px; }
+.lib-h p { color: var(--g); margin-top: 6px; }
+.rose-w { position: relative; width: 340px; height: 340px; margin: 14px auto 0; }
+.rose-w svg { width: 100%; height: 100%; }
+.rose-w path { cursor: pointer; transition: filter .15s ease, opacity .2s ease; }
+.rose-w path:not(.sel) { opacity: .78; }
+.rose-w path.sel { filter: brightness(1.15); }
+.rose-c { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; pointer-events: none; }
+.rose-c b { display: block; font-size: 26px; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+.rose-c span { font-size: 13px; color: var(--g); font-weight: 700; }
+.picked { margin: 16px 6px 110px; }
+.picked .pane { padding: 6px; gap: 0; }
+.picked a { display: flex; justify-content: space-between; align-items: center; min-height: 54px; padding: 0 12px; border-radius: 14px; font-weight: 700; }
+.picked a + a { box-shadow: 0 -1px 0 rgba(255,255,255,.18); }
+.picked a span { opacity: .8; font-size: 13px; }
+
+/* ---------- Un chant ---------- */
+.song-top { margin: 0 6px; min-height: 360px; }
+.song-top .back { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; }
+.song-top .x { margin-top: auto; font-size: 64px; }
+.song-top .lettrine { color: var(--amber); font-size: .9em; vertical-align: -.04em; letter-spacing: 0; }
+.song-top p { margin-top: 6px; font-weight: 600; opacity: .9; }
+.rosette { --p: 0; position: absolute; right: 14px; top: 54px; width: 128px; height: 128px; }
+.rosette i { position: absolute; left: 50%; top: 50%; width: 20px; height: 62px; margin: -62px 0 0 -10px; border-radius: 10px 10px 4px 4px; background: rgba(14,14,18,.35); transform-origin: 50% 100%; transition: background-color .15s ease; }
+.rosette i.hit { background: var(--amber); }
+.rosette button { position: absolute; inset: 34px; border-radius: 50%; background: var(--lead); color: var(--w); display: grid; place-items: center; }
+.rosette button svg { margin-left: 3px; }
+.rosette button .pause, .rosette button.playing .tri { display: none; }
+.rosette button.playing .pause { display: block; margin: 0; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin: 6px; }
+.row2 .pane { height: 64px; align-items: center; justify-content: center; font-weight: 800; padding: 0; }
+.glass { margin: 6px; background: #1C1C24; border-radius: 22px; padding: 18px; }
+.glass h2 { font-size: 13px; font-weight: 800; color: var(--amber); }
+.glass p { margin-top: 8px; color: #D6D5DE; line-height: 1.55; }
+#s-chant { padding-bottom: 40px; }
+</style>
+</head>
+<body>
+
+<!-- ================= ACCUEIL ================= -->
+<section class="screen" id="s-accueil">
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <div class="head"><b>Chants du Diacre</b><img src="../img/antoine-rond.jpg" alt="Mon compte"></div>
+  <div class="hello"><p>Vendredi 4 décembre · 25 Hatour · Jeûne de la Nativité</p>
+    <h1 class="x"><span class="sr-only">Encore debout, Marc ?</span><span aria-hidden="true">Encore debout, <span class="lettrine">M</span>arc ?</span></h1></div>
+  <div class="mosaic">
+    <a class="pane ruby m-res press" href="#chant"><small>Reprendre · Cours de Saint Antoine</small><span class="oculus" aria-label="Écouter"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="x">Doxologie</span><p>Nayrouz · appris le 20 septembre</p></a>
+    <a class="pane sapphire m-kia press" href="#chants"><small>Kiahk dans</small><span class="x num">6 j</span><p>Jeudi 10 décembre</p></a>
+    <a class="pane amber m-pre press" href="#accueil"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M6 9h12"/></svg><b>Présent</b><small>Scanner l’appel</small></a>
+    <a class="pane emerald m-cou press" href="#chant"><small>Mon cours</small><b>Saint<br>Antoine</b><img src="../img/antoine-portrait.jpg" alt=""></a>
+    <a class="pane rose m-lib press" href="#chants"><small>Bibliothèque</small><span class="x num">415</span><small>chants</small></a>
+  </div>
+  <nav class="tabs" aria-label="Navigation">
+    <a href="#accueil" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="10" rx="2"/><rect x="13" y="3" width="8" height="6" rx="2"/><rect x="13" y="11" width="8" height="10" rx="2"/><rect x="3" y="15" width="8" height="6" rx="2"/></svg>Accueil</a>
+    <a href="#chants"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg>Rosace</a>
+    <a href="#chant"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Mon cours</a>
+    <a href="#accueil"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Compte</a>
+  </nav>
+</section>
+
+<!-- ================= ROSACE ================= -->
+<section class="screen" id="s-chants">
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <div class="lib-h"><h1 class="x">La rosace</h1><p>Touche une période de l’année.</p></div>
+  <div class="rose-w"><svg id="rose" viewBox="-170 -170 340 340" role="group" aria-label="Périodes de l’année"></svg>
+    <div class="rose-c"><div><b id="rc-name">Kiahk</b><span id="rc-count">63 chants</span></div></div></div>
+  <div class="picked"><div class="pane sapphire" id="picked"></div></div>
+  <nav class="tabs" aria-label="Navigation">
+    <a href="#accueil"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="10" rx="2"/><rect x="13" y="3" width="8" height="6" rx="2"/><rect x="13" y="11" width="8" height="10" rx="2"/><rect x="3" y="15" width="8" height="6" rx="2"/></svg>Accueil</a>
+    <a href="#chants" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg>Rosace</a>
+    <a href="#chant"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Mon cours</a>
+    <a href="#accueil"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Compte</a>
+  </nav>
+</section>
+
+<!-- ================= UN CHANT ================= -->
+<section class="screen" id="s-chant" data-player>
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <div class="pane ruby song-top">
+    <a class="back" href="#chants"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>Nayrouz</a>
+    <div class="rosette" id="rosette"><button class="press" data-play aria-label="Écouter la Doxologie"><svg class="tri" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="pause" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button></div>
+    <h1 class="x"><span class="sr-only">Doxologie</span><span aria-hidden="true"><span class="lettrine">D</span>oxologie</span></h1>
+    <p>Cours de Saint Antoine · appris le 20 septembre · <span data-time>0:00</span> / 0:08</p>
+  </div>
+  <div class="row2"><button class="pane sapphire press">−10 s</button><button class="pane emerald press">1×</button><button class="pane amber press">Boucle</button></div>
+  <div class="glass"><h2>Paroles</h2><p>La page des paroles s’ouvre ici, en plein écran au toucher.</p></div>
+</section>
+
+<script src="screens.js"></script>
+<script>
+{
+  const P = [['Nayrouz', 17, 'ruby'], ['Croix', 41, 'amber'], ['Kiahk', 63, 'sapphire'], ['Nativité', 16, 'rose'], ['Épiphanie', 7, 'emerald'], ['Cana', 1, 'ruby'],
+    ['Carême', 19, 'sapphire'], ['Rameaux', 37, 'emerald'], ['Semaine sainte', 44, 'ruby'], ['Résurrection', 24, 'amber'], ['Ascension', 22, 'sapphire'], ['Pentecôte', 24, 'rose']];
+  const C = { ruby: '#C8102E', sapphire: '#1546C9', emerald: '#0A7F50', amber: '#F2A900', rose: '#C93A6C' };
+  const SONGS = { Kiahk: ['Tiparthenos', 'Hos de kiahk', 'Tenen', 'Psalie du samedi'], Nayrouz: ['Quatrain', 'Doxologie', 'Répons du psaume', 'Mohayyer'], 'Semaine sainte': ['Agios', 'Golghota', 'Omonoguenis', 'Pekthronos'] };
+  const rose = document.getElementById('rose'), n = P.length, R = 165, r = 62, gap = 0.02;
+  const pt = (a, rad) => [Math.cos(a) * rad, Math.sin(a) * rad].map(v => v.toFixed(2)).join(' ');
+  rose.innerHTML = P.map(function (p, i) {
+    const a0 = -Math.PI / 2 + (i / n) * 2 * Math.PI + gap, a1 = -Math.PI / 2 + ((i + 1) / n) * 2 * Math.PI - gap;
+    const d = 'M' + pt(a0, r) + ' L' + pt(a0, R) + ' A' + R + ' ' + R + ' 0 0 1 ' + pt(a1, R) + ' L' + pt(a1, r) + ' A' + r + ' ' + r + ' 0 0 0 ' + pt(a0, r) + 'Z';
+    return '<path d="' + d + '" style="fill:var(--' + p[2] + ')" stroke="#0E0E12" stroke-width="5" data-i="' + i + '" tabindex="0" role="button" aria-label="' + p[0] + ', ' + p[1] + ' chants"></path>';
+  }).join('') + '<circle r="' + (r - 6) + '" fill="#1C1C24"/>';
+  function pick(i) {
+    const p = P[i];
+    rose.querySelectorAll('path').forEach(el => el.classList.toggle('sel', +el.dataset.i === i));
+    document.getElementById('rc-name').textContent = p[0];
+    document.getElementById('rc-count').textContent = p[1] + (p[1] > 1 ? ' chants' : ' chant');
+    const box = document.getElementById('picked');
+    box.className = 'pane ' + p[2];
+    const list = SONGS[p[0]] || ['Quatrain', 'Doxologie', 'Répons du psaume'];
+    box.innerHTML = list.map(s => '<a class="press" href="#chant">' + s + '<span>Écouter</span></a>').join('');
+  }
+  rose.addEventListener('click', e => { const el = e.target.closest('path'); if (el) pick(+el.dataset.i); });
+  rose.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset.i) { e.preventDefault(); pick(+e.target.dataset.i); } });
+  pick(2);
+  // Les 12 pétales de la lecture
+  const ros = document.getElementById('rosette');
+  ros.insertAdjacentHTML('afterbegin', Array.from({ length: 12 }, (_, i) => '<i data-beat style="transform:rotate(' + (i * 30) + 'deg)"></i>').join(''));
+}
+</script>
+</body>
+</html>

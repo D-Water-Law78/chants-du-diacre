@@ -1,0 +1,32 @@
+/* Maquettes : base commune (polices déjà présentes dans le site, écran de téléphone 390 × 844). */
+@font-face { font-family: 'DCO'; src: url('../fonts/copte/dco-bold.woff2') format('woff2'); font-weight: 700; font-display: block; }
+@font-face { font-family: 'Avva Marcos'; src: url('../fonts/copte/avva-marcos.woff2') format('woff2'); font-display: block; }
+@font-face { font-family: 'Newsreader'; src: url('../fonts/newsreader-latin-var.woff2') format('woff2'); font-weight: 400 700; font-display: block; }
+@font-face { font-family: 'Alegreya Sans'; src: url('../fonts/alegreya-sans-latin-500-normal.woff2') format('woff2'); font-weight: 500 600; font-display: block; }
+@font-face { font-family: 'Alegreya Sans'; src: url('../fonts/alegreya-sans-latin-700-normal.woff2') format('woff2'); font-weight: 700 800; font-display: block; }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
+img { display: block; max-width: 100%; }
+svg { display: block; flex: none; }
+p, h1, h2, h3 { margin: 0; }
+p { text-wrap: pretty; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* Un écran à la fois : #accueil, #chants, #chant */
+.screen { display: none; min-height: 100dvh; position: relative; }
+.screen.on { display: block; }
+
+/* Barre d'état du téléphone */
+.status { height: 47px; display: flex; align-items: center; justify-content: space-between; padding: 0 28px 0 34px; font: 600 16px/1 system-ui, -apple-system, sans-serif; }
+.status i { display: flex; gap: 6px; align-items: center; }
+.status i b { display: block; width: 25px; height: 12px; border-radius: 4px; border: 1.5px solid currentColor; opacity: .9; position: relative; }
+.status i b::after { content: ''; position: absolute; inset: 1.5px 5px 1.5px 1.5px; background: currentColor; border-radius: 1.5px; }
+
+.lettrine { font-family: 'Avva Marcos'; font-weight: 400; line-height: 1; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
