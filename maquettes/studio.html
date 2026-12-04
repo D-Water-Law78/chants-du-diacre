@@ -328,6 +328,66 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
 .preview small { display: block; color: var(--mute); font-size: 15px; margin-top: 2px; }
 .lineb small.tr-ar, .preview small.tr-ar { font-size: 17px; font-family: 'Geeza Pro', 'Noto Naskh Arabic', system-ui, sans-serif; }
 .stu-note { grid-column: 1 / -1; }
+/* Parcours de chants */
+.pcard { margin-top: 12px; display: block; background: var(--panel); border-radius: 22px; padding: 16px; }
+.pcard .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.pcard b.t { display: block; font-size: 20px; font-weight: 800; letter-spacing: -.02em; margin-top: 2px; }
+.pcard p { font-size: 14px; color: var(--mute); margin-top: 2px; }
+.ptrack { display: flex; gap: 4px; margin-top: 12px; }
+.ptrack i { flex: 1; height: 8px; border-radius: 4px; background: var(--track); }
+.ptrack i.d { background: var(--go); }
+.ptrack i.c { background: var(--sun); }
+.by { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; color: var(--mute); font-weight: 600; }
+.by img { width: 24px; height: 24px; border-radius: 8px; }
+.phero { margin-top: 12px; background: var(--inv); color: var(--on-inv); border-radius: 26px; padding: 18px; }
+.phero .k { color: var(--inv-mute); }
+.phero h1 { font-size: 32px; margin-top: 6px; }
+.phero p { color: var(--inv-mute); font-size: 14px; margin-top: 6px; }
+.phero .ptrack i { background: color-mix(in srgb, var(--on-inv) 18%, transparent); }
+.phero .ptrack i.d { background: var(--go); }
+.phero .ptrack i.c { background: var(--sun); }
+.steps2 { margin-top: 14px; display: grid; gap: 0; position: relative; }
+.st2 { display: grid; grid-template-columns: 36px 1fr; gap: 12px; position: relative; padding-bottom: 12px; }
+.st2::before { content: ''; position: absolute; left: 17px; top: 36px; bottom: 0; width: 2px; background: var(--track); }
+.st2:last-child::before { display: none; }
+.st2.d::before { background: var(--go); }
+.dot { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: var(--panel); box-shadow: inset 0 0 0 2px var(--track); font-weight: 800; font-size: 14px; color: var(--mute); position: relative; z-index: 1; }
+.st2.d .dot { background: var(--go); color: #fff; box-shadow: none; }
+.st2.c .dot { background: var(--sun); color: #101418; box-shadow: none; }
+.sbox { background: var(--panel); border-radius: 18px; padding: 12px 14px; }
+.st2.c .sbox { box-shadow: 0 0 0 2px var(--sun); }
+.st2.l .sbox { opacity: .55; }
+.sbox b { display: block; font-size: 17px; }
+.sbox small { font-size: 13px; color: var(--mute); font-weight: 600; }
+.sbox .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.sbox .btn { height: 42px; margin-top: 10px; font-size: 15px; }
+.lv { font-size: 12px; font-weight: 800; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+.lv.o { background: var(--b-tint); color: var(--b-text); }
+.lv.p { background: var(--y-tint); color: var(--y-text); }
+.lv.c { background: var(--g-tint); color: var(--g-text); }
+.lv.r { background: var(--inv); color: var(--on-inv); }
+/* Constructeur (serviteur) */
+.tinput { width: 100%; margin-top: 8px; height: 52px; border-radius: 14px; background: var(--panel); box-shadow: 0 0 0 1px var(--line); border: 0; padding: 0 14px; font: 800 20px/1 system-ui, -apple-system, sans-serif; letter-spacing: -.02em; color: var(--ink); }
+.tinput:focus { outline: 2px solid var(--go); outline-offset: 1px; }
+.blist { display: grid; gap: 8px; margin-top: 10px; }
+.bstep { background: var(--panel); border-radius: 18px; padding: 12px; display: grid; grid-template-columns: 30px 1fr auto; gap: 6px 10px; align-items: center; }
+.bstep .n { width: 30px; height: 30px; border-radius: 10px; background: var(--soft); display: grid; place-items: center; font-weight: 800; font-size: 13px; }
+.bstep b { font-size: 17px; }
+.bstep small { display: block; font-size: 12px; color: var(--mute); font-weight: 700; }
+.bstep .ctl { display: flex; gap: 4px; }
+.bstep .ctl button { width: 32px; height: 32px; border-radius: 10px; background: var(--soft); display: grid; place-items: center; color: var(--mute); }
+.bstep .ctl button:disabled { opacity: .35; }
+.bstep .seg3 { grid-column: 2 / -1; justify-self: start; }
+.addbtn { margin-top: 8px; height: 50px; border-radius: 16px; border: 2px dashed var(--bar); display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 800; color: var(--mute); width: 100%; }
+.pick { display: grid; gap: 6px; margin-top: 12px; max-height: 360px; overflow: auto; }
+.pick button { display: flex; justify-content: space-between; align-items: center; background: var(--panel); border-radius: 14px; padding: 14px; font-weight: 800; font-size: 16px; text-align: left; }
+.pick button small { font-weight: 600; color: var(--mute); font-size: 13px; }
+.pick button[disabled] { opacity: .45; }
+.prow { display: grid; grid-template-columns: 36px 1fr auto; gap: 12px; align-items: center; background: var(--panel); border-radius: 16px; padding: 10px 12px; }
+.prow b { font-size: 16px; display: block; }
+.prow small { font-size: 12px; color: var(--mute); font-weight: 700; }
+.minibar { height: 6px; border-radius: 3px; background: var(--track); margin-top: 6px; overflow: hidden; }
+.minibar i { display: block; height: 100%; background: var(--go); width: var(--w); }
 </style>
 </head>
 <body>
@@ -361,6 +421,7 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
     <a class="press" href="#chant"><span class="ic" style="background:var(--sky)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span><b>Agios</b><span>Les paroles · 4 min</span></span><span class="lvl" aria-label="Niveau 2 sur 3"><i class="on"></i><i class="on"></i><i></i></span></a>
     <a class="press" href="#chant"><span class="ic" style="background:var(--sun);color:#101418"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span><b>Tiparthenos</b><span>Nouveau, pour Kiahk · 5 min</span></span><span class="lvl" aria-label="Niveau 0 sur 3"><i></i><i></i><i></i></span></a>
   </div>
+  <a class="pcard press" href="#parcours" id="pa-card"></a>
   <div class="row2">
     <a class="kiahk press" href="#chants"><span class="k">Kiahk</span><span class="x num">6 j</span><span class="k">2 chants sur 63 maîtrisés</span></a>
     <a class="here press" href="#present" id="here-card"><span class="k">Au cours</span><span class="x" id="here-x">Présent</span><span class="k" id="here-k">Scanner l’appel</span></a>
@@ -461,6 +522,8 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
   <h1 class="h1 x">Mon cours</h1>
   <div class="card course" style="margin-top:14px"><img src="../img/antoine-portrait.jpg" alt=""><div><b>Cours de Saint Antoine</b><p>Paroisse Archange Michel · 12 élèves</p></div></div>
   <a class="next press" href="#present"><div><span>Prochain cours</span><b>Samedi 5 déc. · 16 h</b></div><span class="pill" id="next-pill" style="background:var(--rec);color:#fff">Présent</span></a>
+  <div class="sec"><h2>Parcours du cours</h2></div>
+  <a class="pcard press" href="#parcours" id="pa-card2" style="margin-top:0"></a>
   <div class="sec"><h2>Vus au cours</h2><span>par date</span></div>
   <div class="timeline">
     <a class="press" href="#chant"><span class="date"><b>28</b>nov.</span><span><b class="t">Agios</b><small id="agios-cours-s">À savoir par cœur pour le 12 déc.</small></span><span class="pill y" id="agios-cours-p">En cours</span></a>
@@ -543,6 +606,8 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
     <a class="press" href="#tableau"><span>Suivi</span><b>Tableau du cours</b></a>
     <a class="press" href="#serv"><span>Après le cours</span><b>Noter les chants vus</b></a>
   </div>
+  <div class="sec"><h2>Parcours de chants</h2><a href="#pcreer">+ Nouveau</a></div>
+  <a class="pcard press" href="#psuivi" id="ps-card" style="margin-top:0"></a>
   <div class="alert"><b class="num" style="font-size:22px">4</b><span>élèves n’ont pas encore écouté Tiparthenos. Kiahk commence dans 6 jours.</span></div>
   <div class="sec"><h2>Derniers chants validés</h2></div>
   <div class="list" id="last-valid">
@@ -619,7 +684,72 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
   </nav>
 </section>
 
+<!-- ==================== ÉLÈVE : PARCOURS ==================== -->
+<section class="screen pad" id="s-parcours">
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <div class="bk"><a href="#accueil"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>Séance</a><span class="pill g">Parcours</span></div>
+  <div class="phero">
+    <span class="k" id="pa-dates"></span>
+    <h1 class="x" id="pa-title"></h1>
+    <p id="pa-sub"></p>
+    <div class="ptrack" id="pa-track"></div>
+    <div class="by" style="color:var(--inv-mute)"><img src="../img/antoine-rond.jpg" alt="">Préparé par le serviteur du cours de Saint Antoine</div>
+  </div>
+  <div class="steps2" id="pa-steps"></div>
+  <nav class="tabs" aria-label="Navigation">
+    <a href="#accueil" aria-current="page">Séance</a><a href="#chants">Chants</a><a href="#cours">Cours</a><a href="#moi">Moi</a>
+  </nav>
+</section>
+
+<!-- ==================== SERVITEUR : CRÉER UN PARCOURS ==================== -->
+<section class="screen pad" id="s-pcreer">
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <div class="servhead"><span class="pill">Nouveau parcours</span><a href="#serv">Annuler</a></div>
+  <label class="k" for="pb-title" style="display:block;margin-top:16px">Nom du parcours</label>
+  <input class="tinput" id="pb-title" value="Prêt pour Kiahk" maxlength="40" autocomplete="off">
+  <div class="list" style="margin-top:12px">
+    <div><span>Pour<small>Les 12 élèves</small></span><em>Cours de Saint Antoine</em></div>
+    <div><span>Durée en semaines<small id="pb-dates"></small></span><div class="seg3" id="pb-weeks"><button data-w="1">1</button><button data-w="2">2</button><button data-w="3">3</button><button data-w="4">4</button></div></div>
+  </div>
+  <div class="sec"><h2>Étapes</h2><span id="pb-count"></span></div>
+  <p class="note" style="margin:-4px 0 0">Pour chaque chant, choisis le niveau attendu. Les dates se répartissent toutes seules.</p>
+  <div class="blist" id="pb-steps"></div>
+  <button class="addbtn press" data-sheet="#addsheet"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Ajouter un chant</button>
+  <div class="sec"><h2>Options</h2></div>
+  <div class="list">
+    <div><span>Récitation finale au cours<small>Tu valides chaque élève à la fin</small></span><button class="sw" role="switch" id="pb-final" aria-label="Récitation finale au cours"></button></div>
+    <div><span>Ouvrir les étapes une à une<small>L’étape suivante s’ouvre quand la précédente est faite</small></span><button class="sw" role="switch" id="pb-lock" aria-label="Ouvrir les étapes une à une"></button></div>
+    <div><span>Prévenir les élèves<small>Une notification à la publication</small></span><button class="sw" role="switch" id="pb-notif" aria-label="Prévenir les élèves"></button></div>
+  </div>
+  <button class="btn go press" id="pb-publish" style="margin-top:16px">Publier le parcours</button>
+  <p class="note" style="text-align:center">Les élèves le verront tout de suite dans leur séance.</p>
+  <nav class="tabs serv" aria-label="Navigation serviteur">
+    <a href="#serv" aria-current="page">Cours</a><a href="#appel">Appel</a><a href="#reciter">Réciter</a><a href="#tableau">Tableau</a>
+  </nav>
+</section>
+
+<!-- ==================== SERVITEUR : SUIVI DU PARCOURS ==================== -->
+<section class="screen pad" id="s-psuivi">
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <div class="servhead"><span class="pill">Suivi du parcours</span><a href="#serv">Fermer</a></div>
+  <h1 class="h1 x" style="font-size:30px" id="ps-title"></h1>
+  <p class="sub" id="ps-sub"></p>
+  <div class="alert" id="ps-alert"></div>
+  <div class="sec"><h2>Où en est chacun</h2><span id="ps-n"></span></div>
+  <div class="stack" id="ps-list"></div>
+  <button class="btn line press" id="ps-remind" style="margin-top:14px">Relancer les élèves en retard</button>
+  <a class="btn line press" href="#pcreer" style="margin-top:8px">Modifier le parcours</a>
+  <nav class="tabs serv" aria-label="Navigation serviteur">
+    <a href="#serv" aria-current="page">Cours</a><a href="#appel">Appel</a><a href="#reciter">Réciter</a><a href="#tableau">Tableau</a>
+  </nav>
+</section>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sheet" id="addsheet" role="dialog" aria-label="Ajouter un chant">
+  <h2>Ajouter un chant</h2>
+  <div class="search" style="margin-top:12px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Kiahk · 63 chants</div>
+  <div class="pick" id="pb-pick"></div>
+</div>
 <div class="sheet" id="pw" role="dialog" aria-label="Changer le mot de passe">
   <h2>Changer le mot de passe</h2>
   <div class="inp">Mot de passe actuel</div>
@@ -687,8 +817,10 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
 
   // ---------- État de la démo (gardé dans le téléphone, comme la vraie appli) ----------
   var KEY = 'studio-demo';
-  var D = { theme: 'light', size: 'm', tr: 'fr', speed: '1', hour: '21', repeat: false, offline: false, reminder: true, notifvalid: true, notifnew: true, present: false, agios: null };
-  var S; try { S = Object.assign({}, D, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = Object.assign({}, D); }
+  var D = { theme: 'light', size: 'm', tr: 'fr', speed: '1', hour: '21', repeat: false, offline: false, reminder: true, notifvalid: true, notifnew: true, present: false, agios: null,
+    parcours: { title: 'Prêt pour Kiahk', weeks: 2, final: true, lock: true, notif: true, steps: [['Doxologie de Kiahk', 'o'], ['Shere ne Maria', 'p'], ['Tiparthenos', 'p'], ['Hos de Kiahk', 'c'], ['Aspasmos Adam', 'c']] } };
+  var clone = function (o) { return JSON.parse(JSON.stringify(o)); };
+  var S; try { S = Object.assign(clone(D), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = clone(D); }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   var $ = function (id) { return document.getElementById(id); };
   var root = document.documentElement, mq = matchMedia('(prefers-color-scheme: dark)');
@@ -698,6 +830,7 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
   var fmt = function (v) { return String(v).replace('.', ',') + '×'; };
 
   function render() {
+    renderParcours();
     var dark = S.theme === 'auto' ? mq.matches : S.theme === 'dark';
     root.dataset.theme = dark ? 'dark' : 'light';
     document.querySelector('meta[name=theme-color]').content = dark ? '#0D1013' : '#F4F5F2';
@@ -784,7 +917,7 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
   $('sheet-bg').addEventListener('click', closeSheets);
   $('pw-save').addEventListener('click', function () { closeSheets(); toast('Mot de passe modifié'); });
   // Remise à zéro
-  $('reset-demo').addEventListener('click', function () { S = Object.assign({}, D); save(); render(); setSpeed(S.speed); toast('Démo remise à zéro'); });
+  $('reset-demo').addEventListener('click', function () { S = clone(D); draft = clone(S.parcours); save(); render(); setSpeed(S.speed); toast('Démo remise à zéro'); });
 
   // Présence : toucher la caméra simule le scan
   var cam = $('cam'), pres = $('s-present');
@@ -818,7 +951,104 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
     if (location.hash === '#present') pres.classList.toggle('done', S.present);
     if (location.hash === '#chant') setSpeed(S.speed);
   });
-  render(); setSpeed(S.speed);
+
+  // ---------- Parcours de chants ----------
+  var LV = { o: ['À l’oreille', 'Écouter jusqu’à le reconnaître'], p: ['Les paroles', 'Savoir les paroles dans l’ordre'], c: ['Par cœur', 'Le chanter seul, sans support'] };
+  var LIB = [['Doxologie de Kiahk', 'Doxologie'], ['Shere ne Maria', 'Hymne'], ['Tiparthenos', 'Hymne'], ['Hos de Kiahk', 'Hos'], ['Aspasmos Adam', 'Aspasmos'], ['Psali Adam de Kiahk', 'Psali'], ['Théotokie du dimanche', 'Théotokie'], ['Tenen', 'Réponse']];
+  var START = new Date(2026, 10, 28); // samedi 28 novembre, le dernier cours
+  var DONE = 2; // Marc a fini les 2 premières étapes
+  var fd = function (d) { return d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' }); };
+  function schedule(pc) {
+    var span = pc.weeks * 7, n = pc.steps.length, slots = n + (pc.final ? 1 : 0), out = [];
+    pc.steps.forEach(function (st, i) { var d = new Date(START); d.setDate(d.getDate() + Math.max(1, Math.round(span * (i + 1) / slots))); out.push({ c: st[0], l: st[1], d: d }); });
+    if (pc.final) { var e = new Date(START); e.setDate(e.getDate() + span); out.push({ c: 'Récitation devant ton serviteur', l: 'r', d: e, fin: true }); }
+    return out;
+  }
+  var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var lvTag = function (l) { return l === 'r' ? '<span class="lv r">Au cours</span>' : '<span class="lv ' + l + '">' + LV[l][0] + '</span>'; };
+  function track(total, done) { var h = ''; for (var i = 0; i < total; i++) h += '<i class="' + (i < done ? 'd' : i === done ? 'c' : '') + '"></i>'; return h; }
+
+  function renderParcours() {
+    var pc = S.parcours, st = schedule(pc), total = st.length, done = Math.min(DONE, total), cur = st[done];
+    var end = st[st.length - 1].d;
+    var head = '<div class="row"><span class="k">Parcours · étape ' + Math.min(done + 1, total) + ' sur ' + total + '</span><span class="lv c">' + done + '/' + total + '</span></div>' +
+      '<b class="t">' + esc(pc.title) + '</b><p>' + (cur ? 'Maintenant : ' + esc(cur.c) + ', pour le ' + fd(cur.d) : 'Parcours terminé, bravo !') + '</p><div class="ptrack">' + track(total, done) + '</div>';
+    $('pa-card').innerHTML = head; $('pa-card2').innerHTML = head;
+    $('pa-dates').textContent = 'Du ' + fd(START) + ' au ' + fd(end);
+    $('pa-title').textContent = pc.title;
+    $('pa-sub').textContent = done + ' étape' + (done > 1 ? 's' : '') + ' faite' + (done > 1 ? 's' : '') + ' sur ' + total + '. ' + (cur ? 'Il te reste ' + (total - done) + ' étape' + (total - done > 1 ? 's' : '') + '.' : '');
+    $('pa-track').innerHTML = track(total, done);
+    $('pa-steps').innerHTML = st.map(function (x, i) {
+      var cls = i < done ? 'd' : i === done ? 'c' : (pc.lock ? 'l' : '');
+      var sub = x.fin ? 'Ton serviteur te fait réciter et valide le parcours' : LV[x.l][1];
+      var dotc = i < done ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>' : cls === 'l' ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>' : (i + 1);
+      var act = i === done && !x.fin ? '<a class="btn dark press" href="#chant">Travailler ce chant</a>' : '';
+      var when = i < done ? 'Fait' : (cls === 'l' ? 'Pour le ' + fd(x.d) + ' · s’ouvre après l’étape ' + i : 'Pour le ' + fd(x.d));
+      return '<div class="st2 ' + cls + '"><span class="dot">' + dotc + '</span><div class="sbox"><div class="row"><b>' + esc(x.c) + '</b>' + lvTag(x.l) + '</div><small>' + sub + '</small><br><small>' + when + '</small>' + act + '</div></div>';
+    }).join('');
+    // Serviteur : carte et suivi
+    var kids = [['Mina', 4], ['Youssef', 3], ['Marc', DONE], ['Abanoub', 2], ['Kirollos', 1], ['Bishoy', 0]];
+    var expected = 2, late = kids.filter(function (k) { return Math.min(k[1], total) < expected; });
+    $('ps-card').innerHTML = '<div class="row"><span class="k">En cours · jusqu’au ' + fd(end) + '</span><span class="lv c">' + total + ' étapes</span></div><b class="t">' + esc(pc.title) + '</b><p>' + late.length + ' élèves en retard sur le rythme prévu</p><div class="ptrack">' + track(total, expected) + '</div>';
+    $('ps-title').textContent = pc.title;
+    $('ps-sub').textContent = total + ' étapes, du ' + fd(START) + ' au ' + fd(end) + ' · 12 élèves';
+    $('ps-alert').innerHTML = '<b class="num" style="font-size:22px">' + late.length + '</b><span>élèves sont en retard. À cette date, il fallait avoir fini ' + expected + ' étapes.</span>';
+    $('ps-n').textContent = 'étapes faites';
+    $('ps-list').innerHTML = kids.map(function (k) {
+      var n = Math.min(k[1], total), pct = Math.round(n / total * 100), next = st[n];
+      var tag = n >= expected + 1 ? '<span class="pill g">En avance</span>' : n >= expected ? '<span class="pill b">À l’heure</span>' : '<span class="pill r">En retard</span>';
+      return '<div class="prow"><span class="initial">' + k[0][0] + '</span><div><b>' + k[0] + ' <small>' + n + '/' + total + '</small></b><small>' + (next ? 'Sur : ' + esc(next.c) : 'Parcours terminé') + '</small><div class="minibar"><i style="--w:' + pct + '%"></i></div></div>' + tag + '</div>';
+    }).join('');
+  }
+
+  // Constructeur
+  var draft = clone(S.parcours);
+  function renderBuilder() {
+    $('pb-title').value = draft.title;
+    $('pb-weeks').querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(Number(b.dataset.w) === draft.weeks)); });
+    var st = schedule(draft);
+    $('pb-dates').textContent = 'Du ' + fd(START) + ' au ' + fd(st.length ? st[st.length - 1].d : START);
+    $('pb-count').textContent = draft.steps.length + ' chant' + (draft.steps.length > 1 ? 's' : '');
+    $('pb-final').setAttribute('aria-checked', String(draft.final));
+    $('pb-lock').setAttribute('aria-checked', String(draft.lock));
+    $('pb-notif').setAttribute('aria-checked', String(draft.notif));
+    var up = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 15l6-6 6 6"/></svg>';
+    var dn = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>';
+    var x = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>';
+    $('pb-steps').innerHTML = draft.steps.map(function (s2, i) {
+      return '<div class="bstep" data-i="' + i + '"><span class="n">' + (i + 1) + '</span><div><b>' + esc(s2[0]) + '</b><small>Pour le ' + fd(st[i].d) + '</small></div>' +
+        '<div class="ctl"><button data-act="up" aria-label="Monter"' + (i === 0 ? ' disabled' : '') + '>' + up + '</button><button data-act="down" aria-label="Descendre"' + (i === draft.steps.length - 1 ? ' disabled' : '') + '>' + dn + '</button><button data-act="del" aria-label="Retirer">' + x + '</button></div>' +
+        '<div class="seg3">' + ['o', 'p', 'c'].map(function (l) { return '<button data-lv="' + l + '" aria-pressed="' + (s2[1] === l) + '">' + LV[l][0] + '</button>'; }).join('') + '</div></div>';
+    }).join('') || '<p class="note">Aucun chant pour l’instant. Ajoute le premier.</p>';
+    var used = draft.steps.map(function (s2) { return s2[0]; });
+    $('pb-pick').innerHTML = LIB.map(function (c) { var u = used.indexOf(c[0]) > -1; return '<button data-c="' + esc(c[0]) + '"' + (u ? ' disabled' : '') + '>' + esc(c[0]) + '<small>' + (u ? 'Déjà dans le parcours' : c[1]) + '</small></button>'; }).join('');
+  }
+  $('pb-title').addEventListener('input', function () { draft.title = this.value || 'Sans nom'; });
+  $('pb-weeks').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; draft.weeks = Number(b.dataset.w); renderBuilder(); });
+  ['final', 'lock', 'notif'].forEach(function (k) { $('pb-' + k).addEventListener('click', function () { draft[k] = !draft[k]; renderBuilder(); }); });
+  $('pb-steps').addEventListener('click', function (e) {
+    var row = e.target.closest('.bstep'); if (!row) return; var i = Number(row.dataset.i);
+    var lv = e.target.closest('[data-lv]'), a = e.target.closest('[data-act]');
+    if (lv) draft.steps[i][1] = lv.dataset.lv;
+    if (a && a.dataset.act === 'up' && i > 0) draft.steps.splice(i - 1, 0, draft.steps.splice(i, 1)[0]);
+    if (a && a.dataset.act === 'down' && i < draft.steps.length - 1) draft.steps.splice(i + 1, 0, draft.steps.splice(i, 1)[0]);
+    if (a && a.dataset.act === 'del') draft.steps.splice(i, 1);
+    renderBuilder();
+  });
+  $('pb-pick').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-c]'); if (!b || b.disabled) return;
+    draft.steps.push([b.dataset.c, 'p']); closeSheets(); renderBuilder(); toast(b.dataset.c + ' ajouté au parcours');
+  });
+  $('pb-publish').addEventListener('click', function () {
+    if (!draft.steps.length) { toast('Ajoute au moins un chant'); return; }
+    S.parcours = clone(draft); save(); render();
+    toast(draft.notif ? 'Publié : les 12 élèves sont prévenus' : 'Parcours publié');
+    location.hash = '#psuivi';
+  });
+  $('ps-remind').addEventListener('click', function () { toast('Rappel envoyé aux élèves en retard'); });
+  addEventListener('hashchange', function () { if (location.hash === '#pcreer') { draft = clone(S.parcours); renderBuilder(); } });
+
+  render(); setSpeed(S.speed); renderBuilder();
   if (location.hash === '#present') pres.classList.toggle('done', S.present);
 })();
 </script>
