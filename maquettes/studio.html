@@ -68,7 +68,7 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
 .goal b { font-size: 20px; display: block; }
 .goal p { color: var(--mute); font-size: 14px; }
 .todo { margin-top: 12px; display: grid; gap: 8px; }
-.todo a { display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; background: var(--panel); border-radius: 18px; padding: 10px 12px 10px 10px; }
+.todo a { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; background: var(--panel); border-radius: 18px; padding: 10px 12px 10px 10px; }
 .ic { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; color: var(--on-go); flex: none; }
 .todo b { display: block; font-size: 17px; }
 .todo span span { font-size: 13px; color: var(--mute); }
@@ -415,7 +415,14 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
 .phead .h1 { margin-top: 0; font-size: 32px; }
 .empty-note { color: var(--mute); text-align: center; padding: 28px 12px; font-weight: 600; }
 /* Récitation à distance */
-.recbox { margin-top: 18px; background: var(--panel); border-radius: 26px; padding: 24px 16px 18px; text-align: center; }
+.paroles { margin-top: 14px; padding: 6px 16px; text-align: center; }
+.paroles li { list-style: none; padding: 9px 6px; border-radius: 14px; transition: background-color .2s ease; }
+.paroles b { display: block; font-size: 24px; line-height: 1.15; }
+.paroles small { display: block; color: var(--mute); font-size: 14px; margin-top: 1px; }
+.paroles small.tr-ar { font-size: 16px; font-family: 'Geeza Pro', 'Noto Naskh Arabic', system-ui, sans-serif; }
+.paroles li.cur { background: var(--r-tint); }
+.paroles li.cur small { color: var(--r-text); }
+.recbox { margin-top: 12px; background: var(--panel); border-radius: 26px; padding: 24px 16px 18px; text-align: center; }
 .recbtn { width: 96px; height: 96px; border-radius: 50%; background: var(--rec); color: var(--on-rec); display: grid; place-items: center; margin: 0 auto; box-shadow: 0 0 0 8px var(--r-tint); }
 .recbtn .stop, .recbtn.on .mic { display: none; }
 .recbtn.on .stop { display: block; }
@@ -488,9 +495,9 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
     <div><b id="seance-t">Séance du soir</b><p>3 chants à travailler, environ 12 minutes. Il en reste deux.</p></div>
   </div>
   <div class="todo">
-    <a class="press" href="#chant"><span class="ic" style="background:var(--go)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Doxologie</b><span class="ok">Fait · par cœur</span></span><span class="lvl" aria-label="Niveau 3 sur 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></a>
-    <a class="press" href="#chant"><span class="ic" style="background:var(--sky);color:var(--on-sky)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span><b>Agios</b><span>Les paroles · 4 min</span></span><span class="lvl" aria-label="Niveau 2 sur 3"><i class="on"></i><i class="on"></i><i></i></span></a>
-    <a class="press" href="#chant"><span class="ic" style="background:var(--sun);color:var(--on-sun)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span><b>Tiparthenos</b><span>Nouveau, pour Kiahk · 5 min</span></span><span class="lvl" aria-label="Niveau 0 sur 3"><i></i><i></i><i></i></span></a>
+    <a class="press" href="#chant"><span class="ic" style="background:var(--go)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Doxologie</b><span class="ok">Fait · par cœur</span></span></a>
+    <a class="press" href="#chant"><span class="ic" style="background:var(--sky);color:var(--on-sky)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span><b>Agios</b><span>Les paroles · 4 min</span></span></a>
+    <a class="press" href="#chant"><span class="ic" style="background:var(--sun);color:var(--on-sun)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span><b>Tiparthenos</b><span>Nouveau, pour Kiahk · 5 min</span></span></a>
   </div>
   <a class="shortcut press" href="#chants"><span class="ic" style="background:var(--inv);color:var(--on-inv)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><span><b>Mes chants en cours</b><span>5 chants que tu apprends en ce moment</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a>
   <a class="pcard press" href="#parcours" id="pa-card"></a>
@@ -513,16 +520,15 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
   <h1 class="h1 x">Mes chants en cours</h1>
   <p class="sub">Ce que tu apprends en ce moment avec ton cours. Tous les chants sont dans la bibliothèque.</p>
   <div class="filters"><span class="on">À travailler</span><span>Kiahk</span><span>Vus au cours</span><span>Validés</span></div>
-  <div class="legend"><span><i style="background:var(--sky)"></i>À l’oreille</span><span><i style="background:var(--sun)"></i>Les paroles</span><span><i style="background:var(--go)"></i>Par cœur</span></div>
   <div class="mast">
     <div class="grp"><span id="kiahk-grp">Kiahk · dans 6 jours</span><span>2 / 63</span></div>
-    <a class="press" href="#chant"><b>Tiparthenos</b><small>Nouveau</small><span class="bars3"><i style="--c:var(--sky);--w:30%"></i><i style="--c:var(--sun)"></i><i style="--c:var(--go)"></i></span></a>
-    <a class="press" href="#chant"><b>Hos de Kiahk</b><small>À reprendre</small><span class="bars3"><i style="--c:var(--sky);--w:100%"></i><i style="--c:var(--sun);--w:60%"></i><i style="--c:var(--go)"></i></span></a>
+    <a class="press" href="#chant"><b>Tiparthenos</b><small>Nouveau</small></a>
+    <a class="press" href="#chant"><b>Hos de Kiahk</b><small>À reprendre</small></a>
     <div class="grp"><span>Semaine sainte</span><span>5 / 44</span></div>
-    <a class="press" href="#chant"><b>Agios</b><small id="agios-lbl">Les paroles</small><span class="bars3"><i style="--c:var(--sky);--w:100%"></i><i id="agios-sun" style="--c:var(--sun);--w:80%"></i><i id="agios-go" style="--c:var(--go);--w:20%"></i></span></a>
+    <a class="press" href="#chant"><b>Agios</b><small id="agios-lbl">Les paroles</small></a>
     <div class="grp"><span>Nayrouz</span><span>9 / 17</span></div>
-    <a class="press" href="#chant"><b>Doxologie</b><small class="pill g">Validé</small><span class="bars3"><i style="--c:var(--sky);--w:100%"></i><i style="--c:var(--sun);--w:100%"></i><i style="--c:var(--go);--w:100%"></i></span></a>
-    <a class="press" href="#chant"><b>Quatrain</b><small>Par cœur</small><span class="bars3"><i style="--c:var(--sky);--w:100%"></i><i style="--c:var(--sun);--w:100%"></i><i style="--c:var(--go);--w:60%"></i></span></a>
+    <a class="press" href="#chant"><b>Doxologie</b><small class="pill g">Validé</small></a>
+    <a class="press" href="#chant"><b>Quatrain</b><small>Par cœur</small></a>
   </div>
   <nav class="tabs" aria-label="Navigation">
     <a href="#accueil" aria-current="page">Séance</a><a href="#biblio">Bibliothèque</a><a href="#cours">Cours</a><a href="#moi">Moi</a>
@@ -576,7 +582,14 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
   <div class="status"><span>23:12</span><i><b></b></i></div>
   <div class="bk"><a href="#chant"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>Fermer</a><span class="pill r">Agios · récitation</span></div>
   <h1 class="x" style="font-size:30px;margin-top:14px">Réciter à mon serviteur</h1>
-  <p class="sub">Chante Agios en entier, sans regarder les paroles. Ton serviteur t’écoute et te répond par un message vocal.</p>
+  <p class="sub">Chante Agios en entier en suivant les paroles. Ton serviteur t’écoute et te répond par un message vocal.</p>
+  <ol class="paroles card" id="rec-lyr" aria-label="Paroles d’Agios">
+    <li><b class="cop" lang="cop" aria-hidden="true">Agioc `o :eoc</b><span class="sr-only">Agios o Theos</span><small class="tr-fr">Saint Dieu</small><small class="tr-ar" dir="rtl" lang="ar">قدوس الله</small></li>
+    <li><b class="cop" lang="cop" aria-hidden="true">Agioc Ic,uroc</b><span class="sr-only">Agios ischyros</span><small class="tr-fr">Saint puissant</small><small class="tr-ar" dir="rtl" lang="ar">قدوس القوي</small></li>
+    <li><b class="cop" lang="cop" aria-hidden="true">Agioc A;anatoc</b><span class="sr-only">Agios athanatos</span><small class="tr-fr">Saint immortel</small><small class="tr-ar" dir="rtl" lang="ar">قدوس الحي الذي لا يموت</small></li>
+    <li><b class="cop" lang="cop" aria-hidden="true">`o `ctaurw;ic di `ymac</b><span class="sr-only">O stavrotheis di imas</span><small class="tr-fr">qui as été crucifié pour nous</small><small class="tr-ar" dir="rtl" lang="ar">يا من صُلب عنا</small></li>
+    <li><b class="cop" lang="cop" aria-hidden="true">`ele`ycon `ymac</b><span class="sr-only">Eleison imas</span><small class="tr-fr">aie pitié de nous</small><small class="tr-ar" dir="rtl" lang="ar">ارحمنا</small></li>
+  </ol>
   <div class="recbox" id="rec-box">
     <button class="recbtn press" id="rec-btn" aria-label="Enregistrer"><svg class="mic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><svg class="stop" width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg></button>
     <b class="rect num" id="rec-t">0:00</b>
@@ -787,6 +800,7 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
   <div id="rc-cours" hidden>
   <div class="chantpick"><div><span class="k">Chant</span><br><b>Agios</b></div><span class="k">Changer</span></div>
   <p class="note">Au cours : l’élève chante devant toi, sans support. Valide ou demande de retravailler : il le voit tout de suite.</p>
+  <div class="legend"><span><i style="background:var(--sky)"></i>À l’oreille</span><span><i style="background:var(--sun)"></i>Les paroles</span><span><i style="background:var(--go)"></i>Par cœur</span></div>
   <div class="stack" id="stack">
     <div class="stu" id="stu-marc"><span class="initial">M</span><div><b>Marc</b><span class="bars3" style="margin-top:6px"><i style="--c:var(--sky);--w:100%"></i><i style="--c:var(--sun);--w:80%"></i><i style="--c:var(--go);--w:20%"></i></span></div><div class="vb"><button class="n">À retravailler</button><button class="y">Validé</button></div><p class="res"></p></div>
     <div class="stu ok"><span class="initial">M</span><div><b>Mina</b><span class="bars3" style="margin-top:6px"><i style="--c:var(--sky);--w:100%"></i><i style="--c:var(--sun);--w:100%"></i><i style="--c:var(--go);--w:100%"></i></span></div><div class="vb"><button class="n">À retravailler</button><button class="y">Validé</button></div><p class="res">Validé le 28 nov.</p></div>
@@ -839,7 +853,6 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
     <span class="k" id="pa-dates"></span>
     <h1 class="x" id="pa-title"></h1>
     <p id="pa-sub"></p>
-    <div class="ptrack" id="pa-track"></div>
     <div class="by" style="color:var(--inv-mute)"><img src="../img/antoine-rond.jpg" alt="">Préparé par le serviteur du cours de Saint Antoine</div>
   </div>
   <div class="steps2" id="pa-steps"></div>
@@ -988,10 +1001,8 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
     ['agios-lbl', 'agios-cours-s', 'agios-cours-p', 'valid-msg'].forEach(function (id) { var el = $(id); el.outerHTML = orig[id]; });
     var marc = $('stu-marc'); marc.classList.remove('ok', 'ko'); marc.querySelector('.res').textContent = '';
     var lv = $('lv-marc'); if (lv) lv.remove();
-    $('agios-sun').style.setProperty('--w', '80%'); $('agios-go').style.setProperty('--w', '20%'); 
     if (S.agios === 'ok') {
       $('agios-lbl').outerHTML = '<small id="agios-lbl" class="pill g">Validé</small>';
-      $('agios-sun').style.setProperty('--w', '100%'); $('agios-go').style.setProperty('--w', '100%');
       $('agios-cours-s').textContent = 'Validé aujourd’hui par ton serviteur';
       $('agios-cours-p').className = 'pill g'; $('agios-cours-p').textContent = 'Validé';
       $('valid-msg').innerHTML = '<b>Agios</b> validé aujourd’hui par le serviteur du cours de Saint Antoine. Bravo !';
@@ -1107,12 +1118,11 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
     var pc = S.parcours, st = schedule(pc), total = st.length, done = Math.min(DONE, total), cur = st[done];
     var end = st[st.length - 1].d;
     var head = '<div class="row"><span class="k">Parcours · étape ' + Math.min(done + 1, total) + ' sur ' + total + '</span><span class="lv c">' + done + '/' + total + '</span></div>' +
-      '<b class="t">' + esc(pc.title) + '</b><p>' + (cur ? 'Maintenant : ' + esc(cur.c) + ', pour le ' + fd(cur.d) : 'Parcours terminé, bravo !') + '</p><div class="ptrack">' + track(total, done) + '</div>';
+      '<b class="t">' + esc(pc.title) + '</b><p>' + (cur ? 'Maintenant : ' + esc(cur.c) + ', pour le ' + fd(cur.d) : 'Parcours terminé, bravo !') + '</p>';
     $('pa-card').innerHTML = head; $('pa-card2').innerHTML = head;
     $('pa-dates').textContent = 'Du ' + fd(START) + ' au ' + fd(end);
     $('pa-title').textContent = pc.title;
     $('pa-sub').textContent = done + ' étape' + (done > 1 ? 's' : '') + ' faite' + (done > 1 ? 's' : '') + ' sur ' + total + '. ' + (cur ? 'Il te reste ' + (total - done) + ' étape' + (total - done > 1 ? 's' : '') + '.' : '');
-    $('pa-track').innerHTML = track(total, done);
     $('pa-steps').innerHTML = st.map(function (x, i) {
       var cls = i < done ? 'd' : i === done ? 'c' : (pc.lock ? 'l' : '');
       var sub = x.fin ? 'Ton serviteur te fait réciter et valide le parcours' : LV[x.l][1];
@@ -1334,9 +1344,12 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
       '<p class="sub">' + (ok ? 'Il a écouté ta récitation : Agios est validé. Bravo !' : 'Il a écouté ta récitation et te demande de retravailler Agios.') + '</p>' +
       (S.reply.voice ? player(S.reply.voice, true) : '');
   }
+  function lyr(n) { $('rec-lyr').querySelectorAll('li').forEach(function (li, i) { li.classList.toggle('cur', i === n); }); }
   function renderEnvoi() {
     var st = S.reply ? 'reply' : S.envoi ? 'sent' : recState;
     $('rec-box').hidden = !(st === 'idle' || st === 'rec');
+    $('rec-lyr').hidden = !(st === 'idle' || st === 'rec');
+    lyr(st === 'rec' ? 0 : -1);
     $('rec-box').classList.toggle('on', st === 'rec'); $('rec-btn').classList.toggle('on', st === 'rec');
     $('rec-btn').setAttribute('aria-label', st === 'rec' ? 'Arrêter' : 'Enregistrer');
     $('rec-hint').textContent = st === 'rec' ? 'Enregistrement… touche pour arrêter' : 'Touche pour t’enregistrer';
@@ -1354,7 +1367,7 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
     if (recState === 'rec') { clearInterval(recT); recState = 'done'; $('rec-play').innerHTML = player(Math.max(1, Math.round(recS)), false); renderEnvoi(); return; }
     recState = 'rec'; recS = 0; $('rec-t').textContent = '0:00'; renderEnvoi();
     var w = $('rec-wave').querySelectorAll('i');
-    recT = setInterval(function () { recS += .1; $('rec-t').textContent = mmss(Math.floor(recS)); w.forEach(function (x) { x.style.height = (6 + Math.random() * 34) + 'px'; }); }, 100);
+    recT = setInterval(function () { recS += .1; $('rec-t').textContent = mmss(Math.floor(recS)); lyr(Math.min(4, Math.floor(recS / 4))); w.forEach(function (x) { x.style.height = (6 + Math.random() * 34) + 'px'; }); }, 100);
   });
   $('rec-redo').addEventListener('click', function () { recState = 'idle'; $('rec-t').textContent = '0:00'; renderEnvoi(); });
   $('rec-send').addEventListener('click', function () { S.envoi = { at: hm(SAL.now()), len: Math.max(1, Math.round(recS)) }; S.reply = null; recState = 'idle'; save(); render(); toast('Envoyé à ton serviteur'); });
