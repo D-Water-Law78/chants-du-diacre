@@ -19,6 +19,7 @@
 /img/marque/*
 !/img/marque/logo-etole.png
 !/img/marque/logo-tunique.png
+!/img/marque/logo-diocese.png
 !/fonts/
 /fonts/*
 !/fonts/alegreya-sans-latin-500-normal.woff2
@@ -28,6 +29,7 @@
 !/fonts/copte/
 /fonts/copte/*
 !/fonts/copte/avva-marcos.woff2
+!/fonts/copte/avva-shenouda.woff2
 !/fonts/copte/dco-bold.woff2
 .DS_Store
 *.icloud

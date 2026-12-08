@@ -1,0 +1,117 @@
+/* Teintes du style Studio : SEULE source des couleurs de studio.html (et de teintes.html).
+   Une teinte = un bloc clair + un bloc sombre, avec TOUTES les variables ci-dessous.
+   Rôles :
+     --bg … --seg-on      fonds, texte, traits      --inv / --on-inv  boutons et onglets foncés
+     --night…             écran de connexion          --brand…          couleur de marque (accents, serviteur, interrupteurs)
+     --go / --g-*         réussi, validé, « par cœur » --sky / --b-*      niveau « à l’oreille »
+     --sun / --y-*        niveau « les paroles »       --rec / --r-*      présence, enregistrer, raté
+     --on-X               texte posé sur la couleur X
+   Toute nouvelle fonction de studio.html n’utilise que ces variables : jamais un code couleur en dur.
+   Ajouter une teinte : copier un bloc clair + sombre, changer data-teinte, --teinte-nom, --teinte-note,
+   et ajouter son nom à --teintes (tout en haut) : l’appli et teintes.html la proposent alors d’elles-mêmes. */
+
+/* Vert studio (par défaut) */
+:root {
+  --teintes: "vert bleu nuit bordeaux sarcelle";
+  --teinte-nom: "Vert studio"; --teinte-note: "La teinte actuelle. Neutre et sportive, mais sans lien avec le logo.";
+  --bg: #F4F5F2; --panel: #FFFFFF; --ink: #101418; --mute: #5F6670; --line: rgba(16,20,24,.1); --track: #E6E9E4; --soft: #F0F2EE; --bar: #C9CEC8; --seg-on: #FFFFFF; --inv: #101418; --on-inv: #FFFFFF; --inv-mute: #AEB5BE;
+  --night: #101418; --night-2: #1E242B; --night-line: #2A3139; --night-mute: #AEB5BE; --night-ink: #FFFFFF;
+  --brand: #007A55; --on-brand: #FFFFFF; --brand-text: #007A55; --brand-tint: #DDF4EC; --brand-ink: #00412E;
+  --go: #007A55; --on-go: #FFFFFF; --g-tint: #DDF4EC; --g-text: #00684A; --g-ink: #00412E;
+  --sky: #3D7BFF; --on-sky: #FFFFFF; --b-tint: #E3ECFF; --b-text: #1E4DB8; --b-soft: #BFD3FF;
+  --sun: #FFB020; --on-sun: #101418; --y-tint: #FFF0CC; --y-text: #7A4F00; --y-ink: #4A3000;
+  --rec: #D9342B; --on-rec: #FFFFFF; --r-tint: #FDE3E1; --r-text: #A61E16;
+}
+:root[data-theme="dark"] {
+  --bg: #0D1013; --panel: #171B20; --ink: #EEF1EC; --mute: #9AA3AD; --line: rgba(255,255,255,.09); --track: #2A3037; --soft: #222830; --bar: #3A424B; --seg-on: #3A424B; --inv: #EEF1EC; --on-inv: #0D1013; --inv-mute: #4F5761;
+  --night: #101418; --night-2: #1E242B; --night-line: #2A3139; --night-mute: #AEB5BE; --night-ink: #FFFFFF;
+  --brand: #0B8560; --on-brand: #FFFFFF; --brand-text: #0B8560; --brand-tint: #11342A; --brand-ink: #C9F2E0;
+  --go: #0B8560; --on-go: #FFFFFF; --g-tint: #11342A; --g-text: #6FD8AE; --g-ink: #C9F2E0;
+  --sky: #5B8EFF; --on-sky: #FFFFFF; --b-tint: #1A2747; --b-text: #9CB8FF; --b-soft: #2F4778;
+  --sun: #FFB020; --on-sun: #101418; --y-tint: #3A2E10; --y-text: #FFCF70; --y-ink: #FFE7B0;
+  --rec: #D9342B; --on-rec: #FFFFFF; --r-tint: #3D1715; --r-text: #FF9890;
+}
+
+/* Bleu marial */
+:root[data-teinte="bleu"] {
+  --teinte-nom: "Bleu marial"; --teinte-note: "Le bleu de la Vierge, pour le mois de Kiahk. Franc et lumineux ; l’oreille passe en violet.";
+  --bg: #F2F5FA; --panel: #FFFFFF; --ink: #0E1626; --mute: #5A6478; --line: rgba(14,22,38,.1); --track: #E3E8F1; --soft: #EEF2F8; --bar: #C5CDDB; --seg-on: #FFFFFF; --inv: #0E1626; --on-inv: #FFFFFF; --inv-mute: #A9B3C6;
+  --night: #0E1A33; --night-2: #1B2846; --night-line: #26355A; --night-mute: #A9B6D0; --night-ink: #FFFFFF;
+  --brand: #2459D6; --on-brand: #FFFFFF; --brand-text: #1F4FC2; --brand-tint: #E2EAFD; --brand-ink: #0F2E7A;
+  --go: #007A55; --on-go: #FFFFFF; --g-tint: #DDF4EC; --g-text: #00684A; --g-ink: #00412E;
+  --sky: #8257E6; --on-sky: #FFFFFF; --b-tint: #EFE8FF; --b-text: #5B34BF; --b-soft: #D5C6FB;
+  --sun: #FFB020; --on-sun: #0E1626; --y-tint: #FFF0CC; --y-text: #7A4F00; --y-ink: #4A3000;
+  --rec: #D9342B; --on-rec: #FFFFFF; --r-tint: #FDE3E1; --r-text: #A61E16;
+}
+:root[data-teinte="bleu"][data-theme="dark"] {
+  --bg: #0B1020; --panel: #151C2E; --ink: #EDF1FA; --mute: #98A3BA; --line: rgba(255,255,255,.09); --track: #273149; --soft: #1E2740; --bar: #37425E; --seg-on: #37425E; --inv: #EDF1FA; --on-inv: #0B1020; --inv-mute: #4E5973;
+  --night: #0E1A33; --night-2: #1B2846; --night-line: #26355A; --night-mute: #A9B6D0; --night-ink: #FFFFFF;
+  --brand: #3566E6; --on-brand: #FFFFFF; --brand-text: #8EAEFF; --brand-tint: #17244A; --brand-ink: #CFDCFF;
+  --go: #0B8560; --on-go: #FFFFFF; --g-tint: #11342A; --g-text: #6FD8AE; --g-ink: #C9F2E0;
+  --sky: #8E6BF5; --on-sky: #FFFFFF; --b-tint: #261D47; --b-text: #C3B0FF; --b-soft: #3F3275;
+  --sun: #FFB020; --on-sun: #101418; --y-tint: #3A2E10; --y-text: #FFCF70; --y-ink: #FFE7B0;
+  --rec: #D9342B; --on-rec: #FFFFFF; --r-tint: #3D1715; --r-text: #FF9890;
+}
+
+/* Nuit et or */
+:root[data-teinte="nuit"] {
+  --teinte-nom: "Nuit et or"; --teinte-note: "L’or de l’étole sur un bleu nuit. Le plus proche du logo ; les paroles passent en corail.";
+  --bg: #F6F4EE; --panel: #FFFFFF; --ink: #111A2E; --mute: #5E6577; --line: rgba(17,26,46,.1); --track: #E7E4DA; --soft: #F1EEE6; --bar: #CCC7B8; --seg-on: #FFFFFF; --inv: #14244A; --on-inv: #FFFFFF; --inv-mute: #A7B3CF;
+  --night: #101C3A; --night-2: #1C2B52; --night-line: #283A66; --night-mute: #AEB9D3; --night-ink: #FFFFFF;
+  --brand: #C99A2E; --on-brand: #1A1405; --brand-text: #8A6412; --brand-tint: #F8EDCF; --brand-ink: #4D3708;
+  --go: #007A55; --on-go: #FFFFFF; --g-tint: #DDF4EC; --g-text: #00684A; --g-ink: #00412E;
+  --sky: #3D7BFF; --on-sky: #FFFFFF; --b-tint: #E3ECFF; --b-text: #1E4DB8; --b-soft: #BFD3FF;
+  --sun: #FF8A5C; --on-sun: #1A0E05; --y-tint: #FDE7DA; --y-text: #8A3B10; --y-ink: #4E1F06;
+  --rec: #D9342B; --on-rec: #FFFFFF; --r-tint: #FDE3E1; --r-text: #A61E16;
+}
+:root[data-teinte="nuit"][data-theme="dark"] {
+  --bg: #0A1122; --panel: #131C33; --ink: #F1EEE6; --mute: #9AA3B8; --line: rgba(255,255,255,.09); --track: #26304A; --soft: #1C2640; --bar: #36415E; --seg-on: #36415E; --inv: #F1EEE6; --on-inv: #0A1122; --inv-mute: #4F5873;
+  --night: #101C3A; --night-2: #1C2B52; --night-line: #283A66; --night-mute: #AEB9D3; --night-ink: #FFFFFF;
+  --brand: #E7C25A; --on-brand: #1A1405; --brand-text: #E7C25A; --brand-tint: #3A2F12; --brand-ink: #F6DE8C;
+  --go: #0B8560; --on-go: #FFFFFF; --g-tint: #11342A; --g-text: #6FD8AE; --g-ink: #C9F2E0;
+  --sky: #5B8EFF; --on-sky: #FFFFFF; --b-tint: #1A2747; --b-text: #9CB8FF; --b-soft: #2F4778;
+  --sun: #FF9A6B; --on-sun: #1A0E05; --y-tint: #3D2216; --y-text: #FFB896; --y-ink: #FFDCCB;
+  --rec: #D9342B; --on-rec: #FFFFFF; --r-tint: #3D1715; --r-text: #FF9890;
+}
+
+/* Bordeaux et or */
+:root[data-teinte="bordeaux"] {
+  --teinte-nom: "Bordeaux et or"; --teinte-note: "Le bordeaux et l’or du logo. Chaud et liturgique ; l’enregistrement passe en vermillon.";
+  --bg: #F7F3F1; --panel: #FFFFFF; --ink: #1D1316; --mute: #6A5F63; --line: rgba(29,19,22,.1); --track: #EBE4E1; --soft: #F2ECE9; --bar: #D2C8C5; --seg-on: #FFFFFF; --inv: #1D1316; --on-inv: #FFFFFF; --inv-mute: #B9ADB1;
+  --night: #2A0A14; --night-2: #3D1422; --night-line: #4F1E2E; --night-mute: #CDB5BD; --night-ink: #FFFFFF;
+  --brand: #8E1F3F; --on-brand: #FFFFFF; --brand-text: #8E1F3F; --brand-tint: #F7E1E7; --brand-ink: #4E0E20;
+  --go: #007A55; --on-go: #FFFFFF; --g-tint: #DDF4EC; --g-text: #00684A; --g-ink: #00412E;
+  --sky: #3D7BFF; --on-sky: #FFFFFF; --b-tint: #E3ECFF; --b-text: #1E4DB8; --b-soft: #BFD3FF;
+  --sun: #E3A92C; --on-sun: #1D1316; --y-tint: #FBEDCC; --y-text: #7A5200; --y-ink: #4A3000;
+  --rec: #C9401F; --on-rec: #FFFFFF; --r-tint: #FDE5DE; --r-text: #A8321A;
+}
+:root[data-teinte="bordeaux"][data-theme="dark"] {
+  --bg: #130C0E; --panel: #1E1518; --ink: #F3ECEE; --mute: #A8999E; --line: rgba(255,255,255,.09); --track: #33282C; --soft: #2A2024; --bar: #463A3E; --seg-on: #463A3E; --inv: #F3ECEE; --on-inv: #130C0E; --inv-mute: #5E5155;
+  --night: #2A0A14; --night-2: #3D1422; --night-line: #4F1E2E; --night-mute: #CDB5BD; --night-ink: #FFFFFF;
+  --brand: #A82B51; --on-brand: #FFFFFF; --brand-text: #F08AA8; --brand-tint: #3F1523; --brand-ink: #FAD0DC;
+  --go: #0B8560; --on-go: #FFFFFF; --g-tint: #11342A; --g-text: #6FD8AE; --g-ink: #C9F2E0;
+  --sky: #5B8EFF; --on-sky: #FFFFFF; --b-tint: #1A2747; --b-text: #9CB8FF; --b-soft: #2F4778;
+  --sun: #EBB847; --on-sun: #1D1316; --y-tint: #3A2E10; --y-text: #FFCF70; --y-ink: #FFE7B0;
+  --rec: #C9452A; --on-rec: #FFFFFF; --r-tint: #3F1A12; --r-text: #FF9F85;
+}
+
+/* Sarcelle du Nil */
+:root[data-teinte="sarcelle"] {
+  --teinte-nom: "Sarcelle du Nil"; --teinte-note: "Un bleu-vert d’eau, calme. La réussite passe en vert feuille pour rester distincte.";
+  --bg: #F2F6F5; --panel: #FFFFFF; --ink: #0F1A1C; --mute: #5B6A6D; --line: rgba(15,26,28,.1); --track: #E1E9E8; --soft: #EDF3F2; --bar: #C3D0CE; --seg-on: #FFFFFF; --inv: #0F1A1C; --on-inv: #FFFFFF; --inv-mute: #A7B7B9;
+  --night: #0B1F24; --night-2: #163238; --night-line: #20424A; --night-mute: #A6C2C6; --night-ink: #FFFFFF;
+  --brand: #0B7285; --on-brand: #FFFFFF; --brand-text: #0A6576; --brand-tint: #DBF0F3; --brand-ink: #053A44;
+  --go: #357D26; --on-go: #FFFFFF; --g-tint: #E3F2DC; --g-text: #2F6E22; --g-ink: #1B4313;
+  --sky: #3D7BFF; --on-sky: #FFFFFF; --b-tint: #E3ECFF; --b-text: #1E4DB8; --b-soft: #BFD3FF;
+  --sun: #FFB020; --on-sun: #0F1A1C; --y-tint: #FFF0CC; --y-text: #7A4F00; --y-ink: #4A3000;
+  --rec: #D9342B; --on-rec: #FFFFFF; --r-tint: #FDE3E1; --r-text: #A61E16;
+}
+:root[data-teinte="sarcelle"][data-theme="dark"] {
+  --bg: #091214; --panel: #131D20; --ink: #ECF3F2; --mute: #95A6A9; --line: rgba(255,255,255,.09); --track: #253337; --soft: #1C292C; --bar: #34464A; --seg-on: #34464A; --inv: #ECF3F2; --on-inv: #091214; --inv-mute: #4C5C60;
+  --night: #0B1F24; --night-2: #163238; --night-line: #20424A; --night-mute: #A6C2C6; --night-ink: #FFFFFF;
+  --brand: #0F8195; --on-brand: #FFFFFF; --brand-text: #6CD3E3; --brand-tint: #0F3138; --brand-ink: #C5EEF4;
+  --go: #367A29; --on-go: #FFFFFF; --g-tint: #1A3313; --g-text: #9AD889; --g-ink: #D6F2CD;
+  --sky: #5B8EFF; --on-sky: #FFFFFF; --b-tint: #1A2747; --b-text: #9CB8FF; --b-soft: #2F4778;
+  --sun: #FFB020; --on-sun: #101418; --y-tint: #3A2E10; --y-text: #FFCF70; --y-ink: #FFE7B0;
+  --rec: #D9342B; --on-rec: #FFFFFF; --r-tint: #3D1715; --r-text: #FF9890;
+}

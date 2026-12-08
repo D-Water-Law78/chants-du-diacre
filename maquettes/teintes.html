@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teintes Studio · Chants du Diacre</title>
+<link rel="icon" href="../img/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="teintes.css">
+<style>
+/* Comparatif des teintes : chaque colonne est la VRAIE maquette studio.html dans une teinte.
+   Rien n'est recopié ici : un écran ou une fonction ajouté à studio.html apparaît tout seul,
+   une teinte ajoutée à teintes.css aussi. */
+:root { color-scheme: light; }
+body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: -.01em; }
+.wrap { max-width: 1680px; margin: 0 auto; padding: 28px 16px 48px; }
+h1 { font-size: 34px; font-weight: 800; letter-spacing: -.035em; line-height: 1.05; }
+.lead { color: var(--mute); max-width: 62ch; margin-top: 8px; }
+.bar { display: flex; gap: 10px; align-items: center; margin-top: 20px; position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0; }
+.chips { display: flex; gap: 6px; flex: none; }
+#screens { flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+#screens::-webkit-scrollbar { display: none; }
+.chips button { flex: none; }
+.chips button { height: 34px; padding: 0 12px; border-radius: 11px; background: var(--panel); box-shadow: 0 0 0 1px var(--line); font-weight: 700; font-size: 14px; }
+.chips button[aria-pressed="true"] { background: var(--inv); color: var(--on-inv); box-shadow: none; }
+.row { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 2px 18px; margin-top: 8px; }
+.col { flex: none; width: 312px; scroll-snap-align: start; }
+.col h2 { font-size: 20px; font-weight: 800; letter-spacing: -.02em; display: flex; align-items: center; gap: 8px; }
+.reco { font-size: 12px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: var(--inv); color: var(--on-inv); }
+.col p { font-size: 14px; color: var(--mute); min-height: 60px; margin-top: 4px; }
+.sw { display: flex; margin-top: 10px; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+.sw i { flex: 1; height: 26px; }
+.swl { display: flex; font-size: 10px; font-weight: 700; color: var(--mute); margin-top: 3px; }
+.swl span { flex: 1; text-align: center; }
+.phone { margin-top: 12px; width: 312px; height: 675px; border-radius: 34px; overflow: hidden; box-shadow: 0 0 0 1px var(--line), 0 18px 40px -20px rgba(0,0,0,.35); background: var(--panel); }
+.phone iframe { width: 390px; height: 844px; border: 0; transform: scale(.8); transform-origin: 0 0; display: block; }
+.open { display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 700; color: var(--mute); }
+.foot { color: var(--mute); font-size: 14px; max-width: 70ch; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Teintes du style Studio</h1>
+  <p class="lead">Chaque téléphone est la vraie maquette Studio, dans une teinte différente. Changez d’écran ou passez en sombre : tous suivent. On peut aussi toucher et naviguer dans chacun.</p>
+  <div class="bar">
+    <div class="chips" id="screens" aria-label="Écran"></div>
+    <div class="chips" id="mode"><button data-v="light" aria-pressed="true">Clair</button><button data-v="dark">Sombre</button></div>
+  </div>
+  <div class="row" id="row"></div>
+  <p class="foot">Le vert reste partout la couleur de « réussi / validé / par cœur », et le rouge celle de « raté / enregistrer », pour que le sens ne change pas d’une teinte à l’autre. Ce qui change : la couleur de marque (accents, espace serviteur, interrupteurs), les fonds, le bleu-noir des boutons, l’écran de connexion, et le niveau qui entrait en conflit avec la marque.</p>
+</div>
+<script>
+(function () {
+  var RECO = 'nuit';
+  var LABELS = { connexion: 'Connexion', accueil: 'Séance', biblio: 'Bibliothèque', periode: 'Période', chants: 'En cours', chant: 'Atelier', atoi: 'À toi', envoi: 'Réciter à distance', mois: 'Ce mois-ci', historique: 'Historique', cours: 'Cours', present: 'Présence', moi: 'Moi', serv: 'Serviteur', appel: 'Appel', reciter: 'Réciter', tableau: 'Tableau', parcours: 'Parcours', psuivi: 'Suivi parcours', pcreer: 'Créer parcours' };
+  var root = document.documentElement, cs = function (k) { return getComputedStyle(root).getPropertyValue(k).trim().replace(/^"|"$/g, ''); };
+  var SW = [['--brand', 'marque'], ['--inv', 'foncé'], ['--go', 'réussi'], ['--sky', 'oreille'], ['--sun', 'paroles'], ['--rec', 'présence'], ['--bg', 'fond']];
+  var ids = cs('--teintes').split(/\s+/).filter(Boolean), screen = location.hash.slice(1) || 'accueil', mode = 'light';
+
+  // Lit chaque teinte depuis teintes.css (en clair), puis remet la page en teinte par défaut
+  var T = ids.map(function (id) {
+    root.dataset.teinte = id;
+    return { id: id, nom: cs('--teinte-nom'), note: cs('--teinte-note'), c: SW.map(function (s) { return cs(s[0]); }) };
+  });
+  delete root.dataset.teinte;
+
+  var row = document.getElementById('row');
+  row.innerHTML = T.map(function (t) {
+    return '<div class="col"><h2>' + t.nom + (t.id === RECO ? ' <span class="reco">Conseillée</span>' : '') + '</h2><p>' + t.note + '</p>' +
+      '<div class="sw">' + t.c.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('') + '</div>' +
+      '<div class="swl">' + SW.map(function (s) { return '<span>' + s[1] + '</span>'; }).join('') + '</div>' +
+      '<div class="phone"><iframe title="Studio, teinte ' + t.nom + '" data-t="' + t.id + '" loading="lazy"></iframe></div>' +
+      '<a class="open" data-t="' + t.id + '" target="_blank">Ouvrir en grand ↗</a></div>';
+  }).join('');
+  var frames = [].slice.call(row.querySelectorAll('iframe'));
+
+  function url(id) { return 'studio.html?teinte=' + id + '&theme=' + mode + '#' + screen; }
+  function load() {
+    frames.forEach(function (f) { f.src = url(f.dataset.t); });
+    row.querySelectorAll('a.open').forEach(function (a) { a.href = url(a.dataset.t); });
+  }
+  function go(id) {
+    screen = id; history.replaceState(null, '', '#' + id);
+    frames.forEach(function (f) { try { f.contentWindow.location.hash = '#' + id; } catch (e) { f.src = url(f.dataset.t); } });
+    row.querySelectorAll('a.open').forEach(function (a) { a.href = url(a.dataset.t); });
+    paintChips();
+  }
+  function paintChips() { document.querySelectorAll('#screens button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === screen)); }); }
+
+  // La liste des écrans vient de la maquette elle-même : un écran ajouté apparaît ici tout seul
+  frames[0].addEventListener('load', function once() {
+    frames[0].removeEventListener('load', once);
+    var list = [].slice.call(frames[0].contentDocument.querySelectorAll('section.screen[id^="s-"]')).map(function (s) { return s.id.slice(2); });
+    document.getElementById('screens').innerHTML = list.map(function (id) { return '<button data-v="' + id + '">' + (LABELS[id] || id) + '</button>'; }).join('');
+    paintChips();
+  });
+  document.getElementById('screens').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) go(b.dataset.v); });
+  document.getElementById('mode').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; mode = b.dataset.v;
+    this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    root.dataset.theme = mode; root.style.colorScheme = mode; load();
+  });
+  load();
+})();
+</script>
+</body>
+</html>
