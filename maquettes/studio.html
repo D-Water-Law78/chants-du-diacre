@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="teintes.css">
 <script src="salutation.js"></script>
 <script src="bibliotheque.js"></script>
+<script src="titres-coptes.js"></script>
 <style>
 /* Direction N · Studio, application complète. L'appli comme une salle de répétition :
    côté élève, une séance du soir, trois niveaux par chant (à l'oreille, les paroles, par cœur),
@@ -378,6 +379,13 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
 .cop { font-family: 'Avva Shenouda', serif !important; font-weight: 400 !important; letter-spacing: 0 !important; font-synthesis: none; }
 .lineb b.cop, .preview b.cop { font-size: calc(var(--lyric) * 1.2); line-height: 1.15; }
 .big-ring b.cop { font-size: 26px; }
+/* Titres des chants en copte (titres-coptes.js), phonétique en petit à côté */
+.tc { font-size: 1.25em; line-height: 1.05; }
+.ph { font-size: 12.5px; font-weight: 600; color: var(--mute); margin-left: 6px; letter-spacing: 0; white-space: nowrap; }
+.ttl .ph { display: block; margin: 4px 0 0; font-size: 15px; }
+.ttl .tc { font-size: 1.15em; }
+.todo b .tc { font-size: 1.25em; color: inherit; }
+.todo b .ph { font-size: 12.5px; }
 [hidden] { display: none !important; }
 /* Salutation */
 .hsub { color: var(--mute); font-size: 15px; font-weight: 600; margin-top: 6px; }
@@ -498,8 +506,8 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
   </div>
   <div class="todo">
     <a class="press" href="#chant"><span class="ic" style="background:var(--go)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Doxologie</b><span class="ok">Fait · par cœur</span></span></a>
-    <a class="press" href="#chant"><span class="ic" style="background:var(--sky);color:var(--on-sky)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span><b>Agios</b><span>Les paroles · 4 min</span></span></a>
-    <a class="press" href="#chant"><span class="ic" style="background:var(--sun);color:var(--on-sun)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span><b>Tiparthenos</b><span>Nouveau, pour Kiahk · 5 min</span></span></a>
+    <a class="press" href="#chant"><span class="ic" style="background:var(--sky);color:var(--on-sky)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span><b class="ct">Agios</b><span>Les paroles · 4 min</span></span></a>
+    <a class="press" href="#chant"><span class="ic" style="background:var(--sun);color:var(--on-sun)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span><b class="ct">Tiparthenos</b><span>Nouveau, pour Kiahk · 5 min</span></span></a>
   </div>
   <a class="shortcut press" href="#chants"><span class="ic" style="background:var(--inv);color:var(--on-inv)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><span><b>Mes chants en cours</b><span>5 chants que tu apprends en ce moment</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a>
   <a class="pcard press" href="#parcours" id="pa-card"></a>
@@ -524,10 +532,10 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
   <div class="filters"><span class="on">À travailler</span><span>Kiahk</span><span>Vus au cours</span><span>Validés</span></div>
   <div class="mast">
     <div class="grp"><span id="kiahk-grp">Kiahk · dans 6 jours</span><span>2 / 63</span></div>
-    <a class="press" href="#chant"><b>Tiparthenos</b><small>Nouveau</small></a>
+    <a class="press" href="#chant"><b class="ct">Tiparthenos</b><small>Nouveau</small></a>
     <a class="press" href="#chant"><b>Hos de Kiahk</b><small>À reprendre</small></a>
     <div class="grp"><span>Semaine sainte</span><span>5 / 44</span></div>
-    <a class="press" href="#chant"><b>Agios</b><small id="agios-lbl">Les paroles</small></a>
+    <a class="press" href="#chant"><b class="ct">Agios</b><small id="agios-lbl">Les paroles</small></a>
     <div class="grp"><span>Nayrouz</span><span>9 / 17</span></div>
     <a class="press" href="#chant"><b>Doxologie</b><small class="pill g">Validé</small></a>
     <a class="press" href="#chant"><b>Quatrain</b><small>Par cœur</small></a>
@@ -541,7 +549,7 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
 <section class="screen pad" id="s-chant" data-player>
   <div class="status"><span>23:12</span><i><b></b></i></div>
   <div class="bk"><a href="#chants"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>Semaine sainte</a><span style="display:flex;gap:6px"><span class="pill g offline">Hors ligne</span><span class="pill g">Niveau : les paroles</span></span></div>
-  <h1 class="ttl x"><span class="sr-only">Agios</span><span aria-hidden="true"><span class="lettrine">A</span>gios</span></h1>
+  <h1 class="ttl x"><span class="sr-only">Agios</span><span aria-hidden="true"><span class="lettrine">A</span><span class="cop tc" lang="cop">gioc</span><span class="ph">Agios</span></span></h1>
   <div class="wave">
     <div class="phr" id="phr"></div>
     <div class="loopk"><span>Boucle A–B sur la phrase 3</span><span class="num"><span data-time>0:00</span> / 0:08</span></div>
@@ -621,7 +629,7 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
   <a class="pcard press" href="#parcours" id="pa-card2" style="margin-top:0"></a>
   <div class="sec"><h2>Vus au cours</h2><span>par date</span></div>
   <div class="timeline">
-    <a class="press" href="#chant"><span class="date"><b>28</b>nov.</span><span><b class="t">Agios</b><small id="agios-cours-s">À savoir par cœur pour le 12 déc.</small></span><span class="pill y" id="agios-cours-p">En cours</span></a>
+    <a class="press" href="#chant"><span class="date"><b>28</b>nov.</span><span><b class="t ct">Agios</b><small id="agios-cours-s">À savoir par cœur pour le 12 déc.</small></span><span class="pill y" id="agios-cours-p">En cours</span></a>
     <a class="press" href="#chant"><span class="date"><b>21</b>nov.</span><span><b class="t">Quatrain</b><small>Révision</small></span><span class="pill b">Paroles</span></a>
     <a class="press" href="#chant"><span class="date"><b>20</b>sept.</span><span><b class="t">Doxologie</b><small>Validée le 27 nov.</small></span><span class="pill g">Validé</span></a>
   </div>
@@ -800,7 +808,7 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
     <div class="stack" id="inbox"></div>
   </div>
   <div id="rc-cours" hidden>
-  <div class="chantpick"><div><span class="k">Chant</span><br><b>Agios</b></div><span class="k">Changer</span></div>
+  <div class="chantpick"><div><span class="k">Chant</span><br><b class="ct">Agios</b></div><span class="k">Changer</span></div>
   <p class="note">Au cours : l’élève chante devant toi, sans support. Valide ou demande de retravailler : il le voit tout de suite.</p>
   <div class="legend"><span><i style="background:var(--sky)"></i>À l’oreille</span><span><i style="background:var(--sun)"></i>Les paroles</span><span><i style="background:var(--go)"></i>Par cœur</span></div>
   <div class="stack" id="stack">
@@ -1007,13 +1015,13 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
       $('agios-lbl').outerHTML = '<small id="agios-lbl" class="pill g">Validé</small>';
       $('agios-cours-s').textContent = 'Validé aujourd’hui par ton serviteur';
       $('agios-cours-p').className = 'pill g'; $('agios-cours-p').textContent = 'Validé';
-      $('valid-msg').innerHTML = '<b>Agios</b> validé aujourd’hui par le serviteur du cours de Saint Antoine. Bravo !';
+      $('valid-msg').innerHTML = '<b>' + tHTML('Agios') + '</b> validé aujourd’hui par le serviteur du cours de Saint Antoine. Bravo !';
       marc.classList.add('ok'); marc.querySelector('.res').textContent = 'Validé aujourd’hui. Marc voit « Validé » dans son appli.';
     } else if (S.agios === 'ko') {
       $('agios-lbl').outerHTML = '<small id="agios-lbl" class="pill r">À retravailler</small>';
       $('agios-cours-s').textContent = 'Ton serviteur te le redemande samedi';
       $('agios-cours-p').className = 'pill r'; $('agios-cours-p').textContent = 'À revoir';
-      $('valid-msg').innerHTML = '<b>Agios</b> : ton serviteur te demande de le retravailler. Il revient dans ta séance du soir.';
+      $('valid-msg').innerHTML = '<b>' + tHTML('Agios') + '</b> : ton serviteur te demande de le retravailler. Il revient dans ta séance du soir.';
       marc.classList.add('ko'); marc.querySelector('.res').textContent = 'À retravailler. Agios revient dans la séance du soir de Marc.';
     }
     if (S.agios) {
@@ -1112,7 +1120,16 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
     if (pc.final) { var e = new Date(START); e.setDate(e.getDate() + span); out.push({ c: 'Récitation devant ton serviteur', l: 'r', d: e, fin: true }); }
     return out;
   }
+  var COP = window.COPTE || {};
+  // Titre d'un chant : en copte s'il a une forme copte (titres-coptes.js), sinon tel quel. ph = phonétique en petit à côté.
+  // Phonétique de la partie copte : « Psalie 1er hos (epchois erouro) » -> « epchois erouro »
+  function phOf(t) { var c = COP[t], m = c && c[0] && /\(([^)]*)\)/.exec(t); return m ? m[1] : t; }
+  function tHTML(t, ph) {
+    var c = COP[t]; if (!c) return esc(t);
+    return (c[0] ? esc(c[0]) + ' ' : '') + '<span class="cop tc" lang="cop" aria-hidden="true">' + esc(c[1]) + '</span>' + (c[2] ? ' ' + esc(c[2]) : '') + '<span class="sr-only">' + esc(t) + '</span>' + (ph ? '<span class="ph" aria-hidden="true">' + esc(phOf(t)) + '</span>' : '');
+  }
   var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  document.querySelectorAll('.ct').forEach(function (el) { el.innerHTML = tHTML(el.textContent.trim(), true); });
   var lvTag = function (l) { return l === 'r' ? '<span class="lv r">Au cours</span>' : '<span class="lv ' + l + '">' + LV[l][0] + '</span>'; };
   function track(total, done) { var h = ''; for (var i = 0; i < total; i++) h += '<i class="' + (i < done ? 'd' : i === done ? 'c' : '') + '"></i>'; return h; }
 
@@ -1131,7 +1148,7 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
       var dotc = i < done ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>' : cls === 'l' ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>' : (i + 1);
       var act = i === done && !x.fin ? '<a class="btn dark press" href="#chant">Travailler ce chant</a>' : '';
       var when = i < done ? 'Fait' : (cls === 'l' ? 'Pour le ' + fd(x.d) + ' · s’ouvre après l’étape ' + i : 'Pour le ' + fd(x.d));
-      return '<div class="st2 ' + cls + '"><span class="dot">' + dotc + '</span><div class="sbox"><div class="row"><b>' + esc(x.c) + '</b>' + lvTag(x.l) + '</div><small>' + sub + '</small><br><small>' + when + '</small>' + act + '</div></div>';
+      return '<div class="st2 ' + cls + '"><span class="dot">' + dotc + '</span><div class="sbox"><div class="row"><b>' + tHTML(x.c, true) + '</b>' + lvTag(x.l) + '</div><small>' + sub + '</small><br><small>' + when + '</small>' + act + '</div></div>';
     }).join('');
     // Serviteur : carte et suivi
     var kids = [['Mina', 4], ['Youssef', 3], ['Marc', DONE], ['Abanoub', 2], ['Kirollos', 1], ['Bishoy', 0]];
@@ -1168,7 +1185,7 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
         '<div class="seg3">' + ['o', 'p', 'c'].map(function (l) { return '<button data-lv="' + l + '" aria-pressed="' + (s2[1] === l) + '">' + LV[l][0] + '</button>'; }).join('') + '</div></div>';
     }).join('') || '<p class="note">Aucun chant pour l’instant. Ajoute le premier.</p>';
     var used = draft.steps.map(function (s2) { return s2[0]; });
-    $('pb-pick').innerHTML = LIB.map(function (c) { var u = used.indexOf(c[0]) > -1; return '<button data-c="' + esc(c[0]) + '"' + (u ? ' disabled' : '') + '>' + esc(c[0]) + '<small>' + (u ? 'Déjà dans le parcours' : c[1]) + '</small></button>'; }).join('');
+    $('pb-pick').innerHTML = LIB.map(function (c) { var u = used.indexOf(c[0]) > -1; return '<button data-c="' + esc(c[0]) + '"' + (u ? ' disabled' : '') + '>' + tHTML(c[0], true) + '<small>' + (u ? 'Déjà dans le parcours' : c[1]) + '</small></button>'; }).join('');
   }
   $('pb-title').addEventListener('input', function () { draft.title = this.value || 'Sans nom'; });
   $('pb-weeks').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; draft.weeks = Number(b.dataset.w); renderBuilder(); });
@@ -1248,7 +1265,7 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
     if (!p) { p = perByName('Chants annuels de la messe'); k = 'Toute l’année'; }
     return { p: p, k: k };
   }
-  function songRow(t, sub) { return '<a class="press" href="#chant"><span><b>' + esc(t) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' + CHEV + '</a>'; }
+  function songRow(t, sub) { if (COP[t]) sub = phOf(t) + (sub ? ' · ' + sub : ''); return '<a class="press" href="#chant"><span><b>' + tHTML(t) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' + CHEV + '</a>'; }
   function renderBiblio() {
     var m = periodeDuMoment(), total = B.periodes.reduce(function (a, p) { return a + p.chants.length; }, 0);
     $('lib-sub').textContent = 'La référence du diacre : ' + total + ' chants, classés selon les périodes de l’année.';
@@ -1308,7 +1325,7 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
     $('mois-sub').textContent = done.length ? appris + ' chant' + (appris > 1 ? 's' : '') + ' appris sur ' + done.length + ' enseigné' + (done.length > 1 ? 's' : '') + ' par ton serviteur ce mois-ci.' : 'Pas encore de cours ce mois-ci.';
     $('mois-list').innerHTML = it.map(function (x) {
       var s2 = ST[x.st];
-      return '<a class="press" href="#chant"' + (x.past ? '' : ' style="opacity:.6"') + '><span class="date"><b>' + x.d.getDate() + '</b>' + x.d.toLocaleDateString('fr-FR', { month: 'short' }) + '</span><span><b class="t">' + esc(x.m[0]) + '</b><small>' + esc(x.m[1]) + ' · ' + esc(x.m[2]) + '</small></span>' + (s2[0] ? '<span class="pill ' + s2[0] + '">' + s2[1] + '</span>' : '<span class="k">' + s2[1] + '</span>') + '</a>';
+      return '<a class="press" href="#chant"' + (x.past ? '' : ' style="opacity:.6"') + '><span class="date"><b>' + x.d.getDate() + '</b>' + x.d.toLocaleDateString('fr-FR', { month: 'short' }) + '</span><span><b class="t">' + tHTML(x.m[0], true) + '</b><small>' + esc(x.m[1]) + ' · ' + esc(x.m[2]) + '</small></span>' + (s2[0] ? '<span class="pill ' + s2[0] + '">' + s2[1] + '</span>' : '<span class="k">' + s2[1] + '</span>') + '</a>';
     }).join('');
     $('hist-n').textContent = HIST.reduce(function (a, l) { return a + l.length; }, 0);
   }
@@ -1384,7 +1401,7 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
   function renderInbox() {
     var it = inboxItems(), n = it.length;
     $('inbox').innerHTML = it.map(function (x) {
-      return '<div class="rcv" data-k="' + x[0] + '" data-name="' + x[1] + '"><div class="rhead"><span class="initial">' + x[1][0] + '</span><div><b>' + x[1] + '</b><small>' + x[2] + ' · reçu ' + x[4] + '</small></div><span class="pill y">À écouter</span></div>' +
+      return '<div class="rcv" data-k="' + x[0] + '" data-name="' + x[1] + '"><div class="rhead"><span class="initial">' + x[1][0] + '</span><div><b>' + x[1] + '</b><small>' + tHTML(x[2]) + ' · reçu ' + x[4] + '</small></div><span class="pill y">À écouter</span></div>' +
         player(x[3], false) + '<div class="vslot"><button class="vrec press" data-vrec>' + MICS + 'Répondre par un message vocal</button></div>' +
         '<div class="vb"><button class="n">À retravailler</button><button class="y">Validé</button></div><p class="res"></p></div>';
     }).join('') || '<p class="empty-note">Aucune récitation à écouter. Les enregistrements de tes élèves arriveront ici.</p>';
