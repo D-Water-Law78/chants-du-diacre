@@ -141,6 +141,14 @@ input[type="search"], .ah input[type="text"], #ed input[type="text"] { height: 4
 @media (max-width: 600px) { .rc { grid-template-columns: 30px minmax(0, 1fr) auto; } .rcs { grid-column: 2 / -1; grid-row: 2; } }
 .ctl { display: contents; }
 .lib-top, #dock { display: none; }
+#cmp { width: min(480px, calc(100vw - 32px)); gap: 6px; }
+.cmp-n { margin: 0 0 4px; color: var(--mute); font-size: 14px; }
+.crow { display: grid; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line); }
+.crow > span b { font-size: 15px; } .crow > span small { color: var(--mute); font-size: 13px; margin-left: 6px; }
+.crow > span em { font-style: normal; font-weight: 700; margin-left: 6px; }
+.sws { display: flex; flex-wrap: wrap; gap: 8px; }
+.swb { width: 40px; height: 40px; border-radius: 50%; border: 0; padding: 0; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); }
+.swb[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px var(--ink); }
 .toast { position: fixed; z-index: 60; left: 50%; bottom: 22px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: var(--acc); color: var(--on-acc); padding: 10px 16px; border-radius: 12px; font-weight: 650; transition: .25s; max-width: calc(100vw - 32px); }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
@@ -190,6 +198,8 @@ input[type="search"], .ah input[type="text"], #ed input[type="text"] { height: 4
   .rc .rcs { grid-column: 1 / -1; grid-row: 2; }
   .rc .cb { grid-column: 1 / -1; grid-row: 3; justify-content: flex-end; }
   .toast { bottom: calc(136px + env(safe-area-inset-bottom)); }
+  #cmp { max-height: 58vh; }
+  .swb { width: 38px; height: 38px; }
 }
 /* ----- Téléphone tenu à l'horizontale : démos sur toute la hauteur, commandes en colonne à droite, palettes en volet ----- */
 @media (max-height: 520px) and (orientation: landscape) {
@@ -228,13 +238,14 @@ input[type="search"], .ah input[type="text"], #ed input[type="text"] { height: 4
 <body>
 <header class="top">
   <h1>Atelier de palettes</h1>
-  <p class="lead">Chaque téléphone est la vraie maquette Studio. Touchez une palette à droite pour l’essayer dans le téléphone sélectionné ; les cœurs servent à voter à deux, « Récap » montre ce que vous avez choisi.</p>
+  <p class="lead">Chaque téléphone est la vraie maquette Studio. Touchez une palette à droite pour l’essayer dans le téléphone sélectionné ; « Composer » décline Vert studio couleur par couleur ; les cœurs servent à voter à deux, « Récap » montre ce que vous avez choisi.</p>
 </header>
 <div class="bar"><div><div class="ctl">
   <div class="grp"><span class="lbl">Téléphones</span><div class="seg" id="count"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button></div></div>
   <div class="seg" id="mode"><button data-v="light">Clair</button><button data-v="dark">Sombre</button></div>
   <div class="grp"><span class="lbl">Couleurs</span><div class="seg" id="lvl"><button data-v="sobre">Sobre</button><button data-v="franc">Franc</button><button data-v="intense">Intense</button></div></div>
   <button class="sw-tog" id="linked" role="switch" aria-checked="true"><i></i>Écrans liés</button>
+  <button class="sw-tog" id="cmp-btn" aria-haspopup="dialog">Composer</button>
   <button class="rbtn" id="recap-btn" aria-haspopup="dialog">Récap<span id="recap-n">0</span></button>
   </div><div id="screens" aria-label="Écran affiché"></div>
 </div></div>
@@ -267,7 +278,13 @@ input[type="search"], .ah input[type="text"], #ed input[type="text"] { height: 4
   <div class="drow"><button class="ib" id="d-prev" aria-label="Palette précédente">‹</button>
     <button id="d-name" aria-label="Choisir une palette"><span class="tag" id="d-tag">A</span><span class="nm"><b id="d-nm"></b><small id="d-src"></small></span></button>
     <button class="ib" id="d-next" aria-label="Palette suivante">›</button></div>
-  <div class="drow2"><button class="btn" id="d-lib">Palettes</button><button class="hv" id="d-h0" style="--pc:var(--p1)"></button><button class="hv" id="d-h1" style="--pc:var(--p2)"></button><button class="gh" id="d-recap">Récap</button><button class="gh" id="d-ed">Ajuster</button><button class="gh" id="d-cp">Code</button></div>
+  <div class="drow2"><button class="btn" id="d-lib">Palettes</button><button class="hv" id="d-h0" style="--pc:var(--p1)"></button><button class="hv" id="d-h1" style="--pc:var(--p2)"></button><button class="gh" id="d-cmp">Composer</button><button class="gh" id="d-recap">Récap</button><button class="gh" id="d-ed">Ajuster</button><button class="gh" id="d-cp">Code</button></div>
+</div>
+<div class="sheet" id="cmp" hidden role="dialog" aria-label="Composer à partir de Vert studio">
+  <div class="row"><h2>Composer <span id="cmp-slot"></span></h2><button class="gh" id="cmp-x">Fermer</button></div>
+  <p class="cmp-n" id="cmp-name"></p>
+  <div id="cmp-rows"></div>
+  <div class="row rfoot"><button class="gh" id="cmp-reset">Vert studio</button><button class="gh" id="cmp-mix">Mélanger</button><button class="btn" id="cmp-save">Garder</button></div>
 </div>
 <div class="sheet" id="ed" hidden role="dialog" aria-label="Ajuster la palette">
   <div class="row"><h2>Ajuster la palette <span id="ed-slot"></span></h2><button class="gh" id="ed-x">Fermer</button></div>
@@ -454,7 +471,7 @@ function fromRaw(raw) {
 }
 
 // ---------- Bibliothèque ----------
-const FAMS = [['all', 'Toutes'], ['fav', 'Nos favoris'], ['faites', 'Déjà faites'], ['eglise', 'Église et logo'], ['tailwind', 'Tailwind'], ['radix', 'Radix'], ['opencolor', 'Open Color'],
+const FAMS = [['all', 'Toutes'], ['fav', 'Nos favoris'], ['faites', 'Déjà faites'], ['declin', 'Déclinaisons Studio'], ['eglise', 'Église et logo'], ['tailwind', 'Tailwind'], ['radix', 'Radix'], ['opencolor', 'Open Color'],
   ['material', 'Material'], ['themes', 'Thèmes célèbres'], ['flatui', 'Flat UI'], ['coolors', 'Coolors'], ['colorhunt', 'Color Hunt'], ['yourpalettes', 'YourPalettes'], ['hasard', 'Au hasard'], ['mine', 'Mes palettes']];
 const E = (id, n, note, o) => Object.assign({ id, n, note, f: 'eglise', src: 'Église et logo' }, o);
 const EGLISE = [
@@ -543,7 +560,7 @@ function decode(id) {
 // ---------- État ----------
 const KEY = 'atelier-palettes';
 const W = innerWidth;
-let S = { n: W < 700 ? 1 : W < 1250 ? 2 : 3, slots: ['vert', 'nuit', 'etole'], act: 0, mode: 'light', screen: 'accueil', fam: 'all', q: '', linked: true, lvl: 'franc', votes: {}, names: ['Pierre', 'Marc'], mine: [], rand: [] };
+let S = { n: W < 700 ? 1 : W < 1250 ? 2 : 3, slots: ['vert', 'nuit', 'etole'], act: 0, mode: 'light', screen: 'accueil', fam: 'all', q: '', linked: true, lvl: 'sobre', votes: {}, names: ['Pierre', 'Marc'], mine: [], rand: [] };
 try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
 const NOMS = ['Pierre', 'Marc'];
 if (S.names[0] === 'Moi') S.names[0] = NOMS[0];
@@ -555,7 +572,70 @@ function get(id) {
   if (ALL[id]) return ALL[id];
   if (/^r\d+$/.test(id)) { const p = add(randomPal(+id.slice(1))); if (!S.rand.includes(id)) S.rand.push(id); return p; }
   if (/^u/.test(id)) { const p = decode(id); if (p) return add(p); }
+  if (/^v[0-9a-z]{7}$/.test(id)) return getV(id);
   return null;
+}
+
+// ---------- Déclinaisons de Vert studio : même base sobre, on change une ou plusieurs couleurs secondaires ----------
+// Identifiant « v » + 7 chiffres : le choix pour marque, boutons, connexion, oreille, paroles, présence, réussi (0 = comme Vert studio)
+const OKEYS = ['b', 'i', 'n', 'sky', 'sun', 'rec', 'go'];
+const ROLEN = { b: ['Marque', 'couleur principale, accents, serviteur'], i: ['Boutons foncés', 'boutons et onglets pleins'], n: ['Connexion', 'écran d’accueil'],
+  sky: ['Oreille', 'niveau « à l’oreille »'], sun: ['Paroles', 'niveau « les paroles »'], rec: ['Présence', 'présence, enregistrer, raté'], go: ['Réussi', 'validé, par cœur'] };
+const DEEP = ['Marque profonde', null];
+const OPT = {
+  b: [['Vert studio', '#007A55'], ['Émeraude', '#047857'], ['Sapin', '#1F6F4A'], ['Jade', '#0F8A6E'], ['Sauge', '#4F7D5C'], ['Olive', '#5E6B1F'], ['Menthe', '#0E8F7E'], ['Sarcelle', '#0B7285'],
+      ['Bleu', '#2459D6'], ['Lapis', '#1F4AA8'], ['Violet', '#6D4BC3'], ['Prune', '#7A2E6E'], ['Bordeaux', '#8E1F3F'], ['Or', '#B8862B'], ['Terracotta', '#B5552B'], ['Ardoise', '#3E5468']],
+  i: [['Encre', '#101418'], ['Nuit', '#14244A'], ['Sapin profond', '#0F3B2C'], ['Bordeaux profond', '#4E0E20'], ['Brun', '#2B1D12'], ['Ardoise', '#1F2A33'], ['Prune', '#2A1638'], DEEP],
+  n: [['Encre', '#101418'], ['Nuit', '#14244A'], ['Sapin profond', '#0F3B2C'], ['Bordeaux profond', '#4E0E20'], ['Brun', '#2B1D12'], ['Ardoise', '#1F2A33'], ['Prune', '#2A1638'], DEEP],
+  sky: [['Bleu', '#3D7BFF'], ['Azur', '#0EA5E9'], ['Indigo', '#4F46E5'], ['Violet', '#8257E6'], ['Lavande', '#9B87F5'], ['Bleu ardoise', '#5B7DB1'], ['Cyan', '#0891B2']],
+  sun: [['Ambre', '#FFB020'], ['Miel', '#E3A92C'], ['Soleil', '#FACC15'], ['Abricot', '#FB923C'], ['Corail', '#FF8A5C'], ['Sable', '#DDB47A'], ['Ocre', '#C8961E']],
+  rec: [['Rouge', '#D9342B'], ['Vermillon', '#C9401F'], ['Cerise', '#E11D48'], ['Grenat', '#A4262C'], ['Corail', '#EF5A4C'], ['Brique', '#B5452B'], ['Framboise', '#D6336C']],
+  go: [['Vert studio', '#007A55'], ['Émeraude', '#047857'], ['Feuille', '#357D26'], ['Jade', '#0F8A6E'], ['Menthe', '#059669'], ['Olive', '#5E7A1F'], ['Sapin', '#1F6F4A']]
+};
+const DECL = [
+  ['0003000', 'Oreille violette'], ['0002000', 'Oreille indigo'], ['0001000', 'Oreille azur'], ['0004000', 'Oreille lavande'], ['0006000', 'Oreille cyan'],
+  ['0000100', 'Paroles miel'], ['0000400', 'Paroles corail'], ['0000300', 'Paroles abricot'], ['0000200', 'Paroles soleil'], ['0000500', 'Paroles sable'],
+  ['0000020', 'Présence cerise'], ['0000010', 'Présence vermillon'], ['0000030', 'Présence grenat'], ['0000060', 'Présence framboise'],
+  ['0110000', 'Boutons nuit'], ['0220000', 'Boutons sapin'], ['0550000', 'Boutons ardoise'], ['0440000', 'Boutons brun'], ['0770000', 'Boutons dans le vert'],
+  ['0004540', 'Studio doux'], ['0003110', 'Studio chaud'], ['0551260', 'Studio froid'], ['0332130', 'Studio liturgique'], ['0113000', 'Studio nuit'],
+  ['1000001', 'Vert émeraude'], ['2220006', 'Vert sapin'], ['3000003', 'Vert jade'], ['4000500', 'Vert sauge'], ['5000105', 'Vert olive'], ['6000004', 'Vert menthe'],
+  ['7000002', 'Studio sarcelle'], ['8003000', 'Studio bleu'], ['9113000', 'Studio lapis'], ['a000000', 'Studio violet'], ['b660000', 'Studio prune'],
+  ['c330110', 'Studio bordeaux'], ['d110400', 'Studio or'], ['e440020', 'Studio terracotta'], ['f550000', 'Studio ardoise']];
+function vIdx(id) {
+  const a = [...id.slice(1)].map(c => parseInt(c, 36));
+  return a.length === 7 && a.every((x, k) => x >= 0 && x < OPT[OKEYS[k]].length) ? a : null;
+}
+const vId = a => 'v' + a.map(x => x.toString(36)).join('');
+function vName(a) {
+  const parts = OKEYS.map((k, j) => a[j] ? ROLEN[k][0].toLowerCase().replace('boutons foncés', 'boutons') + ' : ' + OPT[k][a[j]][0].toLowerCase() : null).filter(Boolean);
+  return parts.length ? 'Studio · ' + parts.join(' · ') : 'Vert studio';
+}
+const deepOf = hex => { const B = lch(hex); return mk(.3, Math.min(B.c * .6, .1), B.h); };
+function compose(a) {
+  const base = ALL.vert && ALL.vert.tok; if (!base) return null;
+  const L = Object.assign({}, base.light), D = Object.assign({}, base.dark), [bi, ii, ni, si, ui, ri, gi] = a;
+  if (bi) {
+    const hex = OPT.b[bi][1], B = lch(hex);
+    [L.brand, L['on-brand']] = solid(hex); L['brand-text'] = fit(L.brand, L.bg, 4.6, -1);
+    L['brand-tint'] = mk(.94, Math.min(B.c * .3, .05), B.h); L['brand-ink'] = fit(mk(.32, Math.min(B.c * .8, .13), B.h), L['brand-tint'], 7.2, -1);
+    const bd = { l: clamp(B.l + .04, .45, .85), c: B.c, h: B.h };
+    [D.brand, D['on-brand']] = solid(mk(bd.l, bd.c, bd.h)); D['brand-text'] = fit(mk(Math.max(bd.l, .78), Math.min(bd.c, .14), bd.h), D.bg, 4.6, 1);
+    D['brand-tint'] = mk(.28, Math.min(bd.c * .35, .06), bd.h); D['brand-ink'] = fit(mk(.9, Math.min(bd.c * .4, .06), bd.h), D['brand-tint'], 7.2, 1);
+  }
+  if (ii) { L.inv = (OPT.i[ii][1] || deepOf(L.brand)).toUpperCase(); const g = lch(L.inv); L['on-inv'] = '#FFFFFF'; L['inv-mute'] = fit(mk(.78, Math.min(g.c * .6 + .01, .06), g.h), L.inv, 4.6, 1); }
+  if (ni) {
+    const hex = (OPT.n[ni][1] || deepOf(L.brand)).toUpperCase(), nb = lch(hex);
+    const N = { night: hex, 'night-2': mk(nb.l + .075, nb.c, nb.h), 'night-line': mk(nb.l + .12, nb.c, nb.h) };
+    N['night-mute'] = fit(mk(.8, Math.min(nb.c * .6 + .01, .06), nb.h), [N.night, N['night-2']], 4.6, 1); N['night-ink'] = '#FFFFFF';
+    Object.assign(L, N); Object.assign(D, N);
+  }
+  [['sky', 'b', si], ['sun', 'y', ui], ['rec', 'r', ri], ['go', 'g', gi]].forEach(([k, sh, x]) => { if (x) { role(L, k, sh, OPT[k][x][1], false); role(D, k, sh, OPT[k][x][1], true); } });
+  return { light: L, dark: D };
+}
+function getV(id, name, fam) {
+  if (ALL[id]) return ALL[id];
+  const a = vIdx(id); if (!a) return null; const t = compose(a); if (!t) return null;
+  return (ALL[id] = { id, n: name || vName(a), note: name ? vName(a) : '', f: fam || 'compo', src: 'Déclinaison de Vert studio', b: t.light.brand, tok: t });
 }
 const votes = id => (S.votes[id] || [0, 0]).reduce((a, b) => a + b, 0);
 
@@ -577,7 +657,7 @@ function paintStage() {
     '<button class="ib" data-step="-1" aria-label="Palette précédente">‹</button><button class="ib" data-step="1" aria-label="Palette suivante">›</button></div>' +
     '<div class="sw" data-sw></div>' +
     '<div class="ph" data-sel><iframe title="Maquette Studio, téléphone ' + 'ABC'[i] + '" src="' + src() + '"></iframe></div>' +
-    '<div class="acts"><button class="hv" data-p="0" style="--pc:var(--p1)"></button><button class="hv" data-p="1" style="--pc:var(--p2)"></button><button class="gh" data-ed>Ajuster</button><button class="gh" data-cp>Code</button></div>' +
+    '<div class="acts"><button class="hv" data-p="0" style="--pc:var(--p1)"></button><button class="hv" data-p="1" style="--pc:var(--p2)"></button><button class="gh" data-cmp>Composer</button><button class="gh" data-ed>Ajuster</button><button class="gh" data-cp>Code</button></div>' +
     '<p class="chk" data-chk></p></section>').join('');
   frames = [...st.querySelectorAll('iframe')].map(el => ({ el, ready: false }));
   frames.forEach(f => f.el.addEventListener('load', () => setTimeout(() => f.el.classList.add('ok'), 1500)));
@@ -678,6 +758,7 @@ function paintCards() {
 function apply(i, id) {
   S.slots[i] = id; save(); paintSlot(i); paintCards(); hash(); paintRecap();
   if ($('ed').hidden === false && i === S.act) fillEd();
+  if ($('cmp').hidden === false && i === S.act) { const v = /^v[0-9a-z]{7}$/.test(id) && vIdx(id); cmpA = v || (id === 'vert' ? [0, 0, 0, 0, 0, 0, 0] : cmpA); paintCmp(); }
 }
 function vote(id, k) {
   const v = S.votes[id] || [0, 0]; v[k] = v[k] ? 0 : 1; S.votes[id] = v; if (!v[0] && !v[1]) delete S.votes[id];
@@ -738,6 +819,36 @@ $('recap-cp').addEventListener('click', () => {
   try { navigator.clipboard.writeText(txt).then(() => toast('Récap copié : collez-le dans un message'), fb); } catch (e) { fb(); }
 });
 
+// ---------- Composer : chaque couleur secondaire de Vert studio, au choix ----------
+let cmpA = [0, 0, 0, 0, 0, 0, 0];
+function paintCmp() {
+  const brand = OPT.b[cmpA[0]][1];
+  $('cmp-slot').textContent = 'ABC'[S.act]; $('cmp-name').textContent = vName(cmpA);
+  $('cmp-rows').innerHTML = OKEYS.map((k, j) => '<div class="crow"><span><b>' + ROLEN[k][0] + '</b><em>' + esc(OPT[k][cmpA[j]][0]) + '</em><small>' + ROLEN[k][1] + '</small></span><div class="sws">' +
+    OPT[k].map((o, x) => { const c = o[1] || deepOf(brand); return '<button class="swb" data-k="' + j + '" data-x="' + x + '" style="--c:' + c + '" aria-pressed="' + (cmpA[j] === x) + '" title="' + esc(o[0]) + '" aria-label="' + ROLEN[k][0] + ' : ' + esc(o[0]) + '"></button>'; }).join('') + '</div></div>').join('');
+}
+function cmpApply() { const id = cmpA.every(x => !x) ? 'vert' : vId(cmpA); if (get(id)) apply(S.act, id); paintCmp(); }
+function openCmp() {
+  const cur = S.slots[S.act]; cmpA = /^v[0-9a-z]{7}$/.test(cur) && vIdx(cur) ? vIdx(cur) : [0, 0, 0, 0, 0, 0, 0];
+  $('cmp').hidden = false; $('ed').hidden = true; $('code').hidden = true; $('recap').hidden = true; document.body.classList.remove('lib');
+  if (cur !== (cmpA.every(x => !x) ? 'vert' : vId(cmpA))) cmpApply(); else paintCmp();
+}
+$('cmp-rows').addEventListener('click', e => { const b = e.target.closest('.swb'); if (!b) return; cmpA[+b.dataset.k] = +b.dataset.x; cmpApply(); });
+$('cmp-x').addEventListener('click', () => { $('cmp').hidden = true; });
+$('cmp-reset').addEventListener('click', () => { cmpA = [0, 0, 0, 0, 0, 0, 0]; cmpApply(); });
+$('cmp-mix').addEventListener('click', () => {
+  const rnd = n => Math.floor(Math.random() * n);
+  cmpA = OKEYS.map((k, j) => j === 0 ? cmpA[0] : (Math.random() < .35 ? 0 : rnd(OPT[k].length)));
+  cmpApply(); toast('Couleurs secondaires mélangées, la marque reste ' + OPT.b[cmpA[0]][0]);
+});
+$('cmp-save').addEventListener('click', () => {
+  const id = cmpA.every(x => !x) ? 'vert' : vId(cmpA), p = get(id); if (!p || id === 'vert') { toast('C’est Vert studio tel quel'); return; }
+  p.f = 'mine'; if (!LIB.includes(p)) LIB.push(p);
+  S.mine = S.mine.filter(x => x.id !== id).concat({ id, n: p.n, src: p.src }); save(); paintFams(); paintCards(); toast('Gardée dans Mes palettes : ' + p.n);
+});
+$('cmp-btn').addEventListener('click', openCmp);
+$('d-cmp').addEventListener('click', openCmp);
+
 // ---------- Ajuster ----------
 const EDF = [['b', 'Marque', 'accents, serviteur', 'brand'], ['i', 'Boutons foncés', 'boutons pleins', 'inv'], ['bg', 'Fond', 'fond en clair', 'bg'], ['night', 'Connexion', 'écran d’accueil', 'night'],
   ['go', 'Réussi', 'validé, par cœur', 'go'], ['sky', 'Oreille', 'niveau 1', 'sky'], ['sun', 'Paroles', 'niveau 2', 'sun'], ['rec', 'Présence', 'enregistrer, raté', 'rec']];
@@ -789,6 +900,7 @@ $('stage').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.step) step(i, +b.dataset.step);
   else if (b.classList.contains('hv')) vote(S.slots[i], +b.dataset.p);
+  else if ('cmp' in b.dataset) openCmp();
   else if ('ed' in b.dataset) { edBase = null; fillEd(); $('ed').hidden = false; $('code').hidden = true; $('recap').hidden = true; }
   else if ('cp' in b.dataset) { $('code-txt').value = cssOf(get(S.slots[i])); $('code').hidden = false; $('ed').hidden = true; }
 });
@@ -822,7 +934,7 @@ addEventListener('keydown', e => {
   if (e.target.closest('input, textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); step(S.act, e.key === 'ArrowRight' ? 1 : -1); }
   else if (/^[123]$/.test(e.key) && +e.key <= S.n) { S.act = +e.key - 1; save(); paintAct(); paintCards(); }
-  else if (e.key === 'Escape') { $('ed').hidden = true; $('code').hidden = true; $('recap').hidden = true; }
+  else if (e.key === 'Escape') { $('ed').hidden = true; $('code').hidden = true; $('recap').hidden = true; $('cmp').hidden = true; }
 });
 function paintSeg() {
   $('count').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === S.n)));
@@ -861,10 +973,16 @@ async function existing() {
 }
 (async () => {
   await existing();
+  DECL.forEach(([c, n]) => { const p = getV('v' + c, n, 'declin'); if (p && !LIB.includes(p)) LIB.push(p); });
   [EGLISE, TAILWIND, RADIX, OPENC, MATERIAL, THEMES, FLAT, COOLORS, HUNT, YOURP].forEach(g => g.forEach(add));
-  S.mine.forEach(m => add(Object.assign({}, m, { f: 'mine' })));
+  S.mine.forEach(m => {
+    if (/^v/.test(m.id)) { const q = get(m.id); if (q) { q.n = m.n || q.n; q.f = 'mine'; if (!LIB.includes(q)) LIB.push(q); } }
+    else add(Object.assign({}, m, { f: 'mine' }));
+  });
   S.rand.forEach(get);
   readHash();
+  // Une fois : Pierre veut d'abord les thèmes sobres et les déclinaisons de Vert studio
+  if (!S.v3) { S.v3 = 1; S.lvl = 'sobre'; S.fam = 'declin'; S.slots = ['vert', 'v0003000', 'v0000400']; save(); }
   S.slots = S.slots.map(id => get(id) ? id : (LIB[0] && LIB[0].id));
   while (S.slots.length < 3) S.slots.push(LIB[S.slots.length].id);
   if (S.act >= S.n) S.act = 0;
