@@ -191,6 +191,37 @@ input[type="search"], .ah input[type="text"], #ed input[type="text"] { height: 4
   .rc .cb { grid-column: 1 / -1; grid-row: 3; justify-content: flex-end; }
   .toast { bottom: calc(136px + env(safe-area-inset-bottom)); }
 }
+/* ----- Téléphone tenu à l'horizontale : démos sur toute la hauteur, commandes en colonne à droite, palettes en volet ----- */
+@media (max-height: 520px) and (orientation: landscape) {
+  .top { display: none; }
+  .bar { position: static; }
+  .bar > div { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 8px; padding: 6px 222px 6px calc(10px + env(safe-area-inset-left)); max-width: none; }
+  .bar > div::-webkit-scrollbar { display: none; }
+  .ctl { display: flex; flex: none; gap: 8px; overflow: visible; padding: 0; }
+  #screens { flex: none; overflow: visible; padding: 0; }
+  .bar .lbl { display: none; }
+  .seg button, .sw-tog, .rbtn { height: 34px; } .chip { height: 32px; }
+  main { display: block; max-width: none; padding: 4px 222px 8px calc(8px + env(safe-area-inset-left)); }
+  #stage { gap: 10px; padding: 0; justify-content: center; }
+  .slot { gap: 4px; width: calc(390px * var(--s, .4)); }
+  .slot .ib, .slot .acts, .slot .chk, .slot .nm small, .slot .sw, .legend, .foot { display: none; }
+  .sh .tag { width: 24px; height: 24px; font-size: 12px; border-radius: 7px; } .nm b { font-size: 13px; }
+  aside { position: fixed; z-index: 40; top: 0; bottom: 0; right: 0; left: auto; width: min(430px, 64vw); height: auto; max-height: none; border-radius: 20px 0 0 20px; transform: translateX(105%); transition: transform .25s; box-shadow: -20px 0 50px -10px rgba(0,0,0,.4); }
+  body.lib aside { transform: none; }
+  .lib-top { display: flex; justify-content: space-between; align-items: center; } .lib-top h2 { margin: 0; font-size: 18px; }
+  .ah { padding: 10px 12px 8px; gap: 8px; } .src { display: none; }
+  #dock { display: flex; flex-direction: column; gap: 8px; position: fixed; z-index: 35; top: 0; bottom: 0; right: 0; left: auto; width: 212px; padding: 10px calc(10px + env(safe-area-inset-right)) 10px 10px; background: var(--panel); box-shadow: -1px 0 0 var(--line); overflow-y: auto; }
+  .drow { display: flex; flex-wrap: wrap; gap: 6px; }
+  #d-name { order: -1; flex: 1 0 100%; display: flex; gap: 8px; align-items: center; height: 54px; padding: 0 10px; border: 0; border-radius: 12px; background: var(--soft); text-align: left; }
+  #d-name .tag { background: var(--acc); color: var(--on-acc); box-shadow: none; }
+  #d-name small { display: block; }
+  .drow .ib { flex: 1; width: auto; height: 40px; font-size: 22px; }
+  .drow2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; overflow: visible; }
+  .drow2 > * { width: 100%; height: 38px; justify-content: center; }
+  #d-lib { grid-column: 1 / -1; }
+  .sheet, .sheet.big { top: 8px; bottom: 8px; right: 8px; left: auto; transform: none; width: min(460px, calc(100vw - 16px)); max-height: none; }
+  .toast { bottom: 14px; left: calc(50% - 106px); }
+}
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
@@ -593,11 +624,13 @@ function send(i) {
 }
 function size() {
   const st = $('stage'), w = st.clientWidth - 8, gap = 18, col = (w - gap * (S.n - 1)) / S.n;
+  const land = matchMedia('(max-height: 520px) and (orientation: landscape)').matches;
+  if (land) { st.style.setProperty('--s', clamp(Math.min((innerHeight - 92) / 844, (st.clientWidth - 10 * (S.n - 1)) / S.n / 390), .2, 1).toFixed(4)); return; }
   const phone = matchMedia('(max-width: 700px)').matches, narrow = matchMedia('(max-width: 1000px)').matches, h = innerHeight - (narrow ? 250 : 290);
   const s = phone ? clamp((st.clientWidth - 8 * (S.n - 1)) / S.n / 390, .2, 1) : Math.max(narrow ? .5 : .55, Math.min(1, (col - 10) / 390, h / 844));
   st.style.setProperty('--s', s.toFixed(4));
 }
-const ro = new ResizeObserver(size); ro.observe($('stage'));
+const ro = new ResizeObserver(size); ro.observe($('stage')); addEventListener('resize', size);
 
 addEventListener('message', e => {
   const d = e.data || {}, i = frames.findIndex(f => f.el.contentWindow === e.source); if (i < 0) return;
@@ -614,7 +647,7 @@ addEventListener('message', e => {
 
 function paintScreens() {
   $('screens').innerHTML = screens.map(id => '<button class="chip" data-v="' + id + '" aria-pressed="' + (id === S.screen) + '">' + esc(LABELS[id] || id) + '</button>').join('');
-  const on = $('screens').querySelector('[aria-pressed="true"]'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  const sc = $('screens'), on = sc.querySelector('[aria-pressed="true"]'); if (on) sc.scrollLeft = Math.max(0, on.offsetLeft - sc.offsetLeft - 24);
 }
 function goScreen(id) {
   S.screen = id; save(); paintScreens();
