@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Atelier de palettes Studio</title>
 <meta name="claude:search" content="Atelier interactif pour choisir la couleur d'une application mobile : chaque palette est appliquée en direct sur la vraie maquette, avec un, deux ou trois téléphones côte à côte, en clair ou en sombre. Une centaine de palettes (Tailwind, Radix, Material, Catppuccin, Nord, Flat UI, Coolors, Color Hunt…), des favoris à deux, un générateur au hasard et un réglage fin couleur par couleur. Comparateur de thèmes, nuancier, essayeur de couleurs.">
 <meta name="studio-base" content="">
@@ -71,7 +71,7 @@ aside { position: sticky; top: 72px; max-height: calc(100vh - 84px); display: fl
 .row { display: flex; gap: 8px; align-items: center; }
 input[type="search"], .ah input[type="text"], #ed input[type="text"] { height: 42px; width: 100%; padding: 0 12px; border-radius: 11px; border: 0; background: var(--soft); box-shadow: inset 0 0 0 1px var(--line); font-size: 16px; }
 .who { display: grid; grid-template-columns: auto 1fr 1fr; gap: 8px; align-items: center; }
-.who input { height: 38px !important; font-size: 15px !important; }
+.who input { height: 40px !important; }
 .who label { display: flex; align-items: center; gap: 6px; }
 .who label i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--pc); }
 .btn { flex: none; height: 42px; padding: 0 14px; border: 0; border-radius: 11px; background: var(--acc); color: var(--on-acc); font-weight: 700; font-size: 14px; white-space: nowrap; }
@@ -139,6 +139,8 @@ input[type="search"], .ah input[type="text"], #ed input[type="text"] { height: 4
 .rnone { color: var(--mute); font-size: 14px; margin: 0; padding: 4px 2px; }
 .rfoot { gap: 8px; justify-content: flex-end !important; }
 @media (max-width: 600px) { .rc { grid-template-columns: 30px minmax(0, 1fr) auto; } .rcs { grid-column: 2 / -1; grid-row: 2; } }
+.ctl { display: contents; }
+.lib-top, #dock { display: none; }
 .toast { position: fixed; z-index: 60; left: 50%; bottom: 22px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: var(--acc); color: var(--on-acc); padding: 10px 16px; border-radius: 12px; font-weight: 650; transition: .25s; max-width: calc(100vw - 32px); }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
@@ -152,6 +154,43 @@ input[type="search"], .ah input[type="text"], #ed input[type="text"] { height: 4
   .top, .bar > div, main, .foot { padding-left: 12px; padding-right: 12px; }
   .fields { grid-template-columns: 1fr; }
 }
+/* ----- Sur téléphone : téléphones en grand, barre compacte, liste des palettes en volet, commandes en bas ----- */
+@media (max-width: 700px) {
+  .top { padding: 10px 12px 2px; } .top .lead { display: none; } h1 { font-size: 24px; }
+  .bar > div { display: grid; gap: 6px; padding: 8px 0 8px 12px; }
+  .ctl { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-right: 12px; }
+  .ctl::-webkit-scrollbar { display: none; }
+  .bar .lbl { display: none; }
+  .seg button, .sw-tog, .rbtn { height: 36px; }
+  #screens { padding-right: 12px; }
+  main { padding: 8px 8px calc(126px + env(safe-area-inset-bottom)); gap: 0; }
+  #stage { gap: 8px; padding: 2px 0 6px; justify-content: center; }
+  .slot { gap: 6px; width: calc(390px * var(--s, .8)); }
+  .slot .ib, .slot .acts, .slot .chk, .slot .nm small, .legend, .foot { display: none; }
+  .sh .tag { width: 26px; height: 26px; font-size: 13px; border-radius: 8px; }
+  .nm b { font-size: 14px; }
+  .sw { height: 14px; border-radius: 6px; }
+  aside { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; top: auto; height: 74vh; max-height: none; border-radius: 22px 22px 0 0; transform: translateY(105%); transition: transform .25s; box-shadow: 0 -20px 50px -10px rgba(0,0,0,.4); }
+  body.lib aside { transform: none; }
+  .lib-top { display: flex; justify-content: space-between; align-items: center; }
+  .lib-top h2 { margin: 0; font-size: 20px; letter-spacing: -.02em; }
+  #cards { max-height: none; flex: 1; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+  .src { display: none; }
+  #dock { display: grid; gap: 8px; position: fixed; z-index: 35; left: 0; right: 0; bottom: 0; background: var(--panel); padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); box-shadow: 0 -1px 0 var(--line), 0 -12px 30px -14px rgba(0,0,0,.35); }
+  .drow { display: flex; gap: 8px; align-items: center; }
+  #d-name { flex: 1; display: flex; gap: 10px; align-items: center; height: 46px; padding: 0 10px; border: 0; border-radius: 12px; background: var(--soft); text-align: left; }
+  #d-name .tag { background: var(--acc); color: var(--on-acc); box-shadow: none; }
+  #d-name small { display: block; }
+  .drow .ib { width: 46px; height: 46px; font-size: 24px; }
+  .drow2 { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .drow2::-webkit-scrollbar { display: none; }
+  .drow2 > * { flex: none; height: 40px; }
+  .sheet, .sheet.big { left: 8px; right: 8px; bottom: 8px; top: auto; transform: none; width: auto; max-height: 82vh; }
+  .rc { grid-template-columns: 30px minmax(0, 1fr); }
+  .rc .rcs { grid-column: 1 / -1; grid-row: 2; }
+  .rc .cb { grid-column: 1 / -1; grid-row: 3; justify-content: flex-end; }
+  .toast { bottom: calc(136px + env(safe-area-inset-bottom)); }
+}
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
@@ -160,13 +199,13 @@ input[type="search"], .ah input[type="text"], #ed input[type="text"] { height: 4
   <h1>Atelier de palettes</h1>
   <p class="lead">Chaque téléphone est la vraie maquette Studio. Touchez une palette à droite pour l’essayer dans le téléphone sélectionné ; les cœurs servent à voter à deux, « Récap » montre ce que vous avez choisi.</p>
 </header>
-<div class="bar"><div>
+<div class="bar"><div><div class="ctl">
   <div class="grp"><span class="lbl">Téléphones</span><div class="seg" id="count"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button></div></div>
   <div class="seg" id="mode"><button data-v="light">Clair</button><button data-v="dark">Sombre</button></div>
   <div class="grp"><span class="lbl">Couleurs</span><div class="seg" id="lvl"><button data-v="sobre">Sobre</button><button data-v="franc">Franc</button><button data-v="intense">Intense</button></div></div>
   <button class="sw-tog" id="linked" role="switch" aria-checked="true"><i></i>Écrans liés</button>
   <button class="rbtn" id="recap-btn" aria-haspopup="dialog">Récap<span id="recap-n">0</span></button>
-  <div id="screens" aria-label="Écran affiché"></div>
+  </div><div id="screens" aria-label="Écran affiché"></div>
 </div></div>
 
 <main>
@@ -176,6 +215,7 @@ input[type="search"], .ah input[type="text"], #ed input[type="text"] { height: 4
   </div>
   <aside>
     <div class="ah">
+      <div class="row lib-top"><h2>Palettes</h2><button class="gh" id="lib-x">Voir les téléphones</button></div>
       <div class="who"><span class="lbl">Votes</span>
         <label style="--pc:var(--p1)"><i></i><input type="text" id="name0" aria-label="Prénom de la personne 1" maxlength="14"></label>
         <label style="--pc:var(--p2)"><i></i><input type="text" id="name1" aria-label="Prénom de la personne 2" maxlength="14"></label>
@@ -188,10 +228,16 @@ input[type="search"], .ah input[type="text"], #ed input[type="text"] { height: 4
   </aside>
 </main>
 <div class="foot">
-  <p>Chaque palette change toutes les couleurs de l’appli : marque, fonds, cartes, texte, traits, barres, boutons, écran de connexion et les quatre niveaux. Le réglage « Couleurs » dose l’effet : Sobre reste proche de la source, Franc teinte tout l’écran, Intense va jusqu’au bout. Les niveaux gardent leur famille (vert réussi, bleu oreille, jaune paroles, rouge présence) mais prennent les nuances de la palette, et chaque texte est recalculé pour rester lisible. Les 5 teintes « Déjà faites » restent telles quelles, pour comparer.</p>
+  <p>En clair, l’appli garde une base blanche et des cartes neutres ; en sombre, le fond prend une couleur profonde de la palette. Ce qui change d’une palette à l’autre : la marque, les boutons, les barres, l’écran de connexion et les quatre niveaux. Le réglage « Couleurs » dose ces couleurs et le fond sombre : Sobre reste proche de la source, Franc les rend plus franches, Intense va jusqu’au bout. Les niveaux gardent leur famille (vert réussi, bleu oreille, jaune paroles, rouge présence) mais prennent les nuances de la palette, et chaque texte est recalculé pour rester lisible. Les 5 teintes « Déjà faites » restent telles quelles, pour comparer.</p>
   <p>Quand vous avez choisi : bouton « Code » sous le téléphone, puis collez le bloc dans maquettes/teintes.css (ou envoyez-le moi).</p>
 </div>
 
+<div id="dock" aria-label="Palette du téléphone sélectionné">
+  <div class="drow"><button class="ib" id="d-prev" aria-label="Palette précédente">‹</button>
+    <button id="d-name" aria-label="Choisir une palette"><span class="tag" id="d-tag">A</span><span class="nm"><b id="d-nm"></b><small id="d-src"></small></span></button>
+    <button class="ib" id="d-next" aria-label="Palette suivante">›</button></div>
+  <div class="drow2"><button class="btn" id="d-lib">Palettes</button><button class="hv" id="d-h0" style="--pc:var(--p1)"></button><button class="hv" id="d-h1" style="--pc:var(--p2)"></button><button class="gh" id="d-recap">Récap</button><button class="gh" id="d-ed">Ajuster</button><button class="gh" id="d-cp">Code</button></div>
+</div>
 <div class="sheet" id="ed" hidden role="dialog" aria-label="Ajuster la palette">
   <div class="row"><h2>Ajuster la palette <span id="ed-slot"></span></h2><button class="gh" id="ed-x">Fermer</button></div>
   <input type="text" id="ed-n" aria-label="Nom de la palette" maxlength="40">
@@ -270,14 +316,14 @@ const ROLE = { go: { h: 152, lo: 128, hi: 182, l: .52, c: .13, alt: [135, 160, 1
 const SYS = { tailwind: { go: '#059669', sky: '#3B82F6', sun: '#FBBF24', rec: '#DC2626' }, radix: { go: '#46A758', sky: '#0090FF', sun: '#FFC53D', rec: '#E5484D' },
   opencolor: { go: '#37B24D', sky: '#228BE6', sun: '#FCC419', rec: '#F03E3E' }, material: { go: '#388E3C', sky: '#1E88E5', sun: '#FFC107', rec: '#E53935' },
   flatui: { go: '#27AE60', sky: '#3498DB', sun: '#F1C40F', rec: '#E74C3C' } };
-function roleColor(k, B, own, sys, pull = .3) {
+function roleColor(k, B, own, sys, pull = .3, boost = 1) {
   const r = ROLE[k];
   if (own) return own.toUpperCase();                       // donnée par la palette (thème connu, retouche, source) : on la garde
   let c;
   if (sys) c = lch(sys);
   else {                                                    // accordée : teinte tirée vers la marque, vivacité et clarté à son image
     const sd = ((B.h - r.h + 540) % 360) - 180, f = clamp(B.c / .14, .45, 1.1);
-    c = { h: clamp(r.h + sd * pull, r.lo, r.hi), c: r.c * f, l: clamp(r.l + (B.l - .5) * .2, r.l - .07, r.l + .07) };
+    c = { h: clamp(r.h + sd * pull, r.lo, r.hi), c: r.c * f * boost, l: clamp(r.l + (B.l - .5) * .2, r.l - .07, r.l + .07) };
   }
   const same = k === 'go' && dist(c.h, B.h) < 10;           // marque verte : le vert « réussi » peut être le même (comme Vert studio)
   if (B.c > .06 && !same && dist(c.h, B.h) < 30) c.h = r.alt.slice().sort((a, b) => dist(b, B.h) - dist(a, B.h))[0];
@@ -293,63 +339,56 @@ function role(T, k, s, hex, dark) {
   if (s === 'b') T['b-soft'] = dark ? mk(.4, Math.min(c * .5, .09), h) : mk(.85, Math.min(c * .5, .09), h);
   else if (s !== 'r') T[s + '-ink'] = dark ? fit(mk(.92, Math.min(c * .4, .06), h), tint, 7.2, 1) : fit(mk(.3, Math.min(c * .8, .12), h), tint, 7.2, -1);
 }
-// Intensité : « sobre » respecte la source (fonds presque gris), « franc » teinte tout l'écran dans la palette,
-// « intense » va jusqu'au bout (fonds, cartes, texte, traits, barres, boutons, connexion, niveaux, tout dans ses teintes).
-const LVL = { sobre: { nc: 0, pull: 0, sys: true }, franc: { nc: .024, pull: .3, sys: false }, intense: { nc: .045, pull: .5, sys: false } };
+// Principe (choix de Pierre) : en clair, la base de l'appli reste blanche avec des cartes neutres ; en sombre, le fond prend
+// une couleur profonde de la palette. Ce qui change vraiment d'une palette à l'autre : les couleurs secondaires
+// (marque, boutons, barres, écran de connexion, les quatre niveaux). « Couleurs » dose ces couleurs et le fond sombre.
+const LVL = { sobre: { pull: 0, sys: true, boost: 1 }, franc: { pull: .3, sys: false, boost: 1.08 }, intense: { pull: .5, sys: false, boost: 1.18 } };
 function derive(p, lv) {
-  if (p.f === 'mine') lv = 'sobre';                         // une palette retouchée à la main garde exactement ses couleurs
-  const V = LVL[lv] || LVL.franc, k = lv === 'intense' ? 2 : lv === 'franc' ? 1 : 0, B = lch(p.b), warm = B.c > .05;
-  let nh = p.nh, nc = p.nc;
-  if (p.bg) { const g = lch(p.bg); if (nh == null) nh = g.h; if (nc == null) nc = Math.min(g.c, .03); }
-  if (nh == null) nh = B.h; if (nc == null) nc = .01;
-  if (k === 2 && warm) nh = B.h;                             // intense : les gris prennent la teinte de la marque
-  nc = Math.max(nc, V.nc);
+  if (p.f === 'mine') lv = 'franc';
+  const V = LVL[lv] || LVL.franc, k = lv === 'intense' ? 2 : lv === 'franc' ? 1 : 0, B = lch(p.b), warm = B.c > .05, bh = warm ? B.h : (p.nh != null ? p.nh : B.h);
   const R = {}, sys = V.sys ? SYS[p.f] || {} : {};
-  for (const r in ROLE) R[r] = roleColor(r, B, p[r], sys[r], V.pull);
-  const L = {}, D = {}, srcBg = p.bg ? lch(p.bg) : null;
-  // ----- Clair : fonds, cartes, texte, traits
-  L.bg = (k === 0 ? p.bg || mk(.968, nc, nh) : k === 1 ? (srcBg ? mk(clamp(srcBg.l, .94, .972), Math.max(srcBg.c, nc), srcBg.h) : mk(.958, nc, nh)) : mk(.932, nc, nh)).toUpperCase();
-  const gb = lch(L.bg);
-  L.panel = (k === 0 ? p.panel || '#FFFFFF' : k === 1 ? p.panel || mk(.993, nc * .3, gb.h) : mk(.984, nc * .4, gb.h)).toUpperCase();
-  const inkSrc = p.ink && k === 0 ? p.ink : mk(.2 + k * .02, [Math.min(nc * 2.5, .035), .045, .065][k], warm && k ? B.h : nh);
-  L.ink = fit(inkSrc, [L.bg, L.panel], 7.5, -1);
-  L.mute = fit(mk(.53, Math.min(nc * [2, 1.7, 1.5][k], .07), gb.h), [L.bg, L.panel], 4.6, -1);
-  L.line = rgba(L.ink, [.1, .12, .14][k]);
-  const nc2 = Math.min(nc * 1.25, .06);
-  L.track = mk(gb.l - .045, nc2, gb.h); L.soft = mk(gb.l - .018, nc, gb.h); L.bar = mk(gb.l - .13, nc2, gb.h); L['seg-on'] = L.panel;
-  // ----- Boutons foncés : la couleur de la palette en profondeur (plus seulement du noir)
-  L.inv = (p.i || (k === 0 ? L.ink : mk(.3 + k * .015, Math.min(B.c * [0, .55, .8][k], [0, .09, .13][k]), B.h))).toUpperCase(); const gi = lch(L.inv);
+  for (const r in ROLE) R[r] = roleColor(r, B, p[r], sys[r], V.pull, V.boost);
+  const L = {}, D = {};
+  // ----- Clair : base blanche, cartes neutres, texte noir légèrement accordé
+  L.bg = mk(.973, .003, bh); L.panel = '#FFFFFF';
+  L.ink = fit(mk(.2, .012, bh), [L.bg, L.panel], 7.5, -1);
+  L.mute = fit(mk(.53, .01, bh), [L.bg, L.panel], 4.6, -1);
+  L.line = rgba(L.ink, .1);
+  L.track = mk(.928, .004, bh); L.soft = mk(.955, .003, bh); L.bar = mk(.845, .006, bh); L['seg-on'] = L.panel;
+  // ----- Boutons foncés : sobre = presque noir, franc et intense = la couleur de la palette en profondeur
+  L.inv = (p.i && k ? p.i : k === 0 ? (p.i || L.ink) : mk(.3 + k * .015, Math.min(B.c * [0, .6, .85][k], [0, .1, .14][k]), bh)).toUpperCase(); const gi = lch(L.inv);
   L['on-inv'] = '#FFFFFF';
   L['inv-mute'] = fit(mk(.78, Math.min(gi.c * .6 + .01, .06), gi.h), L.inv, 4.6, 1);
   // ----- Écran de connexion (le même en clair et en sombre)
   const pn = p.night ? lch(p.night) : null;
-  const nb = k === 2 ? { l: pn ? clamp(pn.l, .2, .3) : .25, c: Math.min(.12, Math.max(.08, B.c * .7)), h: B.h }
-    : k === 1 ? (pn ? { l: pn.l, c: Math.max(pn.c, Math.min(.07, B.c * .5 + .01)), h: pn.c > .02 ? pn.h : B.h } : { l: .22, c: Math.min(.08, B.c * .5 + .01), h: warm ? B.h : nh })
-    : (pn || { l: .21, c: Math.min(.055, B.c * .35 + .01), h: warm ? B.h : nh });
+  const nb = k === 2 ? { l: pn ? clamp(pn.l, .2, .3) : .25, c: Math.min(.13, Math.max(.08, B.c * .75)), h: bh }
+    : k === 1 ? (pn ? { l: pn.l, c: Math.max(pn.c, Math.min(.075, B.c * .5 + .01)), h: pn.c > .02 ? pn.h : bh } : { l: .22, c: Math.min(.08, B.c * .5 + .01), h: bh })
+    : (pn || { l: .21, c: Math.min(.055, B.c * .35 + .01), h: bh });
   const N = { night: (k === 0 && p.night ? p.night : mk(nb.l, nb.c, nb.h)).toUpperCase() };
   N['night-2'] = mk(nb.l + .075, nb.c, nb.h); N['night-line'] = mk(nb.l + .12, nb.c, nb.h);
   N['night-mute'] = fit(mk(.8, Math.min(nb.c * .6 + .01, .06), nb.h), [N.night, N['night-2']], 4.6, 1); N['night-ink'] = '#FFFFFF';
   Object.assign(L, N);
   // ----- Marque et niveaux
-  [L.brand, L['on-brand']] = solid(p.b); L['brand-text'] = fit(L.brand, L.bg, 4.6, -1);
-  L['brand-tint'] = mk(.94 - k * .015, Math.min(B.c * (.3 + k * .1), .05 + k * .015), B.h); L['brand-ink'] = fit(mk(.32, Math.min(B.c * .8, .13), B.h), L['brand-tint'], 7.2, -1);
+  const bb = k ? mk(B.l, Math.min(B.c * V.boost, .32), B.h) : p.b;
+  [L.brand, L['on-brand']] = solid(bb); L['brand-text'] = fit(L.brand, L.bg, 4.6, -1);
+  L['brand-tint'] = mk(.94 - k * .012, Math.min(B.c * (.3 + k * .1), .05 + k * .015), B.h); L['brand-ink'] = fit(mk(.32, Math.min(B.c * .8, .13), B.h), L['brand-tint'], 7.2, -1);
   role(L, 'go', 'g', R.go, false); role(L, 'sky', 'b', R.sky, false); role(L, 'sun', 'y', R.sun, false); role(L, 'rec', 'r', R.rec, false);
-  // ----- Sombre
-  const srcBgD = p.bgD ? lch(p.bgD) : null;
-  D.bg = (k === 0 ? p.bgD || mk(.155, Math.min(nc * 1.3, .03), nh) : k === 1 ? (srcBgD ? mk(clamp(srcBgD.l, .14, .2), Math.max(srcBgD.c, .025), srcBgD.c > .015 ? srcBgD.h : nh) : mk(.165, .028, nh)) : mk(.19, .048, nh)).toUpperCase();
+  // ----- Sombre : un fond profond dans la couleur de la palette
+  const dc = [.022, .045, .07][k], dl = [.165, .18, .2][k];
+  D.bg = (k === 0 && p.bgD ? p.bgD : mk(dl, Math.min(dc, warm ? dc : .02), bh)).toUpperCase();
   const gd = lch(D.bg);
-  D.panel = (k === 0 && p.panelD ? p.panelD : mk(gd.l + .055, Math.min(gd.c + .006, .06), gd.h)).toUpperCase();
-  D.ink = fit(k === 0 && p.inkD ? p.inkD : mk(.95, Math.min(nc * .6, .03), nh), [D.bg, D.panel], 7.5, 1);
-  D.mute = fit(mk(.72, Math.min(nc * 1.3, .05), gd.h), [D.bg, D.panel], 4.6, 1);
-  D.line = 'rgba(255,255,255,' + [.09, .1, .12][k] + ')';
-  const dc = Math.min(gd.c + .005, .06);
-  D.track = mk(gd.l + .12, dc, gd.h); D.soft = mk(gd.l + .09, dc, gd.h); D.bar = mk(gd.l + .18, dc, gd.h); D['seg-on'] = D.bar;
-  D.inv = D.ink; D['on-inv'] = D.bg; D['inv-mute'] = fit(mk(.5, Math.min(nc * 1.5, .05), nh), D.inv, 4.6, -1);
+  D.panel = (k === 0 && p.panelD ? p.panelD : mk(gd.l + .055, Math.min(gd.c + .006, .08), gd.h)).toUpperCase();
+  D.ink = fit(k === 0 && p.inkD ? p.inkD : mk(.955, Math.min(gd.c * .3, .02), gd.h), [D.bg, D.panel], 7.5, 1);
+  D.mute = fit(mk(.73, Math.min(gd.c * .6 + .005, .05), gd.h), [D.bg, D.panel], 4.6, 1);
+  D.line = 'rgba(255,255,255,.1)';
+  const dcc = Math.min(gd.c + .006, .08);
+  D.track = mk(gd.l + .12, dcc, gd.h); D.soft = mk(gd.l + .09, dcc, gd.h); D.bar = mk(gd.l + .18, dcc, gd.h); D['seg-on'] = D.bar;
+  D.inv = D.ink; D['on-inv'] = D.bg; D['inv-mute'] = fit(mk(.5, Math.min(gd.c, .05), gd.h), D.inv, 4.6, -1);
   Object.assign(D, N);
-  const bd = p.bD ? lch(p.bD) : { l: clamp(B.l + .04, .45, .85), c: B.c, h: B.h };
+  const bd = p.bD ? lch(p.bD) : { l: clamp(B.l + .04, .45, .85), c: Math.min(B.c * V.boost, .32), h: B.h };
   [D.brand, D['on-brand']] = solid(p.bD || mk(bd.l, bd.c, bd.h));
   D['brand-text'] = fit(mk(Math.max(bd.l, .78), Math.min(bd.c, .14), bd.h), D.bg, 4.6, 1);
-  D['brand-tint'] = mk(.28 + k * .01, Math.min(bd.c * (.35 + k * .1), .06 + k * .015), bd.h); D['brand-ink'] = fit(mk(.9, Math.min(bd.c * .4, .06), bd.h), D['brand-tint'], 7.2, 1);
+  D['brand-tint'] = mk(gd.l + .1, Math.min(bd.c * (.35 + k * .1), .06 + k * .015), bd.h); D['brand-ink'] = fit(mk(.9, Math.min(bd.c * .4, .06), bd.h), D['brand-tint'], 7.2, 1);
   role(D, 'go', 'g', R.go, true); role(D, 'sky', 'b', R.sky, true); role(D, 'sun', 'y', R.sun, true); role(D, 'rec', 'r', R.rec, true);
   return { light: L, dark: D };
 }
@@ -513,7 +552,25 @@ function paintStage() {
   frames.forEach(f => f.el.addEventListener('load', () => setTimeout(() => f.el.classList.add('ok'), 1500)));
   size(); for (let i = 0; i < S.n; i++) paintSlot(i); paintAct();
 }
-function paintAct() { document.querySelectorAll('.slot').forEach((s, i) => s.classList.toggle('act', i === S.act)); }
+function paintAct() { document.querySelectorAll('.slot').forEach((s, i) => s.classList.toggle('act', i === S.act)); paintDock(); }
+function paintDock() {
+  const p = get(S.slots[S.act]); if (!p) return;
+  $('d-tag').textContent = 'ABC'[S.act]; $('d-nm').textContent = p.n; $('d-src').textContent = p.src;
+  [0, 1].forEach(k => { const b = $('d-h' + k), on = !!(S.votes[p.id] || [])[k]; b.setAttribute('aria-pressed', String(on)); b.innerHTML = HEART + esc(S.names[k] || ''); });
+}
+const openLib = () => { document.body.classList.add('lib'); $('ed').hidden = true; $('code').hidden = true; $('recap').hidden = true; };
+$('lib-x').addEventListener('click', () => document.body.classList.remove('lib'));
+$('d-lib').addEventListener('click', openLib); $('d-name').addEventListener('click', openLib);
+$('d-recap').addEventListener('click', () => $('recap-btn').click());
+$('d-prev').addEventListener('click', () => step(S.act, -1)); $('d-next').addEventListener('click', () => step(S.act, 1));
+[0, 1].forEach(k => $('d-h' + k).addEventListener('click', () => vote(S.slots[S.act], k)));
+$('d-ed').addEventListener('click', () => { edBase = null; fillEd(); $('ed').hidden = false; $('code').hidden = true; $('recap').hidden = true; document.body.classList.remove('lib'); });
+$('d-cp').addEventListener('click', () => { $('code-txt').value = cssOf(get(S.slots[S.act])); $('code').hidden = false; $('ed').hidden = true; $('recap').hidden = true; document.body.classList.remove('lib'); });
+// Toucher l'intérieur d'un téléphone le sélectionne aussi
+addEventListener('blur', () => setTimeout(() => {
+  const i = frames.findIndex(f => f.el === document.activeElement);
+  if (i >= 0 && i !== S.act) { S.act = i; save(); paintAct(); paintCards(); if (!$('ed').hidden) fillEd(); }
+}, 0));
 function paintSlot(i) {
   const s = document.querySelector('.slot[data-i="' + i + '"]'); if (!s) return;
   const p = get(S.slots[i]) || get('vert') || LIB[0]; if (!p) return;
@@ -525,6 +582,7 @@ function paintSlot(i) {
   s.querySelector('[data-sw]').innerHTML = SWK.map((k, j) => '<i style="background:' + t[k] + '" title="' + SWN[j] + ' ' + t[k] + '"></i>').join('');
   s.querySelectorAll('.hv').forEach(b => { const k = +b.dataset.p, on = !!(S.votes[p.id] || [])[k]; b.setAttribute('aria-pressed', String(on)); b.innerHTML = HEART + esc(S.names[k] || ''); b.setAttribute('aria-label', (on ? 'Retirer le vote de ' : 'Vote de ') + (S.names[k] || '')); });
   const c = s.querySelector('[data-chk]'); c.classList.toggle('warn', pb.length > 0);
+  if (i === S.act) paintDock();
   c.textContent = pb.length ? pb.length + ' contraste' + (pb.length > 1 ? 's' : '') + ' un peu faible' + (pb.length > 1 ? 's' : '') + ' : ' + pb.slice(0, 2).join(' ; ') + (pb.length > 2 ? '…' : '') : 'Lisible partout, en clair et en sombre.';
   send(i);
 }
@@ -535,8 +593,8 @@ function send(i) {
 }
 function size() {
   const st = $('stage'), w = st.clientWidth - 8, gap = 18, col = (w - gap * (S.n - 1)) / S.n;
-  const narrow = matchMedia('(max-width: 1000px)').matches, h = innerHeight - (narrow ? 250 : 290);
-  const s = Math.max(narrow ? .5 : .55, Math.min(1, (col - 10) / 390, h / 844));
+  const phone = matchMedia('(max-width: 700px)').matches, narrow = matchMedia('(max-width: 1000px)').matches, h = innerHeight - (narrow ? 250 : 290);
+  const s = phone ? clamp((st.clientWidth - 8 * (S.n - 1)) / S.n / 390, .2, 1) : Math.max(narrow ? .5 : .55, Math.min(1, (col - 10) / 390, h / 844));
   st.style.setProperty('--s', s.toFixed(4));
 }
 const ro = new ResizeObserver(size); ro.observe($('stage'));
@@ -623,7 +681,7 @@ function paintRecap() {
     '<section><h3><i style="--pc:var(--p1)"></i>' + esc(N[0]) + ' seulement <small>' + g.one.length + '</small></h3>' + list(g.one, 'Aucune pour l’instant.') + '</section>' +
     '<section><h3><i style="--pc:var(--p2)"></i>' + esc(N[1]) + ' seulement <small>' + g.two.length + '</small></h3>' + list(g.two, 'Aucune pour l’instant.') + '</section>';
 }
-$('recap-btn').addEventListener('click', () => { $('recap').hidden = false; $('ed').hidden = true; $('code').hidden = true; paintRecap(); });
+$('recap-btn').addEventListener('click', () => { document.body.classList.remove('lib'); $('recap').hidden = false; $('ed').hidden = true; $('code').hidden = true; paintRecap(); });
 $('recap-x').addEventListener('click', () => { $('recap').hidden = true; });
 $('recap-body').addEventListener('click', e => {
   const b = e.target.closest('button'), r = e.target.closest('.rc'); if (!b || !r) return;
@@ -722,7 +780,7 @@ $('mode').addEventListener('click', e => {
 $('lvl').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || b.dataset.v === S.lvl) return; S.lvl = b.dataset.v; save(); paintSeg();
   for (let i = 0; i < S.n; i++) paintSlot(i); paintCards(); paintRecap(); hash();
-  toast({ sobre: 'Sobre : fonds presque neutres, comme la source', franc: 'Franc : tout l’écran prend les teintes de la palette', intense: 'Intense : la palette partout, à fond' }[S.lvl]);
+  toast({ sobre: 'Sobre : couleurs de la source, boutons presque noirs', franc: 'Franc : couleurs secondaires plus vives, fond sombre coloré', intense: 'Intense : couleurs secondaires et fond sombre à fond' }[S.lvl]);
 });
 $('linked').addEventListener('click', () => { S.linked = !S.linked; save(); paintSeg(); });
 $('screens').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) goScreen(b.dataset.v); });
