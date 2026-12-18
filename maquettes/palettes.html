@@ -583,24 +583,27 @@ const ROLEN = { b: ['Marque', 'couleur principale, accents, serviteur'], i: ['Bo
   sky: ['Oreille', 'niveau « à l’oreille »'], sun: ['Paroles', 'niveau « les paroles »'], rec: ['Présence', 'présence, enregistrer, raté'], go: ['Réussi', 'validé, par cœur'] };
 const DEEP = ['Marque profonde', null];
 const OPT = {
-  b: [['Vert studio', '#007A55'], ['Émeraude', '#047857'], ['Sapin', '#1F6F4A'], ['Jade', '#0F8A6E'], ['Sauge', '#4F7D5C'], ['Olive', '#5E6B1F'], ['Menthe', '#0E8F7E'], ['Sarcelle', '#0B7285'],
-      ['Bleu', '#2459D6'], ['Lapis', '#1F4AA8'], ['Violet', '#6D4BC3'], ['Prune', '#7A2E6E'], ['Bordeaux', '#8E1F3F'], ['Or', '#B8862B'], ['Terracotta', '#B5552B'], ['Ardoise', '#3E5468']],
+  b: [['Vert studio', '#007A55'], ['Sapin', '#1F6F4A'], ['Sarcelle', '#0B7285'], ['Pétrole', '#0E5E6F'], ['Azur', '#0369A1'], ['Bleu', '#2459D6'], ['Lapis', '#1F4AA8'], ['Marine', '#1E3A6E'],
+      ['Indigo', '#4338CA'], ['Violet', '#6D4BC3'], ['Prune', '#7A2E6E'], ['Framboise', '#B0275B'], ['Bordeaux', '#8E1F3F'], ['Rouge', '#B3261E'], ['Terracotta', '#B5552B'], ['Cuivre', '#A25A2A'],
+      ['Or', '#B8862B'], ['Moutarde', '#9A7B12'], ['Olive', '#5E6B1F'], ['Brun', '#6B4A2E'], ['Ardoise', '#3E5468'], ['Anthracite', '#2E3238']],
   i: [['Encre', '#101418'], ['Nuit', '#14244A'], ['Sapin profond', '#0F3B2C'], ['Bordeaux profond', '#4E0E20'], ['Brun', '#2B1D12'], ['Ardoise', '#1F2A33'], ['Prune', '#2A1638'], DEEP],
   n: [['Encre', '#101418'], ['Nuit', '#14244A'], ['Sapin profond', '#0F3B2C'], ['Bordeaux profond', '#4E0E20'], ['Brun', '#2B1D12'], ['Ardoise', '#1F2A33'], ['Prune', '#2A1638'], DEEP],
   sky: [['Bleu', '#3D7BFF'], ['Azur', '#0EA5E9'], ['Indigo', '#4F46E5'], ['Violet', '#8257E6'], ['Lavande', '#9B87F5'], ['Bleu ardoise', '#5B7DB1'], ['Cyan', '#0891B2']],
   sun: [['Ambre', '#FFB020'], ['Miel', '#E3A92C'], ['Soleil', '#FACC15'], ['Abricot', '#FB923C'], ['Corail', '#FF8A5C'], ['Sable', '#DDB47A'], ['Ocre', '#C8961E']],
   rec: [['Rouge', '#D9342B'], ['Vermillon', '#C9401F'], ['Cerise', '#E11D48'], ['Grenat', '#A4262C'], ['Corail', '#EF5A4C'], ['Brique', '#B5452B'], ['Framboise', '#D6336C']],
-  go: [['Vert studio', '#007A55'], ['Émeraude', '#047857'], ['Feuille', '#357D26'], ['Jade', '#0F8A6E'], ['Menthe', '#059669'], ['Olive', '#5E7A1F'], ['Sapin', '#1F6F4A']]
+  // Réussi : par défaut la même couleur que la marque (dans Vert studio, marque et réussi sont le même vert)
+  go: [['Comme la marque', null], ['Vert studio', '#007A55'], ['Émeraude', '#047857'], ['Feuille', '#357D26'], ['Jade', '#0F8A6E'], ['Olive', '#5E7A1F'], ['Sarcelle', '#0B7285'], ['Bleu', '#2459D6']]
 };
+// La couleur principale change dans presque toutes : seules les trois dernières gardent le vert, pour comparer
 const DECL = [
-  ['0003000', 'Oreille violette'], ['0002000', 'Oreille indigo'], ['0001000', 'Oreille azur'], ['0004000', 'Oreille lavande'], ['0006000', 'Oreille cyan'],
-  ['0000100', 'Paroles miel'], ['0000400', 'Paroles corail'], ['0000300', 'Paroles abricot'], ['0000200', 'Paroles soleil'], ['0000500', 'Paroles sable'],
-  ['0000020', 'Présence cerise'], ['0000010', 'Présence vermillon'], ['0000030', 'Présence grenat'], ['0000060', 'Présence framboise'],
-  ['0110000', 'Boutons nuit'], ['0220000', 'Boutons sapin'], ['0550000', 'Boutons ardoise'], ['0440000', 'Boutons brun'], ['0770000', 'Boutons dans le vert'],
-  ['0004540', 'Studio doux'], ['0003110', 'Studio chaud'], ['0551260', 'Studio froid'], ['0332130', 'Studio liturgique'], ['0113000', 'Studio nuit'],
-  ['1000001', 'Vert émeraude'], ['2220006', 'Vert sapin'], ['3000003', 'Vert jade'], ['4000500', 'Vert sauge'], ['5000105', 'Vert olive'], ['6000004', 'Vert menthe'],
-  ['7000002', 'Studio sarcelle'], ['8003000', 'Studio bleu'], ['9113000', 'Studio lapis'], ['a000000', 'Studio violet'], ['b660000', 'Studio prune'],
-  ['c330110', 'Studio bordeaux'], ['d110400', 'Studio or'], ['e440020', 'Studio terracotta'], ['f550000', 'Studio ardoise']];
+  ['1220000', 'Sapin'], ['2000000', 'Sarcelle'], ['2550200', 'Sarcelle et ardoise'], ['3550000', 'Pétrole'], ['3114000', 'Pétrole et nuit'],
+  ['4004000', 'Azur'], ['4553100', 'Azur et ardoise'], ['5003000', 'Bleu'], ['5113110', 'Bleu nuit'], ['6113000', 'Lapis'], ['6114100', 'Lapis doux'],
+  ['7003100', 'Marine'], ['7550400', 'Marine et ardoise'], ['8006000', 'Indigo'], ['8776000', 'Indigo profond'], ['9001000', 'Violet'], ['9661020', 'Violet et prune'],
+  ['a661000', 'Prune'], ['a004500', 'Prune douce'], ['b000010', 'Framboise'], ['b331010', 'Framboise et bordeaux'], ['c330110', 'Bordeaux'], ['c332150', 'Bordeaux liturgique'],
+  ['d440140', 'Rouge'], ['d332140', 'Rouge et bordeaux'], ['e440020', 'Terracotta'], ['e445020', 'Terracotta et ardoise'], ['f440020', 'Cuivre'], ['f115020', 'Cuivre et nuit'],
+  ['g110400', 'Or et nuit'], ['g330400', 'Or et bordeaux'], ['h440400', 'Moutarde'], ['h555400', 'Moutarde et ardoise'], ['i440100', 'Olive'], ['j440100', 'Brun'], ['j334100', 'Brun et bordeaux'],
+  ['k550000', 'Ardoise'], ['k553400', 'Ardoise chaude'], ['l000000', 'Anthracite'], ['l002200', 'Anthracite vif'],
+  ['0003110', 'Vert, autres chauds'], ['0551260', 'Vert, autres froids'], ['0004540', 'Vert, autres doux']];
 function vIdx(id) {
   const a = [...id.slice(1)].map(c => parseInt(c, 36));
   return a.length === 7 && a.every((x, k) => x >= 0 && x < OPT[OKEYS[k]].length) ? a : null;
@@ -629,7 +632,9 @@ function compose(a) {
     N['night-mute'] = fit(mk(.8, Math.min(nb.c * .6 + .01, .06), nb.h), [N.night, N['night-2']], 4.6, 1); N['night-ink'] = '#FFFFFF';
     Object.assign(L, N); Object.assign(D, N);
   }
-  [['sky', 'b', si], ['sun', 'y', ui], ['rec', 'r', ri], ['go', 'g', gi]].forEach(([k, sh, x]) => { if (x) { role(L, k, sh, OPT[k][x][1], false); role(D, k, sh, OPT[k][x][1], true); } });
+  [['sky', 'b', si], ['sun', 'y', ui], ['rec', 'r', ri]].forEach(([k, sh, x]) => { if (x) { role(L, k, sh, OPT[k][x][1], false); role(D, k, sh, OPT[k][x][1], true); } });
+  const goHex = gi ? OPT.go[gi][1] : bi ? OPT.b[bi][1] : null;   // réussi suit la marque, sauf choix contraire
+  if (goHex) { role(L, 'go', 'g', goHex, false); role(D, 'go', 'g', goHex, true); }
   return { light: L, dark: D };
 }
 function getV(id, name, fam) {
@@ -825,7 +830,7 @@ function paintCmp() {
   const brand = OPT.b[cmpA[0]][1];
   $('cmp-slot').textContent = 'ABC'[S.act]; $('cmp-name').textContent = vName(cmpA);
   $('cmp-rows').innerHTML = OKEYS.map((k, j) => '<div class="crow"><span><b>' + ROLEN[k][0] + '</b><em>' + esc(OPT[k][cmpA[j]][0]) + '</em><small>' + ROLEN[k][1] + '</small></span><div class="sws">' +
-    OPT[k].map((o, x) => { const c = o[1] || deepOf(brand); return '<button class="swb" data-k="' + j + '" data-x="' + x + '" style="--c:' + c + '" aria-pressed="' + (cmpA[j] === x) + '" title="' + esc(o[0]) + '" aria-label="' + ROLEN[k][0] + ' : ' + esc(o[0]) + '"></button>'; }).join('') + '</div></div>').join('');
+    OPT[k].map((o, x) => { const c = o[1] || (k === 'go' ? brand : deepOf(brand)); return '<button class="swb" data-k="' + j + '" data-x="' + x + '" style="--c:' + c + '" aria-pressed="' + (cmpA[j] === x) + '" title="' + esc(o[0]) + '" aria-label="' + ROLEN[k][0] + ' : ' + esc(o[0]) + '"></button>'; }).join('') + '</div></div>').join('');
 }
 function cmpApply() { const id = cmpA.every(x => !x) ? 'vert' : vId(cmpA); if (get(id)) apply(S.act, id); paintCmp(); }
 function openCmp() {
@@ -838,8 +843,8 @@ $('cmp-x').addEventListener('click', () => { $('cmp').hidden = true; });
 $('cmp-reset').addEventListener('click', () => { cmpA = [0, 0, 0, 0, 0, 0, 0]; cmpApply(); });
 $('cmp-mix').addEventListener('click', () => {
   const rnd = n => Math.floor(Math.random() * n);
-  cmpA = OKEYS.map((k, j) => j === 0 ? cmpA[0] : (Math.random() < .35 ? 0 : rnd(OPT[k].length)));
-  cmpApply(); toast('Couleurs secondaires mélangées, la marque reste ' + OPT.b[cmpA[0]][0]);
+  cmpA = OKEYS.map((k, j) => j === 0 ? 1 + rnd(OPT.b.length - 1) : (k === 'go' || Math.random() < .35 ? 0 : rnd(OPT[k].length)));
+  cmpApply(); toast('Nouvelle couleur principale : ' + OPT.b[cmpA[0]][0]);
 });
 $('cmp-save').addEventListener('click', () => {
   const id = cmpA.every(x => !x) ? 'vert' : vId(cmpA), p = get(id); if (!p || id === 'vert') { toast('C’est Vert studio tel quel'); return; }
@@ -982,7 +987,7 @@ async function existing() {
   S.rand.forEach(get);
   readHash();
   // Une fois : Pierre veut d'abord les thèmes sobres et les déclinaisons de Vert studio
-  if (!S.v3) { S.v3 = 1; S.lvl = 'sobre'; S.fam = 'declin'; S.slots = ['vert', 'v0003000', 'v0000400']; save(); }
+  if (!S.v4) { S.v3 = S.v4 = 1; S.lvl = 'sobre'; S.fam = 'declin'; S.slots = ['vert', 'v5003000', 'vc330110']; save(); }
   S.slots = S.slots.map(id => get(id) ? id : (LIB[0] && LIB[0].id));
   while (S.slots.length < 3) S.slots.push(LIB[S.slots.length].id);
   if (S.act >= S.n) S.act = 0;
