@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier de palettes Studio</title>
+<meta name="claude:search" content="Atelier interactif pour choisir la couleur d'une application mobile : chaque palette est appliquée en direct sur la vraie maquette, avec un, deux ou trois téléphones côte à côte, en clair ou en sombre. Une centaine de palettes (Tailwind, Radix, Material, Catppuccin, Nord, Flat UI, Coolors, Color Hunt…), des favoris à deux, un générateur au hasard et un réglage fin couleur par couleur. Comparateur de thèmes, nuancier, essayeur de couleurs.">
+<meta name="studio-base" content="">
+<link rel="icon" href="../img/icons/favicon-32.png" sizes="32x32" type="image/png">
+<style>
+/* Atelier de palettes : essaie n'importe quelle palette sur la VRAIE maquette studio.html (1, 2 ou 3 téléphones).
+   Chaque palette est traduite en toutes les variables de teintes.css (clair + sombre) puis envoyée au téléphone.
+   La palette retenue se copie (bouton « Code ») sous forme de bloc prêt à coller dans teintes.css. */
+@font-face { font-family: 'Instrument Sans'; src: url('../fonts/instrument-sans-latin-var.woff2') format('woff2'), url('fonts/instrument-sans-latin-var.woff2') format('woff2'); font-weight: 400 700; }
+:root { color-scheme: light; --bg: #E9E9E5; --panel: #FFFFFF; --ink: #141414; --mute: #5E5E59; --line: rgba(0,0,0,.11); --soft: #F3F3F0; --acc: #141414; --on-acc: #FFFFFF; --p1: #D6304B; --p2: #2F55D4; }
+:root[data-mode="dark"] { color-scheme: dark; --bg: #0D0D0D; --panel: #1A1A1A; --ink: #F1F1EE; --mute: #A3A39D; --line: rgba(255,255,255,.12); --soft: #242424; --acc: #F1F1EE; --on-acc: #111111; --p1: #FF6E83; --p2: #8098FF; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 500 15px/1.45 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: -.005em; overflow-x: clip; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--p2); outline-offset: 2px; }
+.top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 22px; padding: 16px 20px 8px; max-width: 1820px; margin: 0 auto; }
+h1 { font-size: clamp(28px, 3.2vw, 38px); line-height: 1.05; letter-spacing: -.04em; margin: 0; font-weight: 700; flex: none; }
+.lead { color: var(--mute); margin: 0; max-width: 78ch; flex: 1 1 360px; }
+.bar { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--line); }
+.bar > div { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 10px 20px; max-width: 1820px; margin: 0 auto; }
+.seg { display: inline-flex; background: var(--panel); border-radius: 12px; padding: 3px; box-shadow: 0 0 0 1px var(--line); flex: none; }
+.seg button { border: 0; background: none; height: 38px; min-width: 44px; padding: 0 12px; border-radius: 9px; font-weight: 650; font-size: 14px; }
+.seg button[aria-pressed="true"] { background: var(--acc); color: var(--on-acc); }
+.lbl { font-size: 13px; color: var(--mute); font-weight: 650; }
+.grp { display: flex; align-items: center; gap: 8px; flex: none; }
+#screens { display: flex; gap: 6px; overflow-x: auto; flex: 1 1 260px; scrollbar-width: none; padding: 2px; }
+#screens::-webkit-scrollbar { display: none; }
+.chip { flex: none; height: 34px; padding: 0 12px; border: 0; border-radius: 10px; background: var(--panel); box-shadow: 0 0 0 1px var(--line); font-weight: 650; font-size: 13.5px; white-space: nowrap; }
+.chip[aria-pressed="true"] { background: var(--acc); color: var(--on-acc); box-shadow: none; }
+.sw-tog { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border: 0; border-radius: 12px; background: var(--panel); box-shadow: 0 0 0 1px var(--line); font-weight: 650; font-size: 14px; }
+.sw-tog i { width: 30px; height: 18px; border-radius: 9px; background: var(--line); position: relative; transition: background .2s; }
+.sw-tog i::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--panel); box-shadow: 0 1px 2px rgba(0,0,0,.3); transition: transform .2s; }
+.sw-tog[aria-checked="true"] i { background: var(--acc); }
+.sw-tog[aria-checked="true"] i::after { transform: translateX(12px); }
+
+main { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 22px; padding: 16px 20px 40px; max-width: 1820px; margin: 0 auto; align-items: start; }
+#stage { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 4px 14px; justify-content: safe center; }
+.slot { flex: 0 0 auto; width: calc(390px * var(--s, .8) + 8px); scroll-snap-align: start; display: flex; flex-direction: column; gap: 8px; }
+.sh { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.tag { flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-weight: 700; background: var(--panel); box-shadow: 0 0 0 1px var(--line); }
+.slot.act .tag { background: var(--acc); color: var(--on-acc); box-shadow: none; }
+.nm { flex: 1; display: flex; flex-direction: column; line-height: 1.2; }
+.nm b { font-size: 17px; letter-spacing: -.02em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nm small { color: var(--mute); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ib { flex: none; width: 40px; height: 40px; border: 0; border-radius: 11px; background: var(--panel); box-shadow: 0 0 0 1px var(--line); font-size: 20px; line-height: 1; font-weight: 600; }
+.sw { display: flex; height: 22px; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+.sw i { flex: 1; }
+.ph { width: calc(390px * var(--s, .8)); height: calc(844px * var(--s, .8)); margin: 0 auto; border-radius: calc(48px * var(--s, .8)); overflow: hidden; background: var(--soft); box-shadow: 0 0 0 1px var(--line), 0 22px 44px -24px rgba(0,0,0,.45); transition: box-shadow .2s; }
+.slot.act .ph { box-shadow: 0 0 0 3px var(--acc), 0 22px 44px -24px rgba(0,0,0,.45); }
+.ph iframe { width: 390px; height: 844px; border: 0; display: block; transform: scale(var(--s, .8)); transform-origin: 0 0; opacity: 0; transition: opacity .25s; }
+.ph iframe.ok { opacity: 1; }
+.acts { display: flex; gap: 6px; flex-wrap: wrap; }
+.hv { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 12px 0 10px; border: 0; border-radius: 11px; background: var(--panel); box-shadow: 0 0 0 1px var(--line); font-weight: 650; font-size: 13.5px; color: var(--ink); }
+.hv svg { width: 18px; height: 18px; fill: none; stroke: var(--pc); stroke-width: 2; }
+.hv[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--pc); }
+.hv[aria-pressed="true"] svg { fill: var(--pc); }
+.gh { height: 38px; padding: 0 12px; border: 0; border-radius: 11px; background: var(--panel); box-shadow: 0 0 0 1px var(--line); font-weight: 650; font-size: 13.5px; }
+.acts .gh:first-of-type { margin-left: auto; }
+.chk { margin: 0; font-size: 13px; color: var(--mute); }
+.chk.warn { color: var(--p1); }
+.legend { color: var(--mute); font-size: 13px; text-align: center; margin: 2px 0 0; }
+
+aside { position: sticky; top: 72px; max-height: calc(100vh - 84px); display: flex; flex-direction: column; background: var(--panel); border-radius: 18px; box-shadow: 0 0 0 1px var(--line); overflow: hidden; }
+.ah { padding: 14px 14px 10px; display: grid; gap: 10px; border-bottom: 1px solid var(--line); }
+.row { display: flex; gap: 8px; align-items: center; }
+input[type="search"], .ah input[type="text"], #ed input[type="text"] { height: 42px; width: 100%; padding: 0 12px; border-radius: 11px; border: 0; background: var(--soft); box-shadow: inset 0 0 0 1px var(--line); font-size: 16px; }
+.who { display: grid; grid-template-columns: auto 1fr 1fr; gap: 8px; align-items: center; }
+.who input { height: 38px !important; font-size: 15px !important; }
+.who label { display: flex; align-items: center; gap: 6px; }
+.who label i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--pc); }
+.btn { flex: none; height: 42px; padding: 0 14px; border: 0; border-radius: 11px; background: var(--acc); color: var(--on-acc); font-weight: 700; font-size: 14px; white-space: nowrap; }
+#fams { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px; }
+#fams::-webkit-scrollbar { display: none; }
+#fams .chip { height: 32px; font-size: 13px; }
+#fams .chip span { color: var(--mute); font-weight: 600; margin-left: 4px; }
+#fams .chip[aria-pressed="true"] span { color: inherit; opacity: .7; }
+#cards { overflow-y: auto; padding: 8px 10px 12px; display: grid; gap: 6px; align-content: start; }
+.card { position: relative; padding: 8px; border-radius: 13px; background: var(--soft); }
+.card.on { box-shadow: 0 0 0 2px var(--acc); }
+.pick { border: 0; background: none; padding: 0; text-align: left; display: grid; gap: 6px; width: 100%; }
+.pick .strip { margin-right: calc(var(--nb, 5) * 34px); }
+.strip { display: flex; height: 26px; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+.strip i { flex: 1; }
+.strip i:first-child { flex: 2.2; }
+.ct { display: flex; align-items: baseline; gap: 6px; line-height: 1.2; }
+.ct b { font-size: 14.5px; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ct small { color: var(--mute); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dots { display: inline-flex; gap: 2px; flex: none; }
+.dots i { width: 9px; height: 9px; border-radius: 50%; box-shadow: 0 0 0 1px var(--line); }
+.cb { display: flex; gap: 4px; position: absolute; top: 6px; right: 8px; }
+.cb button { width: 30px; height: 30px; border: 0; border-radius: 9px; background: var(--panel); box-shadow: 0 0 0 1px var(--line); font-weight: 700; font-size: 13px; display: grid; place-items: center; padding: 0; }
+.cb button[aria-pressed="true"] { background: var(--acc); color: var(--on-acc); box-shadow: none; }
+.cb .hv2 svg { width: 16px; height: 16px; fill: none; stroke: var(--pc); stroke-width: 2.2; }
+.cb .hv2[aria-pressed="true"] { background: var(--panel); box-shadow: 0 0 0 2px var(--pc); color: var(--ink); }
+.cb .hv2[aria-pressed="true"] svg { fill: var(--pc); }
+.empty { color: var(--mute); font-size: 14px; padding: 18px 8px; text-align: center; }
+.src { margin: 0; padding: 10px 14px 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--mute); }
+.src a { color: inherit; }
+
+.foot { max-width: 1820px; margin: 0 auto; padding: 0 20px 40px; color: var(--mute); font-size: 14px; }
+.foot p { max-width: 80ch; margin: 0 0 6px; }
+
+.sheet { position: fixed; z-index: 50; right: 16px; bottom: 16px; width: min(420px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; background: var(--panel); border-radius: 20px; box-shadow: 0 0 0 1px var(--line), 0 30px 60px -20px rgba(0,0,0,.5); padding: 16px; display: grid; gap: 12px; }
+.sheet[hidden] { display: none; }
+.sheet h2 { margin: 0; font-size: 20px; letter-spacing: -.02em; }
+.sheet .row { justify-content: space-between; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.fields label { display: flex; gap: 10px; align-items: center; padding: 6px; border-radius: 12px; background: var(--soft); cursor: pointer; }
+.fields input[type="color"] { flex: none; width: 44px; height: 44px; border: 0; border-radius: 10px; padding: 0; background: none; cursor: pointer; }
+.fields input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+.fields input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--line); }
+.fields span { display: flex; flex-direction: column; line-height: 1.2; font-weight: 650; font-size: 14px; }
+.fields small { color: var(--mute); font-weight: 500; font-size: 13px; }
+#code-txt { width: 100%; height: 280px; border: 0; border-radius: 12px; padding: 10px; background: var(--soft); box-shadow: inset 0 0 0 1px var(--line); font: 13px/1.45 ui-monospace, Menlo, monospace; resize: vertical; }
+.toast { position: fixed; z-index: 60; left: 50%; bottom: 22px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: var(--acc); color: var(--on-acc); padding: 10px 16px; border-radius: 12px; font-weight: 650; transition: .25s; max-width: calc(100vw - 32px); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 1000px) {
+  main { grid-template-columns: minmax(0, 1fr); }
+  aside { position: static; max-height: none; }
+  #cards { max-height: 70vh; }
+  #stage { justify-content: flex-start; }
+}
+@media (max-width: 600px) {
+  .top, .bar > div, main, .foot { padding-left: 12px; padding-right: 12px; }
+  .fields { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Atelier de palettes</h1>
+  <p class="lead">Chaque téléphone est la vraie maquette Studio. Touchez une palette à droite pour l’essayer dans le téléphone sélectionné ; les cœurs servent à voter à deux, « Ajuster » à retoucher chaque couleur.</p>
+</header>
+<div class="bar"><div>
+  <div class="grp"><span class="lbl">Téléphones</span><div class="seg" id="count"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button></div></div>
+  <div class="seg" id="mode"><button data-v="light">Clair</button><button data-v="dark">Sombre</button></div>
+  <button class="sw-tog" id="linked" role="switch" aria-checked="true"><i></i>Écrans liés</button>
+  <div id="screens" aria-label="Écran affiché"></div>
+</div></div>
+
+<main>
+  <div>
+    <div id="stage"></div>
+    <p class="legend">Pastilles, de gauche à droite : marque · boutons foncés · connexion · réussi · oreille · paroles · présence · fond. Flèches ← → : palette suivante dans le téléphone sélectionné.</p>
+  </div>
+  <aside>
+    <div class="ah">
+      <div class="who"><span class="lbl">Votes</span>
+        <label style="--pc:var(--p1)"><i></i><input type="text" id="name0" aria-label="Prénom de la personne 1" maxlength="14"></label>
+        <label style="--pc:var(--p2)"><i></i><input type="text" id="name1" aria-label="Prénom de la personne 2" maxlength="14"></label>
+      </div>
+      <div class="row"><input type="search" id="q" placeholder="Chercher : bleu, Nord, or…" aria-label="Chercher une palette"><button class="btn" id="rand">Au hasard</button></div>
+      <div id="fams" aria-label="Familles de palettes"></div>
+    </div>
+    <div id="cards"></div>
+    <p class="src">Sources : <a href="https://tailwindcss.com/docs/colors">Tailwind CSS</a>, <a href="https://www.radix-ui.com/colors">Radix Colors</a>, <a href="https://yeun.github.io/open-color/">Open Color</a>, <a href="https://m3.material.io/styles/color">Material Design</a>, <a href="https://catppuccin.com/palette">Catppuccin</a>, <a href="https://www.nordtheme.com">Nord</a>, <a href="https://draculatheme.com">Dracula</a>, <a href="https://ethanschoonover.com/solarized/">Solarized</a>, <a href="https://rosepinetheme.com">Rosé Pine</a>, <a href="https://github.com/morhetz/gruvbox">Gruvbox</a>, <a href="https://github.com/folke/tokyonight.nvim">Tokyo Night</a>, <a href="https://primer.style">GitHub Primer</a>, <a href="https://flatuicolors.com">Flat UI Colors</a>, <a href="https://coolors.co/palettes/trending">Coolors</a>, <a href="https://colorhunt.co">Color Hunt</a>, <a href="https://yourpalettes.pages.dev">YourPalettes</a>.</p>
+  </aside>
+</main>
+<div class="foot">
+  <p>Ce qui change d’une palette à l’autre : la couleur de marque, les fonds, les boutons foncés et l’écran de connexion. Les niveaux gardent leur sens (réussi, oreille, paroles, présence) ; l’atelier les déplace seulement quand ils se confondraient avec la marque, et chaque texte est recalculé pour rester lisible.</p>
+  <p>Quand vous avez choisi : bouton « Code » sous le téléphone, puis collez le bloc dans maquettes/teintes.css (ou envoyez-le moi).</p>
+</div>
+
+<div class="sheet" id="ed" hidden role="dialog" aria-label="Ajuster la palette">
+  <div class="row"><h2>Ajuster la palette <span id="ed-slot"></span></h2><button class="gh" id="ed-x">Fermer</button></div>
+  <input type="text" id="ed-n" aria-label="Nom de la palette" maxlength="40">
+  <div class="fields" id="ed-f"></div>
+  <div class="row"><button class="gh" id="ed-reset">Revenir à l’original</button><button class="btn" id="ed-save">Garder dans Mes palettes</button></div>
+</div>
+<div class="sheet" id="code" hidden role="dialog" aria-label="Code pour teintes.css">
+  <div class="row"><h2>Pour teintes.css</h2><button class="gh" id="code-x">Fermer</button></div>
+  <textarea id="code-txt" readonly aria-label="Bloc CSS de la palette"></textarea>
+  <div class="row"><small class="lbl">Ajoutez aussi son nom à --teintes, tout en haut du fichier.</small><button class="btn" id="code-cp">Copier</button></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const BASE = document.querySelector('meta[name=studio-base]').content;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+// ---------- Couleur : OKLCH, contrastes ----------
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+function rgbOf(h) { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) / 255); }
+const lin = c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4;
+const unl = c => c <= .0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - .055;
+function lch(hex) {
+  const [r, g, b] = rgbOf(hex).map(lin);
+  const l = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b), m = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b), s = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b);
+  const L = .2104542553 * l + .793617785 * m - .0040720468 * s, A = 1.9779984951 * l - 2.428592205 * m + .4505937099 * s, B = .0259040371 * l + .7827717662 * m - .808675766 * s;
+  let h = Math.atan2(B, A) * 180 / Math.PI; if (h < 0) h += 360;
+  return { l: L, c: Math.hypot(A, B), h };
+}
+function lab2rgb(L, c, h) {
+  const a = c * Math.cos(h * Math.PI / 180), b = c * Math.sin(h * Math.PI / 180);
+  const l = (L + .3963377774 * a + .2158037573 * b) ** 3, m = (L - .1055613458 * a - .0638541728 * b) ** 3, s = (L - .0894841775 * a - 1.291485548 * b) ** 3;
+  return [4.0767416621 * l - 3.3077115913 * m + .2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - .3413193965 * s, -.0041960863 * l - .7034186147 * m + 1.707614701 * s];
+}
+function mk(L, c, h) {
+  L = clamp(L, 0, 1); c = Math.max(0, c); let rgb = lab2rgb(L, c, h);
+  while (c > 0 && rgb.some(v => v < -.0005 || v > 1.0005)) { c = Math.max(0, c - .003); rgb = lab2rgb(L, c, h); }
+  return '#' + rgb.map(v => Math.round(clamp(unl(clamp(v, 0, 1)), 0, 1) * 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+const lum = hex => { const [r, g, b] = rgbOf(hex).map(lin); return .2126 * r + .7152 * g + .0722 * b; };
+const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+const dist = (a, b) => { const d = Math.abs(a - b) % 360; return Math.min(d, 360 - d); };
+const rgba = (hex, a) => 'rgba(' + rgbOf(hex).map(v => Math.round(v * 255)).join(',') + ',' + a + ')';
+// Assombrit (dir -1) ou éclaircit (dir 1) jusqu'au contraste voulu sur tous les fonds donnés
+function fit(hex, bgs, ratio, dir) {
+  bgs = [].concat(bgs); let { l, c, h } = lch(hex), out = hex.toUpperCase(), n = 0;
+  while (bgs.some(b => cr(out, b) < ratio) && n++ < 80 && l > 0 && l < 1) { l = clamp(l + dir * .012, 0, 1); out = mk(l, c, h); }
+  return out;
+}
+// Couleur pleine + texte posé dessus : garde la couleur si un texte blanc ou foncé passe, sinon l'assombrit à peine
+function solid(hex, min = 4.5) {
+  hex = hex.toUpperCase(); const w = '#FFFFFF', d = mk(.2, .03, lch(hex).h);
+  if (cr(w, hex) >= min) return [hex, w];
+  if (cr(d, hex) >= min && cr(w, hex) < 3.6) return [hex, d];
+  return [fit(hex, w, min, -1), w];
+}
+function onC(hex, min = 4.5) { const w = '#FFFFFF', d = mk(.2, .03, lch(hex).h); if (cr(w, hex) >= min) return w; return cr(d, hex) >= cr(w, hex) ? d : w; }
+
+// ---------- Une palette → toutes les variables de teintes.css ----------
+const GROUPS = [['bg', 'panel', 'ink', 'mute', 'line', 'track', 'soft', 'bar', 'seg-on', 'inv', 'on-inv', 'inv-mute'], ['night', 'night-2', 'night-line', 'night-mute', 'night-ink'],
+  ['brand', 'on-brand', 'brand-text', 'brand-tint', 'brand-ink'], ['go', 'on-go', 'g-tint', 'g-text', 'g-ink'], ['sky', 'on-sky', 'b-tint', 'b-text', 'b-soft'],
+  ['sun', 'on-sun', 'y-tint', 'y-text', 'y-ink'], ['rec', 'on-rec', 'r-tint', 'r-text']];
+const TOK = GROUPS.flat();
+const DEF = { go: '#007A55', sky: '#3D7BFF', sun: '#FFB020', rec: '#D9342B' };
+function role(T, k, s, hex, dark) {
+  const { l, c, h } = lch(hex), min = k === 'sky' ? 3 : 4.5;
+  let base = hex.toUpperCase();
+  if (dark) { const up = mk(clamp(l + .03, 0, .92), c, h); if (cr(onC(up, min), up) >= min) base = up; }
+  [T[k], T['on-' + k]] = solid(base, min);
+  const tint = dark ? mk(.28, Math.min(c * .35, .06), h) : mk(.945, Math.min(c * .3, .05), h); T[s + '-tint'] = tint;
+  T[s + '-text'] = dark ? fit(mk(.82, Math.min(c * .7, .12), h), tint, 4.8, 1) : fit(mk(.47, Math.min(c, .15), h), [tint, T.bg], 4.8, -1);
+  if (s === 'b') T['b-soft'] = dark ? mk(.4, Math.min(c * .5, .09), h) : mk(.85, Math.min(c * .5, .09), h);
+  else if (s !== 'r') T[s + '-ink'] = dark ? fit(mk(.92, Math.min(c * .4, .06), h), tint, 7.2, 1) : fit(mk(.3, Math.min(c * .8, .12), h), tint, 7.2, -1);
+}
+function derive(p) {
+  const B = lch(p.b);
+  let nh = p.nh, nc = p.nc;
+  if (p.bg) { const g = lch(p.bg); if (nh == null) nh = g.h; if (nc == null) nc = Math.min(g.c, .03); }
+  if (nh == null) nh = B.h; if (nc == null) nc = .01;
+  const R = { go: p.go, sky: p.sky, sun: p.sun, rec: p.rec };
+  if (!R.sky && B.c > .06 && dist(B.h, lch(DEF.sky).h) < 35) R.sky = '#8257E6';
+  if (!R.sun && B.c > .07 && dist(B.h, lch(DEF.sun).h) < 32) R.sun = '#FF8A5C';
+  if (!R.rec && B.c > .1 && dist(B.h, lch(DEF.rec).h) < 22) R.rec = '#C9401F';
+  if (!R.go && B.c > .06) { const dg = dist(B.h, lch(DEF.go).h); if (dg > 8 && dg < 45 && dist(B.h, lch('#357D26').h) > 25) R.go = '#357D26'; }
+  for (const k in DEF) if (!R[k]) R[k] = DEF[k];
+  const L = {}, D = {};
+  // Clair
+  L.bg = (p.bg || mk(.968, nc, nh)).toUpperCase(); const gb = lch(L.bg);
+  L.panel = (p.panel || '#FFFFFF').toUpperCase();
+  L.ink = fit(p.ink || mk(.2, Math.min(nc * 2.5, .035), nh), [L.bg, L.panel], 7.5, -1);
+  L.mute = fit(mk(.53, Math.min(nc * 2, .03), nh), [L.bg, L.panel], 4.6, -1);
+  L.line = rgba(L.ink, .1);
+  L.track = mk(gb.l - .045, Math.min(nc * 1.2, .03), nh); L.soft = mk(gb.l - .018, nc, nh); L.bar = mk(gb.l - .13, Math.min(nc * 1.3, .03), nh); L['seg-on'] = L.panel;
+  L.inv = (p.i || L.ink).toUpperCase(); const gi = lch(L.inv);
+  L['on-inv'] = '#FFFFFF';
+  L['inv-mute'] = fit(mk(.78, Math.min(gi.c, .04), gi.h), L.inv, 4.6, 1);
+  // Écran de connexion (le même en clair et en sombre)
+  const nb = p.night ? lch(p.night) : { l: .21, c: Math.min(.055, B.c * .35 + .01), h: B.c > .05 ? B.h : nh };
+  const N = { night: (p.night || mk(nb.l, nb.c, nb.h)).toUpperCase() };
+  N['night-2'] = mk(nb.l + .075, nb.c, nb.h); N['night-line'] = mk(nb.l + .12, nb.c, nb.h);
+  N['night-mute'] = fit(mk(.8, Math.min(nb.c, .04), nb.h), [N.night, N['night-2']], 4.6, 1); N['night-ink'] = '#FFFFFF';
+  Object.assign(L, N);
+  [L.brand, L['on-brand']] = solid(p.b); L['brand-text'] = fit(L.brand, L.bg, 4.6, -1);
+  L['brand-tint'] = mk(.94, Math.min(B.c * .3, .05), B.h); L['brand-ink'] = fit(mk(.32, Math.min(B.c * .8, .13), B.h), L['brand-tint'], 7.2, -1);
+  role(L, 'go', 'g', R.go, false); role(L, 'sky', 'b', R.sky, false); role(L, 'sun', 'y', R.sun, false); role(L, 'rec', 'r', R.rec, false);
+  // Sombre
+  D.bg = (p.bgD || mk(.155, Math.min(nc * 1.3, .03), nh)).toUpperCase(); const gd = lch(D.bg);
+  D.panel = (p.panelD || mk(gd.l + .055, Math.min(nc * 1.4, .03), nh)).toUpperCase();
+  D.ink = fit(p.inkD || mk(.95, Math.min(nc, .02), nh), [D.bg, D.panel], 7.5, 1);
+  D.mute = fit(mk(.72, Math.min(nc * 1.5, .03), nh), [D.bg, D.panel], 4.6, 1);
+  D.line = 'rgba(255,255,255,.09)';
+  D.track = mk(gd.l + .12, Math.min(nc * 1.3, .03), nh); D.soft = mk(gd.l + .09, Math.min(nc * 1.3, .03), nh); D.bar = mk(gd.l + .18, Math.min(nc * 1.3, .03), nh); D['seg-on'] = D.bar;
+  D.inv = D.ink; D['on-inv'] = D.bg; D['inv-mute'] = fit(mk(.5, Math.min(nc * 1.5, .03), nh), D.inv, 4.6, -1);
+  Object.assign(D, N);
+  const bd = p.bD ? lch(p.bD) : { l: clamp(B.l + .04, .45, .85), c: B.c, h: B.h };
+  [D.brand, D['on-brand']] = solid(p.bD || mk(bd.l, bd.c, bd.h));
+  D['brand-text'] = fit(mk(Math.max(bd.l, .78), Math.min(bd.c, .14), bd.h), D.bg, 4.6, 1);
+  D['brand-tint'] = mk(.28, Math.min(bd.c * .35, .06), bd.h); D['brand-ink'] = fit(mk(.9, Math.min(bd.c * .4, .06), bd.h), D['brand-tint'], 7.2, 1);
+  role(D, 'go', 'g', R.go, true); role(D, 'sky', 'b', R.sky, true); role(D, 'sun', 'y', R.sun, true); role(D, 'rec', 'r', R.rec, true);
+  return { light: L, dark: D };
+}
+const tok = p => p._t || (p._t = p.tok || derive(p));
+
+// Mêmes contrôles que outils/verif-teintes.py
+const PAIRES = [['ink', 'bg', 7], ['mute', 'bg', 4.5], ['mute', 'panel', 4.5], ['on-inv', 'inv', 7], ['inv-mute', 'inv', 4.5], ['night-mute', 'night', 4.5], ['night-ink', 'night-2', 4.5],
+  ['on-brand', 'brand', 4.5], ['brand-text', 'bg', 3], ['brand-ink', 'brand-tint', 7], ['on-go', 'go', 4.5], ['g-text', 'g-tint', 4.5], ['g-ink', 'g-tint', 7], ['on-sky', 'sky', 3], ['b-text', 'b-tint', 4.5],
+  ['on-sun', 'sun', 4.5], ['y-text', 'y-tint', 4.5], ['y-ink', 'y-tint', 7], ['on-rec', 'rec', 4.5], ['r-text', 'r-tint', 4.5]];
+function checks(p) {
+  const t = tok(p), out = [];
+  for (const [m, T] of [['clair', t.light], ['sombre', t.dark]]) for (const [a, f, min] of PAIRES)
+    if (/^#/.test(T[a] || '') && /^#/.test(T[f] || '')) { const r = cr(T[a], T[f]); if (r < min - .005) out.push(m + ' : --' + a + ' sur --' + f + ' = ' + r.toFixed(2) + ' (min ' + min + ')'); }
+  return out;
+}
+
+// ---------- Palettes importées (4 ou 5 couleurs) → rôles ----------
+function fromRaw(raw) {
+  const C = raw.map(h => Object.assign({ hex: h }, lch(h)));
+  const top = f => C.slice().sort((a, b) => f(b) - f(a))[0];
+  const dark = top(x => -x.l), light = top(x => x.l), br = top(x => x.c * (1 - Math.abs(x.l - .55) * 1.4));
+  const o = { b: br.l < .36 || br.l > .72 ? mk(clamp(br.l, .4, .66), br.c, br.h) : br.hex };
+  if (dark.l < .34 && dark !== br) { o.i = dark.hex; o.night = dark.hex; }
+  if (light.l > .93 && light.c < .045 && light !== br) o.bg = light.hex;
+  else { o.nh = (light.c > .01 ? light : dark.c > .01 ? dark : br).h; o.nc = clamp(light.c * .5, .004, .02); }
+  const pick = t => C.find(x => x !== br && t(x));
+  const sun = pick(x => x.h >= 50 && x.h <= 115 && x.l > .68 && x.c > .08); if (sun) o.sun = sun.hex;
+  const sky = pick(x => x.h >= 215 && x.h <= 315 && x.c > .07 && x.l > .42 && x.l < .82 && dist(x.h, br.h) > 35); if (sky) o.sky = sky.hex;
+  const rec = pick(x => (x.h <= 40 || x.h >= 345) && x.c > .12 && x.l > .42 && x.l < .75 && dist(x.h, br.h) > 25); if (rec) o.rec = rec.hex;
+  const go = pick(x => x.h >= 130 && x.h <= 180 && x.c > .07 && x.l > .4 && x.l < .8 && dist(x.h, br.h) > 30); if (go) o.go = go.hex;
+  return o;
+}
+
+// ---------- Bibliothèque ----------
+const FAMS = [['all', 'Toutes'], ['fav', 'Nos favoris'], ['faites', 'Déjà faites'], ['eglise', 'Église et logo'], ['tailwind', 'Tailwind'], ['radix', 'Radix'], ['opencolor', 'Open Color'],
+  ['material', 'Material'], ['themes', 'Thèmes célèbres'], ['flatui', 'Flat UI'], ['coolors', 'Coolors'], ['colorhunt', 'Color Hunt'], ['yourpalettes', 'YourPalettes'], ['hasard', 'Au hasard'], ['mine', 'Mes palettes']];
+const E = (id, n, note, o) => Object.assign({ id, n, note, f: 'eglise', src: 'Église et logo' }, o);
+const EGLISE = [
+  E('etole', 'Étole, or et bordeaux', 'Les deux couleurs du logo : l’or en accent, le bordeaux sur les boutons.', { b: '#B8862B', i: '#5A1028', night: '#3A0D1C', bg: '#F8F4EE' }),
+  E('kiahk', 'Lapis de Kiahk', 'Le bleu profond des icônes de la Vierge.', { b: '#1F4AA8', i: '#0E1D45', night: '#0B1633', nh: 255, nc: .012 }),
+  E('encens', 'Encens et myrrhe', 'Brun chaud, comme le bois de l’encensoir.', { b: '#8A5A2B', i: '#2B1D12', night: '#22160C', nh: 65, nc: .02 }),
+  E('icone', 'Ocre d’icône', 'L’ocre des fonds d’icônes avec des boutons lapis.', { b: '#B5651D', i: '#1B2A4A', night: '#14213D', nh: 75, nc: .02 }),
+  E('paques', 'Pâques, blanc et or', 'Très clair et lumineux, l’or sur un blanc cassé.', { b: '#A8801F', i: '#3A2E14', night: '#2A2312', bg: '#FBF9F3' }),
+  E('careme', 'Violet du Carême', 'Le violet du temps de pénitence.', { b: '#5B2A86', i: '#24123A', night: '#1C0E2E', nh: 300, nc: .01 }),
+  E('pentecote', 'Rouge de Pentecôte', 'Le rouge des martyrs et du feu de l’Esprit.', { b: '#B3261E', i: '#2A1010', night: '#2A0D0B', nh: 30, nc: .012 }),
+  E('antoine', 'Désert de saint Antoine', 'Terre de Sienne et sable du désert égyptien.', { b: '#A0522D', i: '#3B2518', night: '#2B1A10', bg: '#F6F0E6' }),
+  E('nil', 'Faïence du Nil', 'Le turquoise des faïences égyptiennes.', { b: '#0E7C86', i: '#0F2A30', night: '#0A2226', nh: 200, nc: .012 }),
+  E('papyrus', 'Papyrus', 'Vert olive sur fond de papyrus.', { b: '#6B7A2A', i: '#2A2B18', night: '#1E2012', bg: '#F5F2E4' }),
+  E('cierge', 'Cierge dans la nuit', 'Le miel d’une flamme sur un bleu de nuit.', { b: '#D4A017', i: '#1A1F33', night: '#121628', nh: 260, nc: .01 }),
+  E('marbre', 'Marbre et lapis', 'Presque blanc, un bleu lapis sobre.', { b: '#2D4F8E', i: '#1B2A44', night: '#111B2E', bg: '#F7F7F5', nh: 250, nc: .003 }),
+  E('croix', 'Croix copte', 'Grenat foncé et noir chaud, très sobre.', { b: '#7A1F2B', i: '#1F1A17', night: '#1F0D10', nh: 40, nc: .01 })
+];
+const TWG = { slate: ['#F8FAFC', '#0F172A', '#0F172A', '#1E293B', '#F1F5F9'], stone: ['#FAFAF9', '#1C1917', '#1C1917', '#292524', '#F5F5F4'], zinc: ['#FAFAFA', '#18181B', '#18181B', '#27272A', '#F4F4F5'],
+  gray: ['#F9FAFB', '#111827', '#111827', '#1F2937', '#F3F4F6'], neutral: ['#FAFAFA', '#171717', '#171717', '#262626', '#F5F5F5'] };
+const tw = (id, n, b, g, night) => { const G = TWG[g]; return { id, n, f: 'tailwind', src: 'Tailwind CSS', b, bg: G[0], ink: G[1], i: G[1], bgD: G[2], panelD: G[3], inkD: G[4], night }; };
+const TAILWIND = [tw('twindigo', 'Indigo et Slate', '#4F46E5', 'slate', '#1E1B4B'), tw('twsky', 'Sky et Slate', '#0284C7', 'slate', '#082F49'), tw('twteal', 'Teal et Stone', '#0F766E', 'stone', '#042F2E'),
+  tw('twemerald', 'Emerald et Zinc', '#047857', 'zinc', '#022C22'), tw('twrose', 'Rose et Stone', '#E11D48', 'stone', '#4C0519'), tw('twamber', 'Amber et Stone', '#D97706', 'stone', '#451A03'),
+  tw('twviolet', 'Violet et Zinc', '#7C3AED', 'zinc', '#2E1065'), tw('twcyan', 'Cyan et Gray', '#0E7490', 'gray', '#083344'), tw('twblue', 'Blue et Gray', '#2563EB', 'gray', '#172554'),
+  tw('tworange', 'Orange et Neutral', '#EA580C', 'neutral', '#431407'), tw('twfuchsia', 'Fuchsia et Zinc', '#C026D3', 'zinc', '#4A044E')];
+const RXG = { slate: ['#F9F9FB', '#1C2024', '#111113', '#18191B', '#EDEEF0'], sage: ['#F7F9F8', '#1A211E', '#101211', '#171918', '#ECEEED'], mauve: ['#FAF9FB', '#211F26', '#121113', '#1A191B', '#EEEEF0'],
+  sand: ['#F9F9F8', '#21201C', '#111110', '#191918', '#EEEEEC'], olive: ['#F8FAF8', '#1D211C', '#111210', '#181917', '#ECEEEC'] };
+const rx = (id, n, b, g) => { const G = RXG[g]; return { id, n, f: 'radix', src: 'Radix Colors', b, bg: G[0], ink: G[1], bgD: G[2], panelD: G[3], inkD: G[4] }; };
+const RADIX = [rx('rxiris', 'Iris et Slate', '#5B5BD6', 'slate'), rx('rxindigo', 'Indigo et Slate', '#3E63DD', 'slate'), rx('rxjade', 'Jade et Sage', '#29A383', 'sage'), rx('rxteal', 'Teal et Sage', '#12A594', 'sage'),
+  rx('rxplum', 'Plum et Mauve', '#AB4ABA', 'mauve'), rx('rxruby', 'Ruby et Mauve', '#E54666', 'mauve'), rx('rxbronze', 'Bronze et Sand', '#A18072', 'sand'), rx('rxgold', 'Gold et Sand', '#978365', 'sand'), rx('rxgrass', 'Grass et Olive', '#46A758', 'olive')];
+const oc = (id, n, b) => ({ id, n, f: 'opencolor', src: 'Open Color', b, bg: '#F8F9FA', ink: '#212529', bgD: '#212529', panelD: '#343A40', inkD: '#F8F9FA' });
+const OPENC = [oc('ocindigo', 'Indigo', '#4263EB'), oc('octeal', 'Teal', '#099268'), oc('ocgrape', 'Grape', '#AE3EC9'), oc('ocviolet', 'Violet', '#7048E8'), oc('occyan', 'Cyan', '#0C8599'), oc('ocpink', 'Pink', '#D6336C'), oc('ocorange', 'Orange', '#E8590C')];
+const mat = (id, n, b) => ({ id, n, f: 'material', src: 'Material Design', b, bg: '#FAFAFA', ink: '#212121', bgD: '#121212', panelD: '#1E1E1E', inkD: '#EDEDED' });
+const MATERIAL = [{ id: 'm3', n: 'Material 3, violet de base', f: 'material', src: 'Material Design', b: '#6750A4', bD: '#D0BCFF', bg: '#FEF7FF', ink: '#1D1B20', bgD: '#141218', panelD: '#211F26', inkD: '#E6E0E9' },
+  mat('mteal', 'Teal 700', '#00796B'), mat('mindigo', 'Indigo 600', '#3949AB'), mat('mbluegrey', 'Blue Grey 700', '#455A64'), mat('mbrown', 'Brown 600', '#6D4C41'), mat('mdeeporange', 'Deep Orange 700', '#E64A19'), mat('mpink', 'Pink 700', '#C2185B')];
+const cat = (id, n, b, bD, sky) => ({ id, n, f: 'themes', src: 'Catppuccin (Latte et Mocha)', b, bD, bg: '#EFF1F5', ink: '#4C4F69', bgD: '#181825', panelD: '#1E1E2E', inkD: '#CDD6F4', night: '#1E1E2E', sun: '#DF8E1D', go: '#40A02B', rec: '#D20F39', sky });
+const NORD = { bg: '#ECEFF4', ink: '#2E3440', i: '#2E3440', night: '#2E3440', bgD: '#2E3440', panelD: '#3B4252', inkD: '#ECEFF4', sun: '#EBCB8B', go: '#A3BE8C', rec: '#BF616A' };
+const T = (id, n, src, o) => Object.assign({ id, n, f: 'themes', src }, o);
+const THEMES = [cat('catmauve', 'Catppuccin Mauve', '#8839EF', '#CBA6F7', '#1E66F5'), cat('catblue', 'Catppuccin Blue', '#1E66F5', '#89B4FA', '#7287FD'), cat('catpeach', 'Catppuccin Peach', '#FE640B', '#FAB387', '#1E66F5'), cat('catteal', 'Catppuccin Teal', '#179299', '#94E2D5', '#7287FD'),
+  T('nord', 'Nord, givre', 'Nord', Object.assign({ b: '#5E81AC', bD: '#88C0D0', sky: '#B48EAD' }, NORD)), T('nordaurore', 'Nord, aurore', 'Nord', Object.assign({ b: '#B48EAD', bD: '#B48EAD', sky: '#5E81AC' }, NORD)),
+  T('dracula', 'Dracula', 'Dracula (Alucard en clair)', { b: '#644AC9', bD: '#BD93F9', bg: '#FFFBEB', ink: '#1F1F1F', bgD: '#21222C', panelD: '#282A36', inkD: '#F8F8F2', night: '#282A36', sun: '#FFB86C', go: '#50FA7B', rec: '#FF5555', sky: '#8BE9FD' }),
+  T('solarized', 'Solarized, bleu', 'Solarized', { b: '#268BD2', bg: '#FDF6E3', panel: '#FFFDF5', ink: '#073642', bgD: '#002B36', panelD: '#073642', inkD: '#EEE8D5', night: '#002B36', sun: '#B58900', sky: '#6C71C4', go: '#859900', rec: '#DC322F' }),
+  T('solarcyan', 'Solarized, cyan', 'Solarized', { b: '#2AA198', bg: '#FDF6E3', panel: '#FFFDF5', ink: '#073642', bgD: '#002B36', panelD: '#073642', inkD: '#EEE8D5', night: '#002B36', sun: '#B58900', sky: '#268BD2', go: '#859900', rec: '#DC322F' }),
+  T('rosepine', 'Rosé Pine', 'Rosé Pine (Dawn et Main)', { b: '#286983', bD: '#9CCFD8', bg: '#FAF4ED', panel: '#FFFAF3', ink: '#575279', bgD: '#191724', panelD: '#1F1D2E', inkD: '#E0DEF4', night: '#191724', sun: '#EA9D34', sky: '#907AA9', rec: '#B4637A' }),
+  T('rosepineiris', 'Rosé Pine, iris', 'Rosé Pine (Dawn et Main)', { b: '#907AA9', bD: '#C4A7E7', bg: '#FAF4ED', panel: '#FFFAF3', ink: '#575279', bgD: '#191724', panelD: '#1F1D2E', inkD: '#E0DEF4', night: '#191724', sun: '#EA9D34', sky: '#286983', rec: '#B4637A' }),
+  T('gruvbox', 'Gruvbox', 'Gruvbox', { b: '#AF3A03', bD: '#FE8019', bg: '#FBF1C7', panel: '#F9F5D7', ink: '#3C3836', bgD: '#282828', panelD: '#3C3836', inkD: '#EBDBB2', night: '#282828', sun: '#D79921', sky: '#458588', go: '#98971A', rec: '#CC241D' }),
+  T('tokyo', 'Tokyo Night', 'Tokyo Night (Day et Night)', { b: '#2E7DE9', bD: '#7AA2F7', bg: '#E1E2E7', ink: '#1A1B26', bgD: '#1A1B26', panelD: '#24283B', inkD: '#C0CAF5', night: '#1A1B26', sun: '#E0AF68', sky: '#9854F1', go: '#9ECE6A', rec: '#F7768E' }),
+  T('github', 'GitHub Primer', 'GitHub Primer', { b: '#0969DA', bD: '#2F81F7', bg: '#F6F8FA', ink: '#1F2328', bgD: '#0D1117', panelD: '#161B22', inkD: '#E6EDF3', night: '#0D1117', go: '#1A7F37', rec: '#CF222E', sun: '#D4A72C', sky: '#8250DF' }),
+  T('ios', 'Système iOS', 'Couleurs système d’iOS', { b: '#007AFF', bD: '#0A84FF', bg: '#F2F2F7', ink: '#000000', bgD: '#000000', panelD: '#1C1C1E', inkD: '#FFFFFF', night: '#1C1C1E', go: '#34C759', rec: '#FF3B30', sun: '#FFCC00', sky: '#AF52DE' })];
+const flat = (id, n, b, sky, sun) => ({ id, n, f: 'flatui', src: 'Flat UI Colors', b, i: '#2C3E50', night: '#2C3E50', bg: '#ECF0F1', ink: '#2C3E50', go: '#27AE60', rec: '#C0392B', sun: sun || '#F39C12', sky });
+const FLAT = [flat('flatbelize', 'Belize Hole et Midnight', '#2980B9', '#8E44AD'), flat('flatsea', 'Green Sea et Midnight', '#16A085', '#2980B9'), flat('flatwisteria', 'Wisteria et Midnight', '#8E44AD', '#2980B9'), flat('flatpumpkin', 'Pumpkin et Midnight', '#D35400', '#2980B9', '#F1C40F')];
+const imp = (id, n, f, src, raw) => Object.assign({ id, n, f, src, raw }, fromRaw(raw));
+const COOLORS = [imp('cocote', 'Côte et désert', 'coolors', 'Coolors', ['#264653', '#2A9D8F', '#E9C46A', '#F4A261', '#E76F51']), imp('cofeu', 'Feu et crème', 'coolors', 'Coolors', ['#003049', '#D62828', '#F77F00', '#FCBF49', '#EAE2B7']),
+  imp('coolive', 'Terre et olive', 'coolors', 'Coolors', ['#606C38', '#283618', '#FEFAE0', '#DDA15E', '#BC6C25']), imp('copastel', 'Barbe à papa', 'coolors', 'Coolors', ['#CDB4DB', '#FFC8DD', '#FFAFCC', '#BDE0FE', '#A2D2FF']),
+  imp('cocean', 'Océan', 'coolors', 'Coolors', ['#03045E', '#0077B6', '#00B4D8', '#90E0EF', '#CAF0F8']), imp('comer', 'Soleil sur la mer', 'coolors', 'Coolors', ['#8ECAE6', '#219EBC', '#023047', '#FFB703', '#FB8500']),
+  imp('cofete', 'Fête', 'coolors', 'Coolors', ['#FFBE0B', '#FB5607', '#FF006E', '#8338EC', '#3A86FF'])];
+const HUNT = [imp('chardoise', 'Ardoise et turquoise', 'colorhunt', 'Color Hunt', ['#222831', '#393E46', '#00ADB5', '#EEEEEE']), imp('chmarine', 'Bleu marine doux', 'colorhunt', 'Color Hunt', ['#112D4E', '#3F72AF', '#DBE2EF', '#F9F7F7']),
+  imp('chpourpre', 'Coucher pourpre', 'colorhunt', 'Color Hunt', ['#F9ED69', '#F08A5D', '#B83B5E', '#6A2C70']), imp('chneon', 'Néon sur ardoise', 'colorhunt', 'Color Hunt', ['#08D9D6', '#252A34', '#FF2E63', '#EAEAEA']),
+  imp('chlagon', 'Lagon et corail', 'colorhunt', 'Color Hunt', ['#364F6B', '#3FC1C9', '#F5F5F5', '#FC5185']), imp('chvelours', 'Velours rouge', 'colorhunt', 'Color Hunt', ['#2B2E4A', '#E84545', '#903749', '#53354A']),
+  imp('chsorbet', 'Sorbet', 'colorhunt', 'Color Hunt', ['#F38181', '#FCE38A', '#EAFFD0', '#95E1D3']), imp('cheau', 'Eau claire', 'colorhunt', 'Color Hunt', ['#E3FDFD', '#CBF1F5', '#A6E3E9', '#71C9CE'])];
+const yp = (id, n, raw) => imp(id, n, 'yourpalettes', 'YourPalettes', raw);
+const YOURP = [yp('ypocean', 'Ocean Breeze', ['#005F73', '#0A9396', '#94D2BD', '#E9D8A6', '#EE9B00']), yp('ypforest', 'Forest Fresh', ['#DAD7CD', '#A3B18A', '#588157', '#3A5A40', '#344E41']),
+  yp('ypsunset', 'Sunset Vibes', ['#FF6B6B', '#FFE66D', '#4ECDC4', '#45B7D1', '#2C3E50']), yp('ypgalaxy', 'Galaxy Dreams', ['#2E294E', '#541388', '#F1E9DA', '#FFD400', '#D90368']),
+  yp('ypdawn', 'Forest Dawn', ['#FFE1A8', '#E26D5C', '#723D46', '#472D30', '#2D1810']), yp('yppeak', 'Mountain Peak', ['#EFE6DD', '#CBC4BC', '#A89F96', '#857A70', '#625750']),
+  yp('ypcosmic', 'Cosmic Dreams', ['#2C3E50', '#34495E', '#1ABC9C', '#9B59B6', '#E74C3C']), yp('yprose', 'Vintage Rose', ['#D8A7B1', '#BC8F8F', '#E6B0AA', '#B47B84', '#96616B']),
+  yp('ypemerald', 'Emerald City', ['#004D40', '#00695C', '#00796B', '#009688', '#00BFA5']), yp('yptwilight', 'Twilight Sky', ['#1B1B3A', '#2D2D5B', '#3F3F7C', '#51519D', '#6363BE']),
+  yp('ypautumn', 'Autumn Leaves', ['#8B4513', '#CD853F', '#DEB887', '#D2691E', '#A0522D']), yp('yproyal', 'Royal Purple', ['#2C0735', '#3D1045', '#4F1556', '#611B67', '#732178']),
+  yp('ypcorporate', 'Corporate Clarity', ['#2E3A59', '#3E4E76', '#4A607D', '#5A7184', '#6A829B']), yp('yplavender', 'Lavender Fields', ['#E0BBE4', '#957DAD', '#D291BC', '#FEC8D8', '#FFD8A8']),
+  yp('ypcoral', 'Coral Reef', ['#FF9F1C', '#FFBF69', '#CBF3F0', '#2EC4B6', '#FF4D6D']), yp('yparctic', 'Arctic Frost', ['#E3F6F5', '#BAE8E8', '#93D3D3', '#6DB3B3', '#488B8F']),
+  yp('ypdeepsea', 'Deep Sea', ['#001F3F', '#003366', '#004080', '#0059B3', '#0073E6']), yp('ypmint', 'Mint Fresh', ['#D4E09B', '#A6C36F', '#828C51', '#335145', '#1F2F16'])];
+
+// Palette au hasard, reproductible à partir de son numéro (le lien la retrouve)
+function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function randomPal(seed) {
+  const r = rng(seed), hb = r() * 360, k = Math.floor(r() * 4), nh = (hb + [0, 180, 35, 150][k]) % 360;
+  const b = mk(.42 + r() * .2, .1 + r() * .08, hb), nc = .004 + r() * .016, useInv = r() < .5, ih = r() < .5 ? hb : nh, ic = .03 + r() * .05, nl = .19 + r() * .04, ncN = .03 + r() * .04, nH = r() < .6 ? hb : nh;
+  return { id: 'r' + seed, n: 'Hasard n° ' + seed, f: 'hasard', src: 'Généré · harmonie ' + ['même teinte', 'complémentaire', 'voisine', 'décalée'][k], b, nh, nc, i: useInv ? mk(.24, ic, ih) : null, night: mk(nl, ncN, nH) };
+}
+// Palette retouchée : son identifiant contient ses 8 couleurs (le lien la retrouve aussi)
+const EKEYS = ['b', 'i', 'bg', 'night', 'go', 'sky', 'sun', 'rec'];
+const encode = o => 'u' + EKEYS.map(k => (o[k] || '').replace('#', '').toLowerCase()).join('');
+function decode(id) {
+  const s = id.slice(1); if (!/^[0-9a-f]{48}$/.test(s)) return null;
+  const o = { id, n: 'Palette partagée', f: 'mine', src: 'Retouchée' }; EKEYS.forEach((k, i) => { o[k] = '#' + s.slice(i * 6, i * 6 + 6).toUpperCase(); }); return o;
+}
+
+// ---------- État ----------
+const KEY = 'atelier-palettes';
+const W = innerWidth;
+let S = { n: W < 700 ? 1 : W < 1250 ? 2 : 3, slots: ['vert', 'nuit', 'etole'], act: 0, mode: 'light', screen: 'accueil', fam: 'all', q: '', linked: true, votes: {}, names: ['Moi', 'Mon ami'], mine: [], rand: [] };
+try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+let LIB = [], ALL = {};
+const add = p => { if (!ALL[p.id]) { ALL[p.id] = p; LIB.push(p); } return ALL[p.id]; };
+function get(id) {
+  if (ALL[id]) return ALL[id];
+  if (/^r\d+$/.test(id)) { const p = add(randomPal(+id.slice(1))); if (!S.rand.includes(id)) S.rand.push(id); return p; }
+  if (/^u/.test(id)) { const p = decode(id); if (p) return add(p); }
+  return null;
+}
+const votes = id => (S.votes[id] || [0, 0]).reduce((a, b) => a + b, 0);
+
+let frames = [], screens = [];
+const LABELS = { connexion: 'Connexion', accueil: 'Séance', biblio: 'Bibliothèque', periode: 'Période', chants: 'En cours', chant: 'Atelier', atoi: 'À toi', envoi: 'Réciter à distance', mois: 'Ce mois-ci', historique: 'Historique', cours: 'Cours', present: 'Présence', moi: 'Moi', serv: 'Serviteur', appel: 'Appel', reciter: 'Réciter', tableau: 'Tableau', parcours: 'Parcours', psuivi: 'Suivi parcours', pcreer: 'Créer parcours' };
+const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.6-4.5-9.5-9.3C1.1 7.7 3.3 4.2 6.9 4.2c2.1 0 3.6 1.1 5.1 3 1.5-1.9 3-3 5.1-3 3.6 0 5.8 3.5 4.4 7-1.9 4.8-9.5 9.3-9.5 9.3z"/></svg>';
+const SWK = ['brand', 'inv', 'night', 'go', 'sky', 'sun', 'rec', 'bg'];
+const SWN = ['marque', 'boutons foncés', 'connexion', 'réussi', 'oreille', 'paroles', 'présence', 'fond'];
+
+const tt = { t: 0 };
+function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt.t); tt.t = setTimeout(() => t.classList.remove('show'), 2200); }
+
+// ---------- Téléphones ----------
+const src = () => BASE + 'studio.html?theme=' + S.mode + '#' + S.screen;
+function paintStage() {
+  const st = $('stage');
+  st.innerHTML = Array.from({ length: S.n }, (_, i) => '<section class="slot" data-i="' + i + '">' +
+    '<div class="sh" data-sel><span class="tag">' + 'ABC'[i] + '</span><div class="nm"><b data-nm></b><small data-src></small></div>' +
+    '<button class="ib" data-step="-1" aria-label="Palette précédente">‹</button><button class="ib" data-step="1" aria-label="Palette suivante">›</button></div>' +
+    '<div class="sw" data-sw></div>' +
+    '<div class="ph" data-sel><iframe title="Maquette Studio, téléphone ' + 'ABC'[i] + '" src="' + src() + '"></iframe></div>' +
+    '<div class="acts"><button class="hv" data-p="0" style="--pc:var(--p1)"></button><button class="hv" data-p="1" style="--pc:var(--p2)"></button><button class="gh" data-ed>Ajuster</button><button class="gh" data-cp>Code</button></div>' +
+    '<p class="chk" data-chk></p></section>').join('');
+  frames = [...st.querySelectorAll('iframe')].map(el => ({ el, ready: false }));
+  frames.forEach(f => f.el.addEventListener('load', () => setTimeout(() => f.el.classList.add('ok'), 1500)));
+  size(); for (let i = 0; i < S.n; i++) paintSlot(i); paintAct();
+}
+function paintAct() { document.querySelectorAll('.slot').forEach((s, i) => s.classList.toggle('act', i === S.act)); }
+function paintSlot(i) {
+  const s = document.querySelector('.slot[data-i="' + i + '"]'); if (!s) return;
+  const p = get(S.slots[i]) || get('vert') || LIB[0]; if (!p) return;
+  S.slots[i] = p.id;
+  const t = tok(p)[S.mode], pb = checks(p);
+  s.querySelector('[data-nm]').textContent = p.n;
+  s.querySelector('[data-src]').textContent = p.note || p.src;
+  s.querySelector('[data-src]').title = p.note ? p.src + ' · ' + p.note : p.src;
+  s.querySelector('[data-sw]').innerHTML = SWK.map((k, j) => '<i style="background:' + t[k] + '" title="' + SWN[j] + ' ' + t[k] + '"></i>').join('');
+  s.querySelectorAll('.hv').forEach(b => { const k = +b.dataset.p, on = !!(S.votes[p.id] || [])[k]; b.setAttribute('aria-pressed', String(on)); b.innerHTML = HEART + esc(S.names[k] || ''); b.setAttribute('aria-label', (on ? 'Retirer le vote de ' : 'Vote de ') + (S.names[k] || '')); });
+  const c = s.querySelector('[data-chk]'); c.classList.toggle('warn', pb.length > 0);
+  c.textContent = pb.length ? pb.length + ' contraste' + (pb.length > 1 ? 's' : '') + ' un peu faible' + (pb.length > 1 ? 's' : '') + ' : ' + pb.slice(0, 2).join(' ; ') + (pb.length > 2 ? '…' : '') : 'Lisible partout, en clair et en sombre.';
+  send(i);
+}
+function send(i) {
+  const f = frames[i]; if (!f || !f.ready) return;
+  const p = get(S.slots[i]), t = tok(p), v = T => Object.fromEntries(Object.entries(T).map(([k, x]) => ['--' + k, x]));
+  f.el.contentWindow.postMessage({ type: 'studio-palette', light: v(t.light), dark: v(t.dark), nom: p.n, screen: S.screen }, '*');
+}
+function size() {
+  const st = $('stage'), w = st.clientWidth - 8, gap = 18, col = (w - gap * (S.n - 1)) / S.n;
+  const narrow = matchMedia('(max-width: 1000px)').matches, h = innerHeight - (narrow ? 250 : 290);
+  const s = Math.max(narrow ? .5 : .55, Math.min(1, (col - 10) / 390, h / 844));
+  st.style.setProperty('--s', s.toFixed(4));
+}
+const ro = new ResizeObserver(size); ro.observe($('stage'));
+
+addEventListener('message', e => {
+  const d = e.data || {}, i = frames.findIndex(f => f.el.contentWindow === e.source); if (i < 0) return;
+  if (d.type === 'studio-pret') {
+    frames[i].ready = true;
+    if (!screens.length && Array.isArray(d.screens)) { screens = d.screens.filter(x => /^[\w-]+$/.test(x)); paintScreens(); }
+    send(i); setTimeout(() => frames[i].el.classList.add('ok'), 80);
+  }
+  if (d.type === 'studio-ecran' && typeof d.screen === 'string' && /^[\w-]+$/.test(d.screen) && S.linked && d.screen !== S.screen) {
+    S.screen = d.screen; save(); paintScreens();
+    frames.forEach((f, k) => { if (k !== i && f.ready) f.el.contentWindow.postMessage({ type: 'studio-palette', screen: S.screen }, '*'); });
+  }
+});
+
+function paintScreens() {
+  $('screens').innerHTML = screens.map(id => '<button class="chip" data-v="' + id + '" aria-pressed="' + (id === S.screen) + '">' + esc(LABELS[id] || id) + '</button>').join('');
+  const on = $('screens').querySelector('[aria-pressed="true"]'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+function goScreen(id) {
+  S.screen = id; save(); paintScreens();
+  frames.forEach(f => { if (f.ready) f.el.contentWindow.postMessage({ type: 'studio-palette', screen: id }, '*'); });
+}
+
+// ---------- Bibliothèque ----------
+function list() {
+  const q = norm(S.q.trim());
+  const L = LIB.filter(p => (S.fam === 'all' || (S.fam === 'fav' ? votes(p.id) > 0 : p.f === S.fam)) && (!q || norm(p.n + ' ' + p.src + ' ' + (p.note || '')).includes(q)));
+  return S.fam === 'fav' ? L.sort((a, b) => votes(b.id) - votes(a.id)) : L;
+}
+function paintFams() {
+  const n = f => f === 'all' ? LIB.length : f === 'fav' ? LIB.filter(p => votes(p.id) > 0).length : LIB.filter(p => p.f === f).length;
+  $('fams').innerHTML = FAMS.filter(([f]) => f === 'all' || f === 'fav' || n(f) > 0).map(([f, l]) => '<button class="chip" data-f="' + f + '" aria-pressed="' + (S.fam === f) + '">' + l + '<span>' + n(f) + '</span></button>').join('');
+}
+function paintCards() {
+  const L = list(), m = S.mode;
+  $('cards').innerHTML = L.length ? L.map(p => {
+    const t = tok(p)[m], used = S.slots.slice(0, S.n);
+    return '<div class="card' + (used[S.act] === p.id ? ' on' : '') + '" data-id="' + p.id + '" style="--nb:' + (S.n > 1 ? S.n + 2 : 2) + '">' +
+      '<button class="pick" aria-label="Essayer ' + esc(p.n) + ' dans le téléphone ' + 'ABC'[S.act] + '"><span class="strip">' + SWK.map(k => '<i style="background:' + t[k] + '"></i>').join('') + '</span>' +
+      '<span class="ct"><b>' + esc(p.n) + '</b>' + (p.raw ? '<span class="dots">' + p.raw.map(h => '<i style="background:' + h + '"></i>').join('') + '</span>' : '') + '<small>' + esc(p.src) + '</small></span></button>' +
+      '<div class="cb">' + (S.n > 1 ? used.map((id, i) => '<button data-slot="' + i + '" aria-pressed="' + (id === p.id) + '" aria-label="Mettre dans le téléphone ' + 'ABC'[i] + '">' + 'ABC'[i] + '</button>').join('') : '') +
+      [0, 1].map(k => '<button class="hv2" data-p="' + k + '" style="--pc:var(--p' + (k + 1) + ')" aria-pressed="' + !!(S.votes[p.id] || [])[k] + '" aria-label="Vote de ' + esc(S.names[k] || '') + '">' + HEART + '</button>').join('') + '</div></div>';
+  }).join('') : '<p class="empty">' + (S.fam === 'fav' ? 'Pas encore de favori : touchez un cœur sur une palette.' : 'Aucune palette ne correspond.') + '</p>';
+}
+function apply(i, id) {
+  S.slots[i] = id; save(); paintSlot(i); paintCards(); hash();
+  if ($('ed').hidden === false && i === S.act) fillEd();
+}
+function vote(id, k) {
+  const v = S.votes[id] || [0, 0]; v[k] = v[k] ? 0 : 1; S.votes[id] = v; if (!v[0] && !v[1]) delete S.votes[id];
+  save(); paintCards(); paintFams(); for (let i = 0; i < S.n; i++) if (S.slots[i] === id) paintSlot(i);
+  if (v[0] && v[1]) toast('Vous aimez tous les deux : ' + get(id).n);
+}
+function step(i, d) {
+  const L = list().length ? list() : LIB, k = L.findIndex(p => p.id === S.slots[i]);
+  apply(i, L[((k < 0 ? -1 : k) + d + L.length) % L.length].id);
+}
+function hash() { const h = '#vs-' + S.slots.slice(0, S.n).join('-'); if (location.hash !== h) history.replaceState(null, '', h); }
+
+// ---------- Ajuster ----------
+const EDF = [['b', 'Marque', 'accents, serviteur', 'brand'], ['i', 'Boutons foncés', 'boutons pleins', 'inv'], ['bg', 'Fond', 'fond en clair', 'bg'], ['night', 'Connexion', 'écran d’accueil', 'night'],
+  ['go', 'Réussi', 'validé, par cœur', 'go'], ['sky', 'Oreille', 'niveau 1', 'sky'], ['sun', 'Paroles', 'niveau 2', 'sun'], ['rec', 'Présence', 'enregistrer, raté', 'rec']];
+$('ed-f').innerHTML = EDF.map(([k, l, s]) => '<label><input type="color" id="ed-' + k + '" data-k="' + k + '"><span>' + l + '<small>' + s + '</small></span></label>').join('');
+let edBase = null;
+function fillEd() {
+  const p = get(S.slots[S.act]), t = tok(p).light;
+  if (!edBase || p.f !== 'mine') edBase = p;
+  $('ed-slot').textContent = 'ABC'[S.act]; $('ed-n').value = p.f === 'mine' ? p.n : p.n + ' retouchée';
+  EDF.forEach(([k, , , tk]) => { $('ed-' + k).value = (p.f === 'mine' && p[k] ? p[k] : t[tk]).toLowerCase(); });
+}
+function edChange() {
+  const o = { n: $('ed-n').value.trim() || 'Ma palette', f: 'mine', src: 'Retouchée à partir de ' + (edBase ? edBase.n : '…') };
+  EDF.forEach(([k]) => { o[k] = $('ed-' + k).value.toUpperCase(); });
+  o.id = encode(o);
+  const p = ALL[o.id] || (ALL[o.id] = o); p.n = o.n;
+  S.slots[S.act] = p.id; save(); paintSlot(S.act); hash();
+}
+$('ed-f').addEventListener('input', edChange);
+$('ed-n').addEventListener('input', () => { const p = ALL[S.slots[S.act]]; if (p && p.f === 'mine') { p.n = $('ed-n').value.trim() || 'Ma palette'; const m = S.mine.find(x => x.id === p.id); if (m) m.n = p.n; save(); paintSlot(S.act); paintCards(); } });
+$('ed-save').addEventListener('click', () => {
+  if (get(S.slots[S.act]).f !== 'mine') edChange();
+  const p = get(S.slots[S.act]); p.n = $('ed-n').value.trim() || 'Ma palette';
+  const o = {}; ['id', 'n', 'src', ...EKEYS].forEach(k => { o[k] = p[k]; }); o.f = 'mine';
+  S.mine = S.mine.filter(x => x.id !== p.id).concat(o); if (!LIB.includes(p)) LIB.push(p);
+  save(); paintFams(); paintCards(); paintSlot(S.act); toast('Gardée dans Mes palettes : ' + p.n);
+});
+$('ed-reset').addEventListener('click', () => { if (edBase) { apply(S.act, edBase.id); fillEd(); } });
+$('ed-x').addEventListener('click', () => { $('ed').hidden = true; });
+
+// ---------- Code pour teintes.css ----------
+function cssOf(p) {
+  const t = tok(p), id = norm(p.n).replace(/[^a-z0-9]+/g, '').slice(0, 20) || 'nouvelle';
+  const blk = T => GROUPS.map(g => '  ' + g.map(k => '--' + k + ': ' + T[k] + ';').join(' ')).join('\n');
+  return '/* ' + p.n + ' (' + p.src + ') */\n:root[data-teinte="' + id + '"] {\n  --teinte-nom: "' + p.n.replace(/"/g, '') + '"; --teinte-note: "' + (p.note || 'Choisie dans l’atelier de palettes.').replace(/"/g, '') + '";\n' + blk(t.light) +
+    '\n}\n:root[data-teinte="' + id + '"][data-theme="dark"] {\n' + blk(t.dark) + '\n}\n';
+}
+$('code-x').addEventListener('click', () => { $('code').hidden = true; });
+$('code-cp').addEventListener('click', () => {
+  const ta = $('code-txt');
+  const fb = () => { ta.focus(); ta.select(); toast('Texte sélectionné : copiez-le avec Cmd+C'); };
+  try { navigator.clipboard.writeText(ta.value).then(() => toast('Copié'), fb); } catch (e) { fb(); }
+});
+
+// ---------- Événements ----------
+$('stage').addEventListener('click', e => {
+  const s = e.target.closest('.slot'); if (!s) return; const i = +s.dataset.i;
+  if (S.act !== i) { S.act = i; save(); paintAct(); paintCards(); if (!$('ed').hidden) fillEd(); }
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.step) step(i, +b.dataset.step);
+  else if (b.classList.contains('hv')) vote(S.slots[i], +b.dataset.p);
+  else if ('ed' in b.dataset) { edBase = null; fillEd(); $('ed').hidden = false; $('code').hidden = true; }
+  else if ('cp' in b.dataset) { $('code-txt').value = cssOf(get(S.slots[i])); $('code').hidden = false; $('ed').hidden = true; }
+});
+$('cards').addEventListener('click', e => {
+  const c = e.target.closest('.card'); if (!c) return; const id = c.dataset.id, b = e.target.closest('button'); if (!b) return;
+  if (b.classList.contains('pick')) apply(S.act, id);
+  else if (b.dataset.slot) { S.act = +b.dataset.slot; paintAct(); apply(S.act, id); }
+  else if (b.classList.contains('hv2')) vote(id, +b.dataset.p);
+});
+$('fams').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; S.fam = b.dataset.f; save(); paintFams(); paintCards(); $('cards').scrollTop = 0; });
+$('q').addEventListener('input', e => { S.q = e.target.value; save(); paintCards(); });
+$('rand').addEventListener('click', () => {
+  const seed = 1 + Math.floor(Math.random() * 99999), p = get('r' + seed);
+  S.rand = S.rand.slice(-29); apply(S.act, p.id); paintFams(); toast(p.n + ' dans le téléphone ' + 'ABC'[S.act]);
+});
+$('count').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.n = +b.dataset.v; if (S.act >= S.n) S.act = 0; save(); paintSeg(); paintStage(); paintCards(); hash(); });
+$('mode').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.dataset.v === S.mode) return; S.mode = b.dataset.v; save(); paintSeg();
+  frames.forEach(f => { f.ready = false; f.el.classList.remove('ok'); f.el.src = src(); });
+  for (let i = 0; i < S.n; i++) paintSlot(i); paintCards();
+});
+$('linked').addEventListener('click', () => { S.linked = !S.linked; save(); paintSeg(); });
+$('screens').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) goScreen(b.dataset.v); });
+[0, 1].forEach(k => { const el = $('name' + k); el.value = S.names[k]; el.addEventListener('input', () => { S.names[k] = el.value.trim() || (k ? 'Mon ami' : 'Moi'); save(); for (let i = 0; i < S.n; i++) paintSlot(i); }); });
+addEventListener('keydown', e => {
+  if (e.target.closest('input, textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); step(S.act, e.key === 'ArrowRight' ? 1 : -1); }
+  else if (/^[123]$/.test(e.key) && +e.key <= S.n) { S.act = +e.key - 1; save(); paintAct(); paintCards(); }
+  else if (e.key === 'Escape') { $('ed').hidden = true; $('code').hidden = true; }
+});
+function paintSeg() {
+  $('count').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === S.n)));
+  $('mode').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === S.mode)));
+  $('linked').setAttribute('aria-checked', String(S.linked));
+  document.documentElement.dataset.mode = S.mode;
+}
+addEventListener('claude:export', e => e.detail.setRows('#cards', LIB.map(p => ({ Palette: p.n, Source: p.src, Marque: tok(p).light.brand, Fond: tok(p).light.bg, Votes: votes(p.id) }))));
+
+// ---------- Démarrage ----------
+async function existing() {
+  try {
+    const css = await (await fetch(BASE + 'teintes.css')).text(), bl = {};
+    for (const m of css.matchAll(/(:root[^{]*)\{([^}]*)\}/g)) {
+      const id = (m[1].match(/data-teinte="([^"]+)"/) || [0, 'vert'])[1], mode = /data-theme="dark"/.test(m[1]) ? 'dark' : 'light', o = {};
+      for (const v of m[2].matchAll(/--([\w-]+):\s*([^;]+);/g)) o[v[1]] = v[2].trim();
+      (bl[id] = bl[id] || {})[mode] = o;
+    }
+    const pickT = o => Object.fromEntries(TOK.map(k => [k, o[k]]));
+    const unq = s => (s || '').replace(/^"|"$/g, '');
+    (unq(bl.vert.light.teintes).split(/\s+/).filter(Boolean)).forEach(id => {
+      const b = bl[id]; if (!b || !b.light) return;
+      const light = pickT(Object.assign({}, bl.vert.light, b.light)), dark = pickT(Object.assign({}, bl.vert.dark, b.dark || {}));
+      add({ id, n: unq(b.light['teinte-nom']) || id, note: unq(b.light['teinte-note']), f: 'faites', src: 'Déjà dans la maquette', b: light.brand, tok: { light, dark } });
+    });
+  } catch (e) { /* hors serveur : pas de teintes existantes, le reste fonctionne */ }
+}
+(async () => {
+  await existing();
+  [EGLISE, TAILWIND, RADIX, OPENC, MATERIAL, THEMES, FLAT, COOLORS, HUNT, YOURP].forEach(g => g.forEach(add));
+  S.mine.forEach(m => add(Object.assign({}, m, { f: 'mine' })));
+  S.rand.forEach(get);
+  const h = location.hash.match(/^#vs-([a-z0-9-]+)$/i);
+  if (h) { const ids = h[1].split('-').filter(get).slice(0, 3); if (ids.length) { S.n = ids.length; ids.forEach((id, i) => { S.slots[i] = id; }); } }
+  S.slots = S.slots.map(id => get(id) ? id : (LIB[0] && LIB[0].id));
+  while (S.slots.length < 3) S.slots.push(LIB[S.slots.length].id);
+  if (S.act >= S.n) S.act = 0;
+  $('q').value = S.q;
+  screens = Object.keys(LABELS); paintScreens(); screens = [];
+  paintSeg(); paintFams(); paintStage(); paintCards(); hash();
+})();
+}
+</script>
+</body>
+</html>

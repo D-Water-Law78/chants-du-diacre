@@ -1470,5 +1470,28 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
   if (location.hash === '#present') pres.classList.toggle('done', S.present);
 })();
 </script>
+<script>
+/* Atelier de palettes (palettes.html) : la page qui affiche cette maquette peut y essayer une palette
+   (les mêmes variables que teintes.css, en clair et en sombre) et changer d'écran. Sans atelier, rien ne change. */
+(function () {
+  if (parent === window) return;
+  var st = null, root = document.documentElement, nom = /^--[\w-]+$/, val = /^[#\w\s.,()%-]*$/;
+  function bloc(sel, o) {
+    return sel + '{' + Object.keys(o || {}).filter(function (k) { return nom.test(k) && val.test(o[k]); })
+      .map(function (k) { return k + ':' + o[k] + ' !important'; }).join(';') + '}';
+  }
+  addEventListener('message', function (e) {
+    var d = e.data; if (!d || d.type !== 'studio-palette') return;
+    if (d.screen && location.hash !== '#' + d.screen) location.hash = '#' + d.screen;
+    if (!d.light) return;
+    if (!st) { st = document.createElement('style'); st.id = 'palette-essai'; document.head.appendChild(st); }
+    st.textContent = bloc(':root', d.light) + bloc(':root[data-theme="dark"]', d.dark);
+    var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+    var n = document.getElementById('teinte-nom'); if (n && d.nom) n.textContent = d.nom;
+  });
+  addEventListener('hashchange', function () { parent.postMessage({ type: 'studio-ecran', screen: location.hash.slice(1) }, '*'); });
+  parent.postMessage({ type: 'studio-pret', screens: [].map.call(document.querySelectorAll('section.screen[id^="s-"]'), function (s) { return s.id.slice(2); }) }, '*');
+})();
+</script>
 </body>
 </html>
