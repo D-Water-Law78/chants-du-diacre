@@ -118,6 +118,27 @@ input[type="search"], .ah input[type="text"], #ed input[type="text"] { height: 4
 .fields span { display: flex; flex-direction: column; line-height: 1.2; font-weight: 650; font-size: 14px; }
 .fields small { color: var(--mute); font-weight: 500; font-size: 13px; }
 #code-txt { width: 100%; height: 280px; border: 0; border-radius: 12px; padding: 10px; background: var(--soft); box-shadow: inset 0 0 0 1px var(--line); font: 13px/1.45 ui-monospace, Menlo, monospace; resize: vertical; }
+.rbtn { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 8px 0 14px; border: 0; border-radius: 12px; background: var(--acc); color: var(--on-acc); font-weight: 700; font-size: 14px; flex: none; }
+.rbtn span { min-width: 24px; height: 24px; padding: 0 6px; border-radius: 8px; display: grid; place-items: center; background: var(--panel); color: var(--ink); font-size: 13px; }
+.sheet.big { left: 50%; right: auto; top: 50%; bottom: auto; transform: translate(-50%, -50%); width: min(880px, calc(100vw - 32px)); max-height: calc(100vh - 32px); }
+#recap-body { display: grid; gap: 16px; }
+#recap-body h3 { margin: 0 0 6px; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+#recap-body h3 i { width: 10px; height: 10px; border-radius: 50%; background: var(--pc); flex: none; }
+#recap-body h3 i + i { margin-left: -4px; }
+#recap-body h3 small { color: var(--mute); font-weight: 600; }
+.rl { display: grid; gap: 6px; }
+.rc { display: grid; grid-template-columns: 30px minmax(0, 1fr) minmax(0, 1.2fr) auto; align-items: center; gap: 10px; padding: 8px; border-radius: 13px; background: var(--soft); }
+.rc .tag { width: 30px; height: 30px; font-size: 14px; }
+.rc .tag.no { background: none; box-shadow: none; color: var(--mute); }
+.rcs { display: grid; gap: 3px; }
+.rcs .strip { height: 18px; }
+.rct { display: flex; flex-direction: column; line-height: 1.25; }
+.rct b { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rct small { color: var(--mute); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rc .cb { position: static; }
+.rnone { color: var(--mute); font-size: 14px; margin: 0; padding: 4px 2px; }
+.rfoot { gap: 8px; justify-content: flex-end !important; }
+@media (max-width: 600px) { .rc { grid-template-columns: 30px minmax(0, 1fr) auto; } .rcs { grid-column: 2 / -1; grid-row: 2; } }
 .toast { position: fixed; z-index: 60; left: 50%; bottom: 22px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: var(--acc); color: var(--on-acc); padding: 10px 16px; border-radius: 12px; font-weight: 650; transition: .25s; max-width: calc(100vw - 32px); }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
@@ -137,12 +158,14 @@ input[type="search"], .ah input[type="text"], #ed input[type="text"] { height: 4
 <body>
 <header class="top">
   <h1>Atelier de palettes</h1>
-  <p class="lead">Chaque téléphone est la vraie maquette Studio. Touchez une palette à droite pour l’essayer dans le téléphone sélectionné ; les cœurs servent à voter à deux, « Ajuster » à retoucher chaque couleur.</p>
+  <p class="lead">Chaque téléphone est la vraie maquette Studio. Touchez une palette à droite pour l’essayer dans le téléphone sélectionné ; les cœurs servent à voter à deux, « Récap » montre ce que vous avez choisi.</p>
 </header>
 <div class="bar"><div>
   <div class="grp"><span class="lbl">Téléphones</span><div class="seg" id="count"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button></div></div>
   <div class="seg" id="mode"><button data-v="light">Clair</button><button data-v="dark">Sombre</button></div>
+  <div class="grp"><span class="lbl">Couleurs</span><div class="seg" id="lvl"><button data-v="sobre">Sobre</button><button data-v="franc">Franc</button><button data-v="intense">Intense</button></div></div>
   <button class="sw-tog" id="linked" role="switch" aria-checked="true"><i></i>Écrans liés</button>
+  <button class="rbtn" id="recap-btn" aria-haspopup="dialog">Récap<span id="recap-n">0</span></button>
   <div id="screens" aria-label="Écran affiché"></div>
 </div></div>
 
@@ -165,7 +188,7 @@ input[type="search"], .ah input[type="text"], #ed input[type="text"] { height: 4
   </aside>
 </main>
 <div class="foot">
-  <p>Ce qui change d’une palette à l’autre : la couleur de marque, les fonds, les boutons foncés et l’écran de connexion. Les niveaux gardent leur sens (réussi, oreille, paroles, présence) ; l’atelier les déplace seulement quand ils se confondraient avec la marque, et chaque texte est recalculé pour rester lisible.</p>
+  <p>Chaque palette change toutes les couleurs de l’appli : marque, fonds, cartes, texte, traits, barres, boutons, écran de connexion et les quatre niveaux. Le réglage « Couleurs » dose l’effet : Sobre reste proche de la source, Franc teinte tout l’écran, Intense va jusqu’au bout. Les niveaux gardent leur famille (vert réussi, bleu oreille, jaune paroles, rouge présence) mais prennent les nuances de la palette, et chaque texte est recalculé pour rester lisible. Les 5 teintes « Déjà faites » restent telles quelles, pour comparer.</p>
   <p>Quand vous avez choisi : bouton « Code » sous le téléphone, puis collez le bloc dans maquettes/teintes.css (ou envoyez-le moi).</p>
 </div>
 
@@ -174,6 +197,11 @@ input[type="search"], .ah input[type="text"], #ed input[type="text"] { height: 4
   <input type="text" id="ed-n" aria-label="Nom de la palette" maxlength="40">
   <div class="fields" id="ed-f"></div>
   <div class="row"><button class="gh" id="ed-reset">Revenir à l’original</button><button class="btn" id="ed-save">Garder dans Mes palettes</button></div>
+</div>
+<div class="sheet big" id="recap" hidden role="dialog" aria-label="Récap des palettes choisies">
+  <div class="row"><h2>Récap</h2><button class="gh" id="recap-x">Fermer</button></div>
+  <div id="recap-body"></div>
+  <div class="row rfoot"><button class="gh" id="recap-cp">Copier le récap</button><button class="btn" id="recap-cmp">Comparer nos favoris</button></div>
 </div>
 <div class="sheet" id="code" hidden role="dialog" aria-label="Code pour teintes.css">
   <div class="row"><h2>Pour teintes.css</h2><button class="gh" id="code-x">Fermer</button></div>
@@ -235,7 +263,26 @@ const GROUPS = [['bg', 'panel', 'ink', 'mute', 'line', 'track', 'soft', 'bar', '
   ['brand', 'on-brand', 'brand-text', 'brand-tint', 'brand-ink'], ['go', 'on-go', 'g-tint', 'g-text', 'g-ink'], ['sky', 'on-sky', 'b-tint', 'b-text', 'b-soft'],
   ['sun', 'on-sun', 'y-tint', 'y-text', 'y-ink'], ['rec', 'on-rec', 'r-tint', 'r-text']];
 const TOK = GROUPS.flat();
-const DEF = { go: '#007A55', sky: '#3D7BFF', sun: '#FFB020', rec: '#D9342B' };
+// Couleurs de niveau : réussi (vert), oreille (bleu), paroles (jaune), présence (rouge). Chaque palette a les siennes :
+// celles de sa source (SYS), celles qu'elle donne, sinon des teintes accordées à sa marque, toujours dans la bonne famille.
+const ROLE = { go: { h: 152, lo: 128, hi: 182, l: .52, c: .13, alt: [135, 160, 188] }, sky: { h: 262, lo: 238, hi: 298, l: .6, c: .17, alt: [235, 262, 298] },
+  sun: { h: 78, lo: 58, hi: 96, l: .8, c: .16, alt: [50, 78, 98] }, rec: { h: 27, lo: 14, hi: 40, l: .57, c: .19, alt: [12, 27, 44] } };
+const SYS = { tailwind: { go: '#059669', sky: '#3B82F6', sun: '#FBBF24', rec: '#DC2626' }, radix: { go: '#46A758', sky: '#0090FF', sun: '#FFC53D', rec: '#E5484D' },
+  opencolor: { go: '#37B24D', sky: '#228BE6', sun: '#FCC419', rec: '#F03E3E' }, material: { go: '#388E3C', sky: '#1E88E5', sun: '#FFC107', rec: '#E53935' },
+  flatui: { go: '#27AE60', sky: '#3498DB', sun: '#F1C40F', rec: '#E74C3C' } };
+function roleColor(k, B, own, sys, pull = .3) {
+  const r = ROLE[k];
+  if (own) return own.toUpperCase();                       // donnée par la palette (thème connu, retouche, source) : on la garde
+  let c;
+  if (sys) c = lch(sys);
+  else {                                                    // accordée : teinte tirée vers la marque, vivacité et clarté à son image
+    const sd = ((B.h - r.h + 540) % 360) - 180, f = clamp(B.c / .14, .45, 1.1);
+    c = { h: clamp(r.h + sd * pull, r.lo, r.hi), c: r.c * f, l: clamp(r.l + (B.l - .5) * .2, r.l - .07, r.l + .07) };
+  }
+  const same = k === 'go' && dist(c.h, B.h) < 10;           // marque verte : le vert « réussi » peut être le même (comme Vert studio)
+  if (B.c > .06 && !same && dist(c.h, B.h) < 30) c.h = r.alt.slice().sort((a, b) => dist(b, B.h) - dist(a, B.h))[0];
+  return sys && c.h === lch(sys).h ? sys.toUpperCase() : mk(c.l, c.c, c.h);
+}
 function role(T, k, s, hex, dark) {
   const { l, c, h } = lch(hex), min = k === 'sky' ? 3 : 4.5;
   let base = hex.toUpperCase();
@@ -246,54 +293,67 @@ function role(T, k, s, hex, dark) {
   if (s === 'b') T['b-soft'] = dark ? mk(.4, Math.min(c * .5, .09), h) : mk(.85, Math.min(c * .5, .09), h);
   else if (s !== 'r') T[s + '-ink'] = dark ? fit(mk(.92, Math.min(c * .4, .06), h), tint, 7.2, 1) : fit(mk(.3, Math.min(c * .8, .12), h), tint, 7.2, -1);
 }
-function derive(p) {
-  const B = lch(p.b);
+// Intensité : « sobre » respecte la source (fonds presque gris), « franc » teinte tout l'écran dans la palette,
+// « intense » va jusqu'au bout (fonds, cartes, texte, traits, barres, boutons, connexion, niveaux, tout dans ses teintes).
+const LVL = { sobre: { nc: 0, pull: 0, sys: true }, franc: { nc: .024, pull: .3, sys: false }, intense: { nc: .045, pull: .5, sys: false } };
+function derive(p, lv) {
+  if (p.f === 'mine') lv = 'sobre';                         // une palette retouchée à la main garde exactement ses couleurs
+  const V = LVL[lv] || LVL.franc, k = lv === 'intense' ? 2 : lv === 'franc' ? 1 : 0, B = lch(p.b), warm = B.c > .05;
   let nh = p.nh, nc = p.nc;
   if (p.bg) { const g = lch(p.bg); if (nh == null) nh = g.h; if (nc == null) nc = Math.min(g.c, .03); }
   if (nh == null) nh = B.h; if (nc == null) nc = .01;
-  const R = { go: p.go, sky: p.sky, sun: p.sun, rec: p.rec };
-  if (!R.sky && B.c > .06 && dist(B.h, lch(DEF.sky).h) < 35) R.sky = '#8257E6';
-  if (!R.sun && B.c > .07 && dist(B.h, lch(DEF.sun).h) < 32) R.sun = '#FF8A5C';
-  if (!R.rec && B.c > .1 && dist(B.h, lch(DEF.rec).h) < 22) R.rec = '#C9401F';
-  if (!R.go && B.c > .06) { const dg = dist(B.h, lch(DEF.go).h); if (dg > 8 && dg < 45 && dist(B.h, lch('#357D26').h) > 25) R.go = '#357D26'; }
-  for (const k in DEF) if (!R[k]) R[k] = DEF[k];
-  const L = {}, D = {};
-  // Clair
-  L.bg = (p.bg || mk(.968, nc, nh)).toUpperCase(); const gb = lch(L.bg);
-  L.panel = (p.panel || '#FFFFFF').toUpperCase();
-  L.ink = fit(p.ink || mk(.2, Math.min(nc * 2.5, .035), nh), [L.bg, L.panel], 7.5, -1);
-  L.mute = fit(mk(.53, Math.min(nc * 2, .03), nh), [L.bg, L.panel], 4.6, -1);
-  L.line = rgba(L.ink, .1);
-  L.track = mk(gb.l - .045, Math.min(nc * 1.2, .03), nh); L.soft = mk(gb.l - .018, nc, nh); L.bar = mk(gb.l - .13, Math.min(nc * 1.3, .03), nh); L['seg-on'] = L.panel;
-  L.inv = (p.i || L.ink).toUpperCase(); const gi = lch(L.inv);
+  if (k === 2 && warm) nh = B.h;                             // intense : les gris prennent la teinte de la marque
+  nc = Math.max(nc, V.nc);
+  const R = {}, sys = V.sys ? SYS[p.f] || {} : {};
+  for (const r in ROLE) R[r] = roleColor(r, B, p[r], sys[r], V.pull);
+  const L = {}, D = {}, srcBg = p.bg ? lch(p.bg) : null;
+  // ----- Clair : fonds, cartes, texte, traits
+  L.bg = (k === 0 ? p.bg || mk(.968, nc, nh) : k === 1 ? (srcBg ? mk(clamp(srcBg.l, .94, .972), Math.max(srcBg.c, nc), srcBg.h) : mk(.958, nc, nh)) : mk(.932, nc, nh)).toUpperCase();
+  const gb = lch(L.bg);
+  L.panel = (k === 0 ? p.panel || '#FFFFFF' : k === 1 ? p.panel || mk(.993, nc * .3, gb.h) : mk(.984, nc * .4, gb.h)).toUpperCase();
+  const inkSrc = p.ink && k === 0 ? p.ink : mk(.2 + k * .02, [Math.min(nc * 2.5, .035), .045, .065][k], warm && k ? B.h : nh);
+  L.ink = fit(inkSrc, [L.bg, L.panel], 7.5, -1);
+  L.mute = fit(mk(.53, Math.min(nc * [2, 1.7, 1.5][k], .07), gb.h), [L.bg, L.panel], 4.6, -1);
+  L.line = rgba(L.ink, [.1, .12, .14][k]);
+  const nc2 = Math.min(nc * 1.25, .06);
+  L.track = mk(gb.l - .045, nc2, gb.h); L.soft = mk(gb.l - .018, nc, gb.h); L.bar = mk(gb.l - .13, nc2, gb.h); L['seg-on'] = L.panel;
+  // ----- Boutons foncés : la couleur de la palette en profondeur (plus seulement du noir)
+  L.inv = (p.i || (k === 0 ? L.ink : mk(.3 + k * .015, Math.min(B.c * [0, .55, .8][k], [0, .09, .13][k]), B.h))).toUpperCase(); const gi = lch(L.inv);
   L['on-inv'] = '#FFFFFF';
-  L['inv-mute'] = fit(mk(.78, Math.min(gi.c, .04), gi.h), L.inv, 4.6, 1);
-  // Écran de connexion (le même en clair et en sombre)
-  const nb = p.night ? lch(p.night) : { l: .21, c: Math.min(.055, B.c * .35 + .01), h: B.c > .05 ? B.h : nh };
-  const N = { night: (p.night || mk(nb.l, nb.c, nb.h)).toUpperCase() };
+  L['inv-mute'] = fit(mk(.78, Math.min(gi.c * .6 + .01, .06), gi.h), L.inv, 4.6, 1);
+  // ----- Écran de connexion (le même en clair et en sombre)
+  const pn = p.night ? lch(p.night) : null;
+  const nb = k === 2 ? { l: pn ? clamp(pn.l, .2, .3) : .25, c: Math.min(.12, Math.max(.08, B.c * .7)), h: B.h }
+    : k === 1 ? (pn ? { l: pn.l, c: Math.max(pn.c, Math.min(.07, B.c * .5 + .01)), h: pn.c > .02 ? pn.h : B.h } : { l: .22, c: Math.min(.08, B.c * .5 + .01), h: warm ? B.h : nh })
+    : (pn || { l: .21, c: Math.min(.055, B.c * .35 + .01), h: warm ? B.h : nh });
+  const N = { night: (k === 0 && p.night ? p.night : mk(nb.l, nb.c, nb.h)).toUpperCase() };
   N['night-2'] = mk(nb.l + .075, nb.c, nb.h); N['night-line'] = mk(nb.l + .12, nb.c, nb.h);
-  N['night-mute'] = fit(mk(.8, Math.min(nb.c, .04), nb.h), [N.night, N['night-2']], 4.6, 1); N['night-ink'] = '#FFFFFF';
+  N['night-mute'] = fit(mk(.8, Math.min(nb.c * .6 + .01, .06), nb.h), [N.night, N['night-2']], 4.6, 1); N['night-ink'] = '#FFFFFF';
   Object.assign(L, N);
+  // ----- Marque et niveaux
   [L.brand, L['on-brand']] = solid(p.b); L['brand-text'] = fit(L.brand, L.bg, 4.6, -1);
-  L['brand-tint'] = mk(.94, Math.min(B.c * .3, .05), B.h); L['brand-ink'] = fit(mk(.32, Math.min(B.c * .8, .13), B.h), L['brand-tint'], 7.2, -1);
+  L['brand-tint'] = mk(.94 - k * .015, Math.min(B.c * (.3 + k * .1), .05 + k * .015), B.h); L['brand-ink'] = fit(mk(.32, Math.min(B.c * .8, .13), B.h), L['brand-tint'], 7.2, -1);
   role(L, 'go', 'g', R.go, false); role(L, 'sky', 'b', R.sky, false); role(L, 'sun', 'y', R.sun, false); role(L, 'rec', 'r', R.rec, false);
-  // Sombre
-  D.bg = (p.bgD || mk(.155, Math.min(nc * 1.3, .03), nh)).toUpperCase(); const gd = lch(D.bg);
-  D.panel = (p.panelD || mk(gd.l + .055, Math.min(nc * 1.4, .03), nh)).toUpperCase();
-  D.ink = fit(p.inkD || mk(.95, Math.min(nc, .02), nh), [D.bg, D.panel], 7.5, 1);
-  D.mute = fit(mk(.72, Math.min(nc * 1.5, .03), nh), [D.bg, D.panel], 4.6, 1);
-  D.line = 'rgba(255,255,255,.09)';
-  D.track = mk(gd.l + .12, Math.min(nc * 1.3, .03), nh); D.soft = mk(gd.l + .09, Math.min(nc * 1.3, .03), nh); D.bar = mk(gd.l + .18, Math.min(nc * 1.3, .03), nh); D['seg-on'] = D.bar;
-  D.inv = D.ink; D['on-inv'] = D.bg; D['inv-mute'] = fit(mk(.5, Math.min(nc * 1.5, .03), nh), D.inv, 4.6, -1);
+  // ----- Sombre
+  const srcBgD = p.bgD ? lch(p.bgD) : null;
+  D.bg = (k === 0 ? p.bgD || mk(.155, Math.min(nc * 1.3, .03), nh) : k === 1 ? (srcBgD ? mk(clamp(srcBgD.l, .14, .2), Math.max(srcBgD.c, .025), srcBgD.c > .015 ? srcBgD.h : nh) : mk(.165, .028, nh)) : mk(.19, .048, nh)).toUpperCase();
+  const gd = lch(D.bg);
+  D.panel = (k === 0 && p.panelD ? p.panelD : mk(gd.l + .055, Math.min(gd.c + .006, .06), gd.h)).toUpperCase();
+  D.ink = fit(k === 0 && p.inkD ? p.inkD : mk(.95, Math.min(nc * .6, .03), nh), [D.bg, D.panel], 7.5, 1);
+  D.mute = fit(mk(.72, Math.min(nc * 1.3, .05), gd.h), [D.bg, D.panel], 4.6, 1);
+  D.line = 'rgba(255,255,255,' + [.09, .1, .12][k] + ')';
+  const dc = Math.min(gd.c + .005, .06);
+  D.track = mk(gd.l + .12, dc, gd.h); D.soft = mk(gd.l + .09, dc, gd.h); D.bar = mk(gd.l + .18, dc, gd.h); D['seg-on'] = D.bar;
+  D.inv = D.ink; D['on-inv'] = D.bg; D['inv-mute'] = fit(mk(.5, Math.min(nc * 1.5, .05), nh), D.inv, 4.6, -1);
   Object.assign(D, N);
   const bd = p.bD ? lch(p.bD) : { l: clamp(B.l + .04, .45, .85), c: B.c, h: B.h };
   [D.brand, D['on-brand']] = solid(p.bD || mk(bd.l, bd.c, bd.h));
   D['brand-text'] = fit(mk(Math.max(bd.l, .78), Math.min(bd.c, .14), bd.h), D.bg, 4.6, 1);
-  D['brand-tint'] = mk(.28, Math.min(bd.c * .35, .06), bd.h); D['brand-ink'] = fit(mk(.9, Math.min(bd.c * .4, .06), bd.h), D['brand-tint'], 7.2, 1);
+  D['brand-tint'] = mk(.28 + k * .01, Math.min(bd.c * (.35 + k * .1), .06 + k * .015), bd.h); D['brand-ink'] = fit(mk(.9, Math.min(bd.c * .4, .06), bd.h), D['brand-tint'], 7.2, 1);
   role(D, 'go', 'g', R.go, true); role(D, 'sky', 'b', R.sky, true); role(D, 'sun', 'y', R.sun, true); role(D, 'rec', 'r', R.rec, true);
   return { light: L, dark: D };
 }
-const tok = p => p._t || (p._t = p.tok || derive(p));
+const tok = p => p.tok || ((p._c = p._c || {})[S.lvl] || (p._c[S.lvl] = derive(p, S.lvl)));
 
 // Mêmes contrôles que outils/verif-teintes.py
 const PAIRES = [['ink', 'bg', 7], ['mute', 'bg', 4.5], ['mute', 'panel', 4.5], ['on-inv', 'inv', 7], ['inv-mute', 'inv', 4.5], ['night-mute', 'night', 4.5], ['night-ink', 'night-2', 4.5],
@@ -315,11 +375,11 @@ function fromRaw(raw) {
   if (dark.l < .34 && dark !== br) { o.i = dark.hex; o.night = dark.hex; }
   if (light.l > .93 && light.c < .045 && light !== br) o.bg = light.hex;
   else { o.nh = (light.c > .01 ? light : dark.c > .01 ? dark : br).h; o.nc = clamp(light.c * .5, .004, .02); }
-  const pick = t => C.find(x => x !== br && t(x));
-  const sun = pick(x => x.h >= 50 && x.h <= 115 && x.l > .68 && x.c > .08); if (sun) o.sun = sun.hex;
-  const sky = pick(x => x.h >= 215 && x.h <= 315 && x.c > .07 && x.l > .42 && x.l < .82 && dist(x.h, br.h) > 35); if (sky) o.sky = sky.hex;
-  const rec = pick(x => (x.h <= 40 || x.h >= 345) && x.c > .12 && x.l > .42 && x.l < .75 && dist(x.h, br.h) > 25); if (rec) o.rec = rec.hex;
-  const go = pick(x => x.h >= 130 && x.h <= 180 && x.c > .07 && x.l > .4 && x.l < .8 && dist(x.h, br.h) > 30); if (go) o.go = go.hex;
+  // Chaque autre couleur de la source va au niveau dont la famille est la plus proche (au plus 45°), si elle est assez vive
+  const OK = { go: x => x.l > .35 && x.l < .85, sky: x => x.l > .35 && x.l < .85, sun: x => x.l > .6, rec: x => x.l > .38 && x.l < .78 };
+  const pairs = [];
+  C.forEach(x => { if (x === br || x.c < .06) return; for (const k in ROLE) { const d = dist(x.h, ROLE[k].h); if (d <= 45 && OK[k](x) && dist(x.h, br.h) > 25) pairs.push([d, k, x]); } });
+  pairs.sort((a, b) => a[0] - b[0]).forEach(([, k, x]) => { if (!o[k] && !x.used) { o[k] = x.hex; x.used = 1; } });
   return o;
 }
 
@@ -413,8 +473,11 @@ function decode(id) {
 // ---------- État ----------
 const KEY = 'atelier-palettes';
 const W = innerWidth;
-let S = { n: W < 700 ? 1 : W < 1250 ? 2 : 3, slots: ['vert', 'nuit', 'etole'], act: 0, mode: 'light', screen: 'accueil', fam: 'all', q: '', linked: true, votes: {}, names: ['Moi', 'Mon ami'], mine: [], rand: [] };
+let S = { n: W < 700 ? 1 : W < 1250 ? 2 : 3, slots: ['vert', 'nuit', 'etole'], act: 0, mode: 'light', screen: 'accueil', fam: 'all', q: '', linked: true, lvl: 'franc', votes: {}, names: ['Pierre', 'Marc'], mine: [], rand: [] };
 try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+const NOMS = ['Pierre', 'Marc'];
+if (S.names[0] === 'Moi') S.names[0] = NOMS[0];
+if (S.names[1] === 'Mon ami') S.names[1] = NOMS[1];
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 let LIB = [], ALL = {};
 const add = p => { if (!ALL[p.id]) { ALL[p.id] = p; LIB.push(p); } return ALL[p.id]; };
@@ -522,19 +585,67 @@ function paintCards() {
   }).join('') : '<p class="empty">' + (S.fam === 'fav' ? 'Pas encore de favori : touchez un cœur sur une palette.' : 'Aucune palette ne correspond.') + '</p>';
 }
 function apply(i, id) {
-  S.slots[i] = id; save(); paintSlot(i); paintCards(); hash();
+  S.slots[i] = id; save(); paintSlot(i); paintCards(); hash(); paintRecap();
   if ($('ed').hidden === false && i === S.act) fillEd();
 }
 function vote(id, k) {
   const v = S.votes[id] || [0, 0]; v[k] = v[k] ? 0 : 1; S.votes[id] = v; if (!v[0] && !v[1]) delete S.votes[id];
-  save(); paintCards(); paintFams(); for (let i = 0; i < S.n; i++) if (S.slots[i] === id) paintSlot(i);
+  save(); paintCards(); paintFams(); paintRecap(); for (let i = 0; i < S.n; i++) if (S.slots[i] === id) paintSlot(i);
   if (v[0] && v[1]) toast('Vous aimez tous les deux : ' + get(id).n);
 }
 function step(i, d) {
   const L = list().length ? list() : LIB, k = L.findIndex(p => p.id === S.slots[i]);
   apply(i, L[((k < 0 ? -1 : k) + d + L.length) % L.length].id);
 }
-function hash() { const h = '#vs-' + S.slots.slice(0, S.n).join('-'); if (location.hash !== h) history.replaceState(null, '', h); }
+function hash() { const h = '#vs-' + S.lvl + '-' + S.slots.slice(0, S.n).join('-'); if (location.hash !== h) history.replaceState(null, '', h); }
+
+// ---------- Récap ----------
+function rcRow(p, slot) {
+  const t = tok(p), used = S.slots.slice(0, S.n), v = S.votes[p.id] || [];
+  const who = [0, 1].filter(k => v[k]).map(k => S.names[k]).join(' et ');
+  return '<div class="rc" data-id="' + p.id + '"><span class="tag' + (slot == null ? ' no' : '') + '">' + (slot == null ? '·' : 'ABC'[slot]) + '</span>' +
+    '<div class="rcs" title="En haut : clair · en bas : sombre"><span class="strip">' + SWK.map(k => '<i style="background:' + t.light[k] + '"></i>').join('') + '</span><span class="strip">' + SWK.map(k => '<i style="background:' + t.dark[k] + '"></i>').join('') + '</span></div>' +
+    '<div class="rct"><b>' + esc(p.n) + '</b><small>' + esc(p.src) + (who ? ' · aimée par ' + esc(who) : '') + '</small></div>' +
+    '<div class="cb">' + used.map((id, i) => '<button data-slot="' + i + '" aria-pressed="' + (id === p.id) + '" aria-label="Mettre ' + esc(p.n) + ' dans le téléphone ' + 'ABC'[i] + '">' + 'ABC'[i] + '</button>').join('') +
+    '<button data-code aria-label="Code de ' + esc(p.n) + '" style="width:auto;padding:0 10px">Code</button></div></div>';
+}
+function groups() {
+  const favs = LIB.filter(p => votes(p.id) > 0), v = p => S.votes[p.id] || [];
+  return { both: favs.filter(p => v(p)[0] && v(p)[1]), one: favs.filter(p => v(p)[0] && !v(p)[1]), two: favs.filter(p => !v(p)[0] && v(p)[1]) };
+}
+function paintRecap() {
+  const g = groups(); $('recap-n').textContent = g.both.length + g.one.length + g.two.length;
+  if ($('recap').hidden) return;
+  const N = S.names, list = (a, none) => a.length ? '<div class="rl">' + a.map(p => rcRow(p)).join('') + '</div>' : '<p class="rnone">' + none + '</p>';
+  $('recap-body').innerHTML =
+    '<section><h3>Dans les téléphones <small>' + S.n + '</small></h3><div class="rl">' + S.slots.slice(0, S.n).map((id, i) => rcRow(get(id), i)).join('') + '</div></section>' +
+    '<section><h3><i style="--pc:var(--p1)"></i><i style="--pc:var(--p2)"></i>' + esc(N[0]) + ' et ' + esc(N[1]) + ' aiment tous les deux <small>' + g.both.length + '</small></h3>' + list(g.both, 'Pas encore de palette aimée par vous deux.') + '</section>' +
+    '<section><h3><i style="--pc:var(--p1)"></i>' + esc(N[0]) + ' seulement <small>' + g.one.length + '</small></h3>' + list(g.one, 'Aucune pour l’instant.') + '</section>' +
+    '<section><h3><i style="--pc:var(--p2)"></i>' + esc(N[1]) + ' seulement <small>' + g.two.length + '</small></h3>' + list(g.two, 'Aucune pour l’instant.') + '</section>';
+}
+$('recap-btn').addEventListener('click', () => { $('recap').hidden = false; $('ed').hidden = true; $('code').hidden = true; paintRecap(); });
+$('recap-x').addEventListener('click', () => { $('recap').hidden = true; });
+$('recap-body').addEventListener('click', e => {
+  const b = e.target.closest('button'), r = e.target.closest('.rc'); if (!b || !r) return;
+  if (b.dataset.slot) { S.act = +b.dataset.slot; paintAct(); apply(S.act, r.dataset.id); }
+  else if ('code' in b.dataset) { $('code-txt').value = cssOf(get(r.dataset.id)); $('recap').hidden = true; $('code').hidden = false; }
+});
+$('recap-cmp').addEventListener('click', () => {
+  const g = groups(), top = g.both.concat(g.one, g.two).slice(0, 3);
+  if (!top.length) { toast('Touchez d’abord un cœur sur les palettes qui vous plaisent'); return; }
+  const n = top.length;
+  top.forEach((p, i) => { S.slots[i] = p.id; });
+  if (n !== S.n) { S.n = n; S.act = 0; save(); paintSeg(); paintStage(); } else { save(); for (let i = 0; i < n; i++) paintSlot(i); }
+  paintCards(); hash(); paintRecap(); $('recap').hidden = true;
+  toast(n === 1 ? 'Votre favorite est dans le téléphone' : 'Vos ' + n + ' favorites sont côte à côte');
+});
+$('recap-cp').addEventListener('click', () => {
+  const g = groups(), N = S.names, nm = a => a.length ? a.map(p => p.n).join(', ') : '—';
+  const txt = 'Récap de l’atelier de palettes\n' + N[0] + ' et ' + N[1] + ' : ' + nm(g.both) + '\n' + N[0] + ' seulement : ' + nm(g.one) + '\n' + N[1] + ' seulement : ' + nm(g.two) +
+    '\nDans les téléphones : ' + S.slots.slice(0, S.n).map((id, i) => 'ABC'[i] + ' ' + get(id).n).join(', ') + '\nLien : ' + location.href;
+  const fb = () => { $('code-txt').value = txt; $('recap').hidden = true; $('code').hidden = false; toast('Copie impossible ici : le texte est affiché, copiez-le'); };
+  try { navigator.clipboard.writeText(txt).then(() => toast('Récap copié : collez-le dans un message'), fb); } catch (e) { fb(); }
+});
 
 // ---------- Ajuster ----------
 const EDF = [['b', 'Marque', 'accents, serviteur', 'brand'], ['i', 'Boutons foncés', 'boutons pleins', 'inv'], ['bg', 'Fond', 'fond en clair', 'bg'], ['night', 'Connexion', 'écran d’accueil', 'night'],
@@ -587,7 +698,7 @@ $('stage').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.step) step(i, +b.dataset.step);
   else if (b.classList.contains('hv')) vote(S.slots[i], +b.dataset.p);
-  else if ('ed' in b.dataset) { edBase = null; fillEd(); $('ed').hidden = false; $('code').hidden = true; }
+  else if ('ed' in b.dataset) { edBase = null; fillEd(); $('ed').hidden = false; $('code').hidden = true; $('recap').hidden = true; }
   else if ('cp' in b.dataset) { $('code-txt').value = cssOf(get(S.slots[i])); $('code').hidden = false; $('ed').hidden = true; }
 });
 $('cards').addEventListener('click', e => {
@@ -608,24 +719,38 @@ $('mode').addEventListener('click', e => {
   frames.forEach(f => { f.ready = false; f.el.classList.remove('ok'); f.el.src = src(); });
   for (let i = 0; i < S.n; i++) paintSlot(i); paintCards();
 });
+$('lvl').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.dataset.v === S.lvl) return; S.lvl = b.dataset.v; save(); paintSeg();
+  for (let i = 0; i < S.n; i++) paintSlot(i); paintCards(); paintRecap(); hash();
+  toast({ sobre: 'Sobre : fonds presque neutres, comme la source', franc: 'Franc : tout l’écran prend les teintes de la palette', intense: 'Intense : la palette partout, à fond' }[S.lvl]);
+});
 $('linked').addEventListener('click', () => { S.linked = !S.linked; save(); paintSeg(); });
 $('screens').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) goScreen(b.dataset.v); });
-[0, 1].forEach(k => { const el = $('name' + k); el.value = S.names[k]; el.addEventListener('input', () => { S.names[k] = el.value.trim() || (k ? 'Mon ami' : 'Moi'); save(); for (let i = 0; i < S.n; i++) paintSlot(i); }); });
+[0, 1].forEach(k => { const el = $('name' + k); el.value = S.names[k]; el.addEventListener('input', () => { S.names[k] = el.value.trim() || NOMS[k]; save(); for (let i = 0; i < S.n; i++) paintSlot(i); paintRecap(); }); });
 addEventListener('keydown', e => {
   if (e.target.closest('input, textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); step(S.act, e.key === 'ArrowRight' ? 1 : -1); }
   else if (/^[123]$/.test(e.key) && +e.key <= S.n) { S.act = +e.key - 1; save(); paintAct(); paintCards(); }
-  else if (e.key === 'Escape') { $('ed').hidden = true; $('code').hidden = true; }
+  else if (e.key === 'Escape') { $('ed').hidden = true; $('code').hidden = true; $('recap').hidden = true; }
 });
 function paintSeg() {
   $('count').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === S.n)));
   $('mode').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === S.mode)));
+  $('lvl').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === S.lvl)));
   $('linked').setAttribute('aria-checked', String(S.linked));
   document.documentElement.dataset.mode = S.mode;
 }
 addEventListener('claude:export', e => e.detail.setRows('#cards', LIB.map(p => ({ Palette: p.n, Source: p.src, Marque: tok(p).light.brand, Fond: tok(p).light.bg, Votes: votes(p.id) }))));
 
 // ---------- Démarrage ----------
+// Lien « #vs-intensité-palette-palette… » : reprend la même comparaison (aussi quand on colle un lien dans la page ouverte)
+function readHash() {
+  const h = location.hash.match(/^#vs-([a-z0-9-]+)$/i); if (!h) return false;
+  const parts = h[1].split('-'); if (LVL[parts[0]]) S.lvl = parts.shift();
+  const ids = parts.filter(get).slice(0, 3); if (ids.length) { S.n = ids.length; ids.forEach((id, i) => { S.slots[i] = id; }); }
+  if (S.act >= S.n) S.act = 0; return true;
+}
+addEventListener('hashchange', () => { if (readHash()) { save(); paintSeg(); paintStage(); paintCards(); paintFams(); paintRecap(); } });
 async function existing() {
   try {
     const css = await (await fetch(BASE + 'teintes.css')).text(), bl = {};
@@ -648,14 +773,13 @@ async function existing() {
   [EGLISE, TAILWIND, RADIX, OPENC, MATERIAL, THEMES, FLAT, COOLORS, HUNT, YOURP].forEach(g => g.forEach(add));
   S.mine.forEach(m => add(Object.assign({}, m, { f: 'mine' })));
   S.rand.forEach(get);
-  const h = location.hash.match(/^#vs-([a-z0-9-]+)$/i);
-  if (h) { const ids = h[1].split('-').filter(get).slice(0, 3); if (ids.length) { S.n = ids.length; ids.forEach((id, i) => { S.slots[i] = id; }); } }
+  readHash();
   S.slots = S.slots.map(id => get(id) ? id : (LIB[0] && LIB[0].id));
   while (S.slots.length < 3) S.slots.push(LIB[S.slots.length].id);
   if (S.act >= S.n) S.act = 0;
   $('q').value = S.q;
   screens = Object.keys(LABELS); paintScreens(); screens = [];
-  paintSeg(); paintFams(); paintStage(); paintCards(); hash();
+  paintSeg(); paintFams(); paintStage(); paintCards(); hash(); paintRecap();
 })();
 }
 </script>
