@@ -34,3 +34,7 @@
 !/fonts/copte/dco-bold.woff2
 .DS_Store
 *.icloud
+# Enregistrements de chantres : en ligne seulement avec l'accord de Pierre (ces deux-là : accord du 22/12/2026)
+/maquettes/audio/*
+!/maquettes/audio/genethlion.m4a
+!/maquettes/audio/pijinmisi.m4a

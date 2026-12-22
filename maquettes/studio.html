@@ -424,6 +424,38 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
 .phead { display: flex; gap: 14px; align-items: center; margin-top: 10px; }
 .phead .h1 { margin-top: 0; font-size: 32px; }
 .empty-note { color: var(--mute); text-align: center; padding: 28px 12px; font-weight: 600; }
+/* Apprendre un chant : comme Agios (phrases à choisir, boucle), avec le vrai son et les lettres qui s'allument (calage.js, lecture.js) */
+#s-apprendre { padding-bottom: 24px; }
+.lx-parts { margin-top: 14px; }
+.lx-parts button { flex: 1; height: 36px; padding: 0 6px; }
+#lx-phr { --n: 5; grid-template-columns: repeat(var(--n, 5), 1fr); touch-action: pan-y; }
+#lx-phr button { border-radius: 10px; padding: 8px 4px 6px; background: var(--soft); min-width: 0; color: var(--mute); }
+#lx-phr button.now { box-shadow: inset 0 0 0 2px var(--bar); }
+#lx-phr button.loop { background: var(--b-tint); box-shadow: inset 0 0 0 2px var(--sky); }
+#lx-phr .bars { pointer-events: none; }
+#lx-phr small { pointer-events: none; }
+#lx-phr button.now small, #lx-phr button.loop small { color: var(--ink); }
+.lx-seek { position: relative; height: 32px; margin-top: 6px; cursor: pointer; touch-action: none; }
+.lx-seek::before, .lx-seek i { content: ''; position: absolute; left: 0; top: 13px; height: 6px; border-radius: 3px; }
+.lx-seek::before { right: 0; background: var(--track); }
+.lx-seek i { width: 100%; background: var(--sky); transform-origin: 0 50%; clip-path: inset(0 calc(100% - var(--p, 0) * 100%) 0 0 round 3px); }
+.lx-seek::after { content: ''; position: absolute; top: 8px; left: calc(var(--p, 0) * (100% - 16px)); width: 16px; height: 16px; border-radius: 50%; background: var(--sky); }
+#s-apprendre .loopk { margin-top: 2px; }
+.lx-box { list-style: none; margin: 14px 0 0; padding: 0; min-height: calc(var(--lyric) * 4.7 + 30px); display: grid; align-items: center; text-align: center; }
+.lx-l { display: none; }
+.lx-l.cur { display: block; }
+.lx-l .cop { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px .3em; font-size: calc(var(--lyric) * 1.65); line-height: 1.35; }
+.lx-l small { display: block; margin-top: 8px; font-size: 16px; color: var(--mute); }
+.lx-l small.tr-ar { font-size: 18px; font-family: 'Geeza Pro', 'Noto Naskh Arabic', system-ui, sans-serif; }
+.lx-w { white-space: nowrap; border-radius: 12px; padding: 0 .08em; cursor: pointer; }
+.lx-c { display: inline-block; color: var(--mute); transform-origin: 50% 80%; transition: transform .3s var(--ease); }
+.lx-c.f { color: var(--ink); }
+.lx-c.c { color: transparent; -webkit-background-clip: text; background-clip: text; background-image: linear-gradient(90deg, var(--brand) calc(var(--p, 0) * 130% - 15%), var(--mute) calc(var(--p, 0) * 130% + 15%)); transform: translateY(-.03em) scale(1.12); }
+.lx-c.c.hold { transition: none; transform: translateY(calc(var(--p, 0) * -.08em)) scale(calc(1.14 + var(--p, 0) * .26)); }
+.lx-w.off { opacity: .45; }
+.lx-voc { display: flex; justify-content: center; align-items: center; gap: 8px; height: 26px; margin-top: 4px; font-size: 14px; font-weight: 700; color: var(--brand-text); }
+.lx-voc .cop { font-size: 21px; line-height: 1; padding-top: 5px; }
+@media (prefers-reduced-motion: reduce) { .lx-c, .lx-c.c, .lx-c.c.hold { transform: none; transition: none; } }
 /* Récitation à distance */
 .paroles { margin-top: 14px; padding: 6px 16px; text-align: center; }
 .paroles li { list-style: none; padding: 9px 6px; border-radius: 14px; transition: background-color .2s ease; }
@@ -531,6 +563,9 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
   <p class="sub">Ce que tu apprends en ce moment avec ton cours. Tous les chants sont dans la bibliothèque.</p>
   <div class="filters"><span class="on">À travailler</span><span>Kiahk</span><span>Vus au cours</span><span>Validés</span></div>
   <div class="mast">
+    <div class="grp"><span>Nativité · paroles animées, à essayer</span><span>2</span></div>
+    <a class="press" href="#apprendre" data-lec="genethlion"><b class="ct">Genethlion</b><small>9:31</small></a>
+    <a class="press" href="#apprendre" data-lec="pijinmisi"><b><span class="cop tc" lang="cop" aria-hidden="true">Pijinmici</span><span class="sr-only">Pijinmisi</span><span class="ph" aria-hidden="true">Pijinmisi + 2</span></b><small>12:12</small></a>
     <div class="grp"><span id="kiahk-grp">Kiahk · dans 6 jours</span><span>2 / 63</span></div>
     <a class="press" href="#chant"><b class="ct">Tiparthenos</b><small>Nouveau</small></a>
     <a class="press" href="#chant"><b>Hos de Kiahk</b><small>À reprendre</small></a>
@@ -572,10 +607,34 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
   </div>
 </section>
 
+<!-- ==================== APPRENDRE UN CHANT (paroles calées lettre par lettre) ==================== -->
+<section class="screen pad" id="s-apprendre">
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <div class="bk"><a href="#chants" id="lx-back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>Mes chants</a><span class="pill g">Essai</span></div>
+  <h1 class="ttl x" id="lx-t"></h1>
+  <div class="seg3 lx-parts" id="lx-parts" role="group" aria-label="Chant de l’enregistrement"></div>
+  <div class="wave">
+    <div class="phr" id="lx-phr" role="group" aria-label="Phrases : touche celle que tu veux écouter"></div>
+    <div class="lx-seek" id="lx-seek" role="slider" tabindex="0" aria-label="Position dans la section" aria-valuemin="0"><i></i></div>
+    <div class="loopk"><span id="lx-quoi"></span><span class="num"><span id="lx-now">0:00</span> / <span id="lx-dur">0:00</span></span></div>
+  </div>
+  <ol class="lx-box" id="lx-ol"></ol>
+  <div class="lx-voc"><span id="lx-hold-t"></span><span id="lx-hold-g"></span><span class="num" id="lx-hold-n"></span></div>
+  <div class="deck">
+    <button class="sp press" id="lx-speed" aria-label="Vitesse de lecture">1×</button>
+    <button class="go press" id="lx-play" aria-label="Écouter"><svg class="tri" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="pause" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+    <a class="rec press" href="#envoi"><i></i>Réciter</a>
+  </div>
+  <div class="ex">
+    <a class="e2 press" href="#atoi"><span>Exercice · par cœur</span><b>À toi de chanter</b><span id="lx-ok"></span></a>
+    <a class="e3 press" href="#envoi"><span>Récitation · à distance</span><b>Réciter à mon serviteur</b><span>Il t’écoute et te répond</span></a>
+  </div>
+</section>
+
 <!-- ==================== EXERCICE : À TOI DE CHANTER ==================== -->
 <section class="screen pad" id="s-atoi">
   <div class="status"><span>23:12</span><i><b></b></i></div>
-  <div class="bk"><a href="#chant"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>Fermer</a><span class="pill b">Agios · phrase 3 sur 5</span></div>
+  <div class="bk"><a href="#chant" data-ferme><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>Fermer</a><span class="pill b" id="atoi-pill">Agios · phrase 3 sur 5</span></div>
   <h1 class="x" style="font-size:30px;margin-top:14px">À toi de chanter</h1>
   <p class="sub">Le diacre chante la phrase. Puis le son se coupe : chante-la seul, sans regarder. Ensuite, réécoute et sois honnête.</p>
   <div class="stage">
@@ -590,9 +649,9 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
 <!-- ==================== RÉCITER À MON SERVITEUR (à distance) ==================== -->
 <section class="screen pad" id="s-envoi">
   <div class="status"><span>23:12</span><i><b></b></i></div>
-  <div class="bk"><a href="#chant"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>Fermer</a><span class="pill r">Agios · récitation</span></div>
+  <div class="bk"><a href="#chant" data-ferme><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>Fermer</a><span class="pill r" id="rec-pill">Agios · récitation</span></div>
   <h1 class="x" style="font-size:30px;margin-top:14px">Réciter à mon serviteur</h1>
-  <p class="sub">Chante Agios en entier en suivant les paroles. Ton serviteur t’écoute et te répond par un message vocal.</p>
+  <p class="sub">Chante <span id="rec-nom">Agios</span> en entier en suivant les paroles. Ton serviteur t’écoute et te répond par un message vocal.</p>
   <ol class="paroles card" id="rec-lyr" aria-label="Paroles d’Agios">
     <li><b class="cop" lang="cop" aria-hidden="true">Agioc `o :eoc</b><span class="sr-only">Agios o Theos</span><small class="tr-fr">Saint Dieu</small><small class="tr-ar" dir="rtl" lang="ar">قدوس الله</small></li>
     <li><b class="cop" lang="cop" aria-hidden="true">Agioc Ic,uroc</b><span class="sr-only">Agios ischyros</span><small class="tr-fr">Saint puissant</small><small class="tr-ar" dir="rtl" lang="ar">قدوس القوي</small></li>
@@ -949,16 +1008,29 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
   var verdict = document.getElementById('verdict'), msg = document.getElementById('atoi-msg');
   var steps = [document.getElementById('st1'), document.getElementById('st2'), document.getElementById('st3')];
   var plan = [['Écoute', 3000, 'var(--sky)'], ['À toi, chante seul', 4000, 'var(--rec)'], ['Réécoute', 3000, 'var(--go)']];
-  function run(i) {
+  var X = null, tour = 0;   // X = section choisie d'un vrai enregistrement, sinon la démo d'Agios
+  function run(i, id) {
+    if (id !== tour) return;
+    if (X) X.joue(i === 0 || i === 2);
     if (i >= plan.length) { phase.textContent = 'Alors ?'; ring.style.setProperty('--r', 1); verdict.classList.add('show'); steps.forEach(function (s) { s.classList.remove('on'); }); return; }
     steps.forEach(function (s, k) { s.classList.toggle('on', k === i); });
-    phase.textContent = plan[i][0]; var ph = document.getElementById('phrase'); ph.className = i === 1 ? '' : 'cop'; ph.textContent = i === 1 ? 'Phrase 3, de mémoire' : 'Agioc A;anatoc'; ring.style.setProperty('--ringc', plan[i][2]);
+    phase.textContent = plan[i][0]; var ph = document.getElementById('phrase'); ph.className = i === 1 ? '' : 'cop'; ph.textContent = i === 1 ? (X ? X.quoi : 'Phrase 3') + ', de mémoire' : X ? X.cop : 'Agioc A;anatoc'; ring.style.setProperty('--ringc', plan[i][2]);
     var t0 = performance.now();
-    (function tick(now) { var r = Math.min(1, (now - t0) / plan[i][1]); ring.style.setProperty('--r', r.toFixed(3)); if (r < 1) requestAnimationFrame(tick); else run(i + 1); })(t0);
+    (function tick(now) { var r = Math.min(1, (now - t0) / (X ? X.duree : plan[i][1])); ring.style.setProperty('--r', r.toFixed(3)); if (id !== tour) return; if (r < 1) requestAnimationFrame(tick); else run(i + 1, id); })(t0);
   }
-  go.addEventListener('click', function () { go.style.display = 'none'; msg.textContent = ''; verdict.classList.remove('show'); run(0); });
+  go.addEventListener('click', function () { go.style.display = 'none'; msg.textContent = ''; verdict.classList.remove('show'); run(0, ++tour); });
+  function prete() {
+    if (X) X.joue(false); tour++; X = window.CHANT ? window.CHANT.section() : null;
+    if (location.hash !== '#atoi') return;
+    document.getElementById('atoi-pill').textContent = X ? X.nom + ' · ' + X.pill : 'Agios · phrase 3 sur 5';
+    var ph = document.getElementById('phrase'); ph.className = 'cop'; ph.textContent = X ? X.cop : 'Agioc A;anatoc';
+    phase.textContent = 'Prêt ?'; ring.style.setProperty('--r', 0); steps.forEach(function (s) { s.classList.remove('on'); });
+    verdict.classList.remove('show'); msg.textContent = ''; go.style.display = ''; go.textContent = 'Commencer';
+  }
+  addEventListener('hashchange', prete); addEventListener('load', prete);
   verdict.addEventListener('click', function (e) {
     var b = e.target.closest('[data-v]'); if (!b) return;
+    if (X && b.dataset.v === 'ok') X.reussi();
     msg.textContent = b.dataset.v === 'ok' ? 'Noté. Réussis-la encore un autre jour pour qu’elle compte dans « Par cœur ».' : 'Pas de souci : elle revient demain dans ta séance du soir.';
     verdict.classList.remove('show'); go.style.display = ''; go.textContent = 'Recommencer';
   });
@@ -1105,6 +1177,7 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
     closeSheets();
     if (location.hash === '#present') pres.classList.toggle('done', S.present);
     if (location.hash === '#chant') setSpeed(S.speed);
+    if (location.hash === '#envoi' && recState !== 'rec') renderEnvoi();
     if (location.hash !== '#envoi' && recState === 'rec') { clearInterval(recT); recState = 'idle'; renderEnvoi(); }
   });
 
@@ -1265,7 +1338,7 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
     if (!p) { p = perByName('Chants annuels de la messe'); k = 'Toute l’année'; }
     return { p: p, k: k };
   }
-  function songRow(t, sub) { if (COP[t]) sub = phOf(t) + (sub ? ' · ' + sub : ''); return '<a class="press" href="#chant"><span><b>' + tHTML(t) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' + CHEV + '</a>'; }
+  function songRow(t, sub) { if (COP[t]) sub = phOf(t) + (sub ? ' · ' + sub : ''); var lec = { 'Genethlion': 'genethlion', 'Iparthenos / pijinmisi': 'pijinmisi' }[t]; return '<a class="press" href="' + (lec ? '#apprendre" data-lec="' + lec + '" data-de="periode' : '#chant') + '"><span><b>' + tHTML(t) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' + CHEV + '</a>'; }
   function renderBiblio() {
     var m = periodeDuMoment(), total = B.periodes.reduce(function (a, p) { return a + p.chants.length; }, 0);
     $('lib-sub').textContent = 'La référence du diacre : ' + total + ' chants, classés selon les périodes de l’année.';
@@ -1357,10 +1430,13 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
 
   // ---------- Élève : réciter à son serviteur ----------
   var recState = 'idle', recT = null, recS = 0;
+  var nomRec = function () { return (S.envoi && S.envoi.c) || (S.envoi || S.reply ? 'Agios' : window.CHANT ? window.CHANT.nom : 'Agios'); };
+  var deNom = function (n) { return (/^[AEIOU]/.test(n) ? 'd’' : 'de ') + n; };
+  var lyrAgios = $('rec-lyr').innerHTML;
   function verdictHTML() {
     var ok = S.reply.v === 'ok';
-    return '<div class="row" style="display:flex;justify-content:space-between;align-items:center"><span class="k">Réponse de ton serviteur · Agios</span><span class="pill ' + (ok ? 'g">Validé' : 'r">À retravailler') + '</span></div>' +
-      '<p class="sub">' + (ok ? 'Il a écouté ta récitation : Agios est validé. Bravo !' : 'Il a écouté ta récitation et te demande de retravailler Agios.') + '</p>' +
+    return '<div class="row" style="display:flex;justify-content:space-between;align-items:center"><span class="k">Réponse de ton serviteur · ' + nomRec() + '</span><span class="pill ' + (ok ? 'g">Validé' : 'r">À retravailler') + '</span></div>' +
+      '<p class="sub">' + (ok ? 'Il a écouté ta récitation : ' + nomRec() + ' est validé. Bravo !' : 'Il a écouté ta récitation et te demande de retravailler ' + nomRec() + '.') + '</p>' +
       (S.reply.voice ? player(S.reply.voice, true) : '');
   }
   function lyr(n) { $('rec-lyr').querySelectorAll('li').forEach(function (li, i) { li.classList.toggle('cur', i === n); }); }
@@ -1368,6 +1444,8 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
     var st = S.reply ? 'reply' : S.envoi ? 'sent' : recState;
     $('rec-box').hidden = !(st === 'idle' || st === 'rec');
     $('rec-lyr').hidden = !(st === 'idle' || st === 'rec');
+    var nr = nomRec(); $('rec-pill').textContent = nr + ' · récitation'; $('rec-nom').textContent = nr; $('rec-lyr').setAttribute('aria-label', 'Paroles ' + deNom(nr));
+    if (st === 'idle') $('rec-lyr').innerHTML = nr !== 'Agios' && window.CHANT ? window.CHANT.paroles() : lyrAgios;
     lyr(st === 'rec' ? 0 : -1);
     $('rec-box').classList.toggle('on', st === 'rec'); $('rec-btn').classList.toggle('on', st === 'rec');
     $('rec-btn').setAttribute('aria-label', st === 'rec' ? 'Arrêter' : 'Enregistrer');
@@ -1380,7 +1458,7 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
     $('env-status').textContent = S.reply ? 'Réponse reçue : ' + (S.reply.v === 'ok' ? 'validé' : 'à retravailler') : S.envoi ? 'Envoyé · en attente d’écoute' : 'Il t’écoute et te répond';
     var rc = $('reply-card');
     rc.hidden = !(S.reply || S.envoi);
-    rc.innerHTML = S.reply ? verdictHTML() : S.envoi ? '<span class="k">Récitation d’Agios envoyée à ton serviteur</span><p class="sub">En attente d’écoute. Tu seras prévenu de sa réponse.</p>' : '';
+    rc.innerHTML = S.reply ? verdictHTML() : S.envoi ? '<span class="k">Récitation ' + deNom(nomRec()) + ' envoyée à ton serviteur</span><p class="sub">En attente d’écoute. Tu seras prévenu de sa réponse.</p>' : '';
   }
   $('rec-btn').addEventListener('click', function () {
     if (recState === 'rec') { clearInterval(recT); recState = 'done'; $('rec-play').innerHTML = player(Math.max(1, Math.round(recS)), false); renderEnvoi(); return; }
@@ -1389,13 +1467,13 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
     recT = setInterval(function () { recS += .1; $('rec-t').textContent = mmss(Math.floor(recS)); lyr(Math.min(4, Math.floor(recS / 4))); w.forEach(function (x) { x.style.height = (6 + Math.random() * 34) + 'px'; }); }, 100);
   });
   $('rec-redo').addEventListener('click', function () { recState = 'idle'; $('rec-t').textContent = '0:00'; renderEnvoi(); });
-  $('rec-send').addEventListener('click', function () { S.envoi = { at: hm(SAL.now()), len: Math.max(1, Math.round(recS)) }; S.reply = null; recState = 'idle'; save(); render(); toast('Envoyé à ton serviteur'); });
+  $('rec-send').addEventListener('click', function () { S.envoi = { c: nomRec(), at: hm(SAL.now()), len: Math.max(1, Math.round(recS)) }; S.reply = null; recState = 'idle'; save(); render(); toast('Envoyé à ton serviteur'); });
   $('rec-again').addEventListener('click', function () { S.envoi = null; S.reply = null; recState = 'idle'; $('rec-t').textContent = '0:00'; save(); render(); });
 
   // ---------- Serviteur : récitations reçues ----------
   var INBOX = [['mina', 'Mina', 'Tiparthenos', 41, 'aujourd’hui, 18:05'], ['kiro', 'Kirollos', 'Agios', 29, 'hier, 21:40']], inboxDone = {};
   function inboxItems() {
-    var it = []; if (S.envoi && !S.reply) it.push(['marc', 'Marc', 'Agios', S.envoi.len, 'aujourd’hui, ' + S.envoi.at]);
+    var it = []; if (S.envoi && !S.reply) it.push(['marc', 'Marc', nomRec(), S.envoi.len, 'aujourd’hui, ' + S.envoi.at]);
     return it.concat(INBOX.filter(function (x) { return !inboxDone[x[0]]; }));
   }
   function renderInbox() {
@@ -1427,7 +1505,7 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
     card.querySelector('.res').textContent = 'Envoyé à ' + name + ' : ' + (v === 'ok' ? 'validé' : 'à retravailler') + (voice ? ' + ton message vocal' : '') + '.';
     toast('Réponse envoyée à ' + name);
     setTimeout(function () {
-      if (card.dataset.k === 'marc') { S.reply = { v: v, voice: voice }; S.agios = v; save(); render(); }
+      if (card.dataset.k === 'marc') { S.reply = { v: v, voice: voice }; if (nomRec() === 'Agios') S.agios = v; save(); render(); }
       else { inboxDone[card.dataset.k] = v; renderInbox(); }
     }, 1400);
   });
@@ -1470,6 +1548,8 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
   if (location.hash === '#present') pres.classList.toggle('done', S.present);
 })();
 </script>
+<script src="calage.js"></script>
+<script src="lecture.js"></script>
 <script>
 /* Atelier de palettes (palettes.html) : la page qui affiche cette maquette peut y essayer une palette
    (les mêmes variables que teintes.css, en clair et en sombre) et changer d'écran. Sans atelier, rien ne change. */
