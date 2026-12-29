@@ -52,7 +52,7 @@ h1 { font-size: 34px; font-weight: 800; letter-spacing: -.035em; line-height: 1.
 <script>
 (function () {
   var RECO = 'nuit';
-  var LABELS = { connexion: 'Connexion', accueil: 'Séance', biblio: 'Bibliothèque', periode: 'Période', chants: 'En cours', chant: 'Atelier', atoi: 'À toi', envoi: 'Réciter à distance', mois: 'Ce mois-ci', historique: 'Historique', cours: 'Cours', present: 'Présence', moi: 'Moi', serv: 'Serviteur', appel: 'Appel', reciter: 'Réciter', tableau: 'Tableau', parcours: 'Parcours', psuivi: 'Suivi parcours', pcreer: 'Créer parcours' };
+  var LABELS = { connexion: 'Connexion', accueil: 'Séance', biblio: 'Bibliothèque', periode: 'Période', chants: 'En cours', chant: 'Atelier', atoi: 'À toi', envoi: 'Réciter à distance', mois: 'Ce mois-ci', rites: 'Rites', rite: 'Un rite', fiche: 'Fiche chant', programme: 'Programme', pedit: 'Une semaine', pinfo: 'Point rite', apprendre: 'Apprendre', historique: 'Historique', cours: 'Cours', present: 'Présence', moi: 'Moi', serv: 'Serviteur', appel: 'Appel', reciter: 'Réciter', tableau: 'Tableau', parcours: 'Parcours', psuivi: 'Suivi parcours', pcreer: 'Créer parcours' };
   var root = document.documentElement, cs = function (k) { return getComputedStyle(root).getPropertyValue(k).trim().replace(/^"|"$/g, ''); };
   var SW = [['--brand', 'marque'], ['--inv', 'foncé'], ['--go', 'réussi'], ['--sky', 'oreille'], ['--sun', 'paroles'], ['--rec', 'présence'], ['--bg', 'fond']];
   var ids = cs('--teintes').split(/\s+/).filter(Boolean), screen = location.hash.slice(1) || 'accueil', mode = 'light';

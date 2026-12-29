@@ -196,6 +196,7 @@
       var txt = function (w) { return w.g.join(''); };
       return { nom: p.nom, quoi: quoi, pill: quoi.toLowerCase() + ' sur ' + (p.b - p.a + 1), duree: (b[1] - b[0]) * 1000 / V[vi],
         cop: ch.l.slice(q[0], q[1] + 1).map(function (l) { return l.w.filter(function (w) { return w.t; }).map(txt).join(' '); }).join(' '),
+        fr: ch.l.slice(q[0], q[1] + 1).map(function (l) { return l.fr; }).join(' '), ar: ch.l.slice(q[0], q[1] + 1).map(function (l) { return l.ar; }).join(' '),
         joue: function (on) { if (on) aller(b[0], true); else { A.pause(); if (veut) veut.play = false; } },
         reussi: function () { var o = M.ok[id] || (M.ok[id] = []); for (var i = q[0]; i <= q[1]; i++) if (o.indexOf(i) < 0) o.push(i); save(); reussies(); } };
     },

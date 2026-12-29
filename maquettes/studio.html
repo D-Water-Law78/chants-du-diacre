@@ -18,7 +18,7 @@
    côté élève, une séance du soir, trois niveaux par chant (à l'oreille, les paroles, par cœur),
    des exercices, le cours, la présence et le compte ; côté serviteur, l'appel, « Faire réciter »
    et le tableau du cours. Chaque écran a son adresse (#accueil, #moi, #reciter…).
-   Couleurs : teintes.css (Moi > Apparence > Couleur, ou studio.html?teinte=nuit). Comparatif : teintes.html.
+   Couleurs : teintes.css (vert pour tous ; studio.html?teinte=nuit pour en essayer une autre). Comparatif : teintes.html.
    Salutations et date copte : salutation.js ; bibliothèque (18 périodes, 415 chants) : bibliotheque.js.
    Ces deux fichiers sont recopiés de la vraie appli par outils/maquettes-depuis-appli.py.
    ?maintenant=2026-12-12T19:00 simule une autre date. */
@@ -172,9 +172,6 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
 .date b { display: block; font-size: 20px; color: var(--ink); }
 .timeline b.t { display: block; font-size: 17px; }
 .timeline small { font-size: 13px; color: var(--mute); }
-.dots { display: flex; gap: 6px; flex-wrap: wrap; }
-.dots i { width: 26px; height: 26px; border-radius: 8px; background: var(--g-tint); display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 800; color: var(--g-text); }
-.dots i.ab { background: var(--r-tint); color: var(--r-text); }
 
 /* Présent */
 /* fixe : l’image de la caméra reste sombre quelle que soit la teinte */
@@ -215,10 +212,7 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
 .sw[aria-checked="true"] { background: var(--brand); }
 .sw[aria-checked="true"]::after { transform: translateX(20px); }
 .seg3 { display: flex; background: var(--soft); border-radius: 10px; padding: 2px; }
-.seg3 button { height: 30px; padding: 0 10px; border-radius: 8px; font-weight: 700; font-size: 13px; color: var(--mute); }
-.swatches { display: flex; gap: 6px; }
-.swatches button { width: 28px; height: 28px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ink) 12%, transparent); }
-.swatches button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px var(--ink); }
+.seg3 button { white-space: nowrap; height: 30px; padding: 0 10px; border-radius: 8px; font-weight: 700; font-size: 13px; color: var(--mute); }
 .seg3 button[aria-pressed="true"] { background: var(--seg-on); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
 .note { font-size: 13px; color: var(--mute); margin-top: 8px; padding: 0 4px; }
 .servlink { margin-top: 14px; display: flex; align-items: center; gap: 12px; background: var(--brand-tint); color: var(--brand-ink); border-radius: 18px; padding: 14px 16px; }
@@ -382,7 +376,7 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
 /* Titres des chants en copte (titres-coptes.js), phonétique en petit à côté */
 .tc { font-size: 1.25em; line-height: 1.05; }
 .ph { font-size: 12.5px; font-weight: 600; color: var(--mute); margin-left: 6px; letter-spacing: 0; white-space: nowrap; }
-.ttl .ph { display: block; margin: 4px 0 0; font-size: 15px; }
+.ttl .ph { display: block; margin: 12px 0 0; font-size: 15px; }
 .ttl .tc { font-size: 1.15em; }
 .todo b .tc { font-size: 1.25em; color: inherit; }
 .todo b .ph { font-size: 12.5px; }
@@ -441,11 +435,11 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
 .lx-seek i { width: 100%; background: var(--sky); transform-origin: 0 50%; clip-path: inset(0 calc(100% - var(--p, 0) * 100%) 0 0 round 3px); }
 .lx-seek::after { content: ''; position: absolute; top: 8px; left: calc(var(--p, 0) * (100% - 16px)); width: 16px; height: 16px; border-radius: 50%; background: var(--sky); }
 #s-apprendre .loopk { margin-top: 2px; }
-.lx-box { list-style: none; margin: 14px 0 0; padding: 0; min-height: calc(var(--lyric) * 4.7 + 30px); display: grid; align-items: center; text-align: center; }
-.lx-l { display: none; }
-.lx-l.cur { display: block; }
-.lx-l .cop { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px .3em; font-size: calc(var(--lyric) * 1.65); line-height: 1.35; }
-.lx-l small { display: block; margin-top: 8px; font-size: 16px; color: var(--mute); }
+.lx-box { list-style: none; margin: 10px 0 0; padding: 0; display: grid; align-items: center; text-align: center; }
+.lx-l { grid-area: 1 / 1; visibility: hidden; }   /* toutes les phrases au même endroit : la hauteur ne saute pas */
+.lx-l.cur { visibility: visible; }
+.lx-l .cop { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .3em; font-size: calc(var(--lyric) * 1.55); line-height: 1.2; }
+.lx-l small { display: block; margin-top: 4px; font-size: 16px; color: var(--mute); }
 .lx-l small.tr-ar { font-size: 18px; font-family: 'Geeza Pro', 'Noto Naskh Arabic', system-ui, sans-serif; }
 .lx-w { white-space: nowrap; border-radius: 12px; padding: 0 .08em; cursor: pointer; }
 .lx-c { display: inline-block; color: var(--mute); transform-origin: 50% 80%; transition: transform .3s var(--ease); }
@@ -453,12 +447,12 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
 .lx-c.c { color: transparent; -webkit-background-clip: text; background-clip: text; background-image: linear-gradient(90deg, var(--brand) calc(var(--p, 0) * 130% - 15%), var(--mute) calc(var(--p, 0) * 130% + 15%)); transform: translateY(-.03em) scale(1.12); }
 .lx-c.c.hold { transition: none; transform: translateY(calc(var(--p, 0) * -.08em)) scale(calc(1.14 + var(--p, 0) * .26)); }
 .lx-w.off { opacity: .45; }
-.lx-voc { display: flex; justify-content: center; align-items: center; gap: 8px; height: 26px; margin-top: 4px; font-size: 14px; font-weight: 700; color: var(--brand-text); }
+.lx-voc { display: flex; justify-content: center; align-items: center; gap: 8px; height: 24px; margin-top: 0; font-size: 14px; font-weight: 700; color: var(--brand-text); }
 .lx-voc .cop { font-size: 21px; line-height: 1; padding-top: 5px; }
 @media (prefers-reduced-motion: reduce) { .lx-c, .lx-c.c, .lx-c.c.hold { transform: none; transition: none; } }
 /* Récitation à distance */
 .paroles { margin-top: 14px; padding: 6px 16px; text-align: center; }
-.paroles li { list-style: none; padding: 9px 6px; border-radius: 14px; transition: background-color .2s ease; }
+.paroles li { list-style: none; padding: 6px; border-radius: 14px; transition: background-color .2s ease; }
 .paroles b { display: block; font-size: 24px; line-height: 1.15; }
 .paroles small { display: block; color: var(--mute); font-size: 14px; margin-top: 1px; }
 .paroles small.tr-ar { font-size: 16px; font-family: 'Geeza Pro', 'Noto Naskh Arabic', system-ui, sans-serif; }
@@ -507,6 +501,96 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
 .credits p { font-size: 14px; color: var(--mute); margin-top: 10px; padding: 0 12px; }
 .credits p b { color: var(--ink); }
 .credits small { display: block; font-size: 12px; color: var(--mute); margin-top: 4px; }
+/* Une seule adresse par rôle : ?espace=servi ou ?espace=serviteur (sans rien : la démo complète) */
+:root[data-espace] .sans-espace { display: none !important; }
+.tabs { grid-template-columns: repeat(5, 1fr); gap: 5px; padding-left: 10px; padding-right: 10px; }
+.tabs a { font-size: 12px; letter-spacing: -.02em; }
+.tabs.serv { gap: 4px; padding-left: 7px; padding-right: 7px; }
+.tabs.serv a { font-size: 11.5px; letter-spacing: -.03em; }
+.infob { display: inline-flex; align-items: center; gap: 5px; height: 36px; padding: 0 12px 0 9px; border-radius: 999px; background: var(--brand-tint); color: var(--brand-ink); font-size: 13.5px; font-weight: 800; white-space: nowrap; }
+.sheet { max-height: 88dvh; overflow-y: auto; }
+#infosheet h2 { font-size: 26px; }
+#infosheet h2 .ph { font-size: 14px; }
+.iftxt { margin-top: 14px; background: var(--panel); border-radius: 18px; padding: 16px; min-height: 168px; font-size: 16px; line-height: 1.45; }
+.iftxt p + p { margin-top: 8px; }
+.iftxt .rien { color: var(--mute); }
+/* En ce moment, historique, programme */
+.encours { margin-top: 16px; }
+.ecard { background: var(--inv); color: var(--on-inv); border-radius: 22px; padding: 14px; }
+.ecard > .k { color: var(--inv-mute); display: flex; justify-content: space-between; padding: 0 2px; }
+.ec-r { display: grid; grid-template-columns: 116px 1fr; gap: 12px; align-items: center; margin-top: 10px; }
+.ec-r b { display: block; font-size: 18px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; margin-top: 2px; }
+.ec-r .k { color: var(--inv-mute); }
+.ec-c { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 6px 4px 6px 2px; font-weight: 700; border-top: 1px solid color-mix(in srgb, var(--on-inv) 16%, transparent); }
+.ec-r + .ec-c { margin-top: 12px; }
+.ec-c:last-child { padding-bottom: 0; }
+.ecard .ph { color: var(--inv-mute); }
+.sem { background: var(--panel); border-radius: 20px; overflow: hidden; }
+.sem + .sem { margin-top: 8px; }
+.sem > .k { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 14px 0; }
+.sem > a, .sem > button { display: grid; grid-template-columns: 84px 1fr auto; gap: 12px; align-items: center; padding: 10px 14px; min-height: 52px; color: var(--mute); width: 100%; text-align: left; }
+.sem > a.ch { grid-template-columns: 1fr auto; }
+.sem > * + a { border-top: 1px solid var(--line); }
+.sem > .k + a { border-top: 0; }
+.sem b { display: block; font-size: 16px; font-weight: 700; color: var(--ink); line-height: 1.2; }
+.sem small { display: block; font-size: 13px; font-weight: 600; }
+.sem .ec-act { display: flex; gap: 8px; padding: 4px 14px 14px; }
+.sem .ec-act .btn { height: 42px; font-size: 14px; border-radius: 12px; }
+/* Slides : 16/9 ; les diapos écrites reprennent le fond de fiche rite (papier clair, donc couleurs fixes) */
+.sl { display: block; position: relative; aspect-ratio: 16 / 9; width: 100%; border-radius: 8px; overflow: hidden; container-type: inline-size; background: #fff; /* fixe */ box-shadow: 0 0 0 1px var(--line); }
+.sl img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }   /* jamais recadrée */
+.sl.fd { background: #fff url('../img/rites/fond-fiche-rite.webp') center / 100% 100%; color: #2C2013; /* fixe */ }
+.sl .in { position: absolute; inset: 9% 7% 9%; display: flex; flex-direction: column; justify-content: center; text-align: center; font-family: 'Alegreya Sans', system-ui, sans-serif; letter-spacing: 0; }
+.sl .in b { display: block; font-size: 7.4cqw; font-weight: 800; line-height: 1.05; color: #7A1F1A; /* fixe */ }
+.sl .in i { display: block; font-style: normal; font-size: 4.7cqw; font-weight: 500; line-height: 1.32; }
+.sl .in b + i { margin-top: 3cqw; }
+.sl .in .ar { font: 700 5.6cqw/1.4 'Geeza Pro', 'Noto Naskh Arabic', system-ui, sans-serif; color: #8A5A1C; /* fixe */ margin-top: 1.5cqw; }
+.vue { margin-top: 14px; }
+.vue > .sl { border-radius: 16px; touch-action: pan-y; cursor: zoom-in; }
+.vnav { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; margin-top: 10px; text-align: center; font-weight: 800; }
+.vnav button.rd { width: 48px; height: 48px; border-radius: 50%; background: var(--panel); box-shadow: 0 0 0 1px var(--line); display: grid; place-items: center; }
+.vnav button:disabled { opacity: .35; }
+.vmin { display: flex; gap: 8px; overflow-x: auto; margin: 12px -18px 0; padding: 3px 18px; scrollbar-width: none; }
+.vmin button { flex: 0 0 92px; border-radius: 9px; }
+.vmin button[aria-current] { box-shadow: 0 0 0 3px var(--brand); }
+.plein { position: fixed; inset: 0; z-index: 60; background: #000; color: #fff; /* fixe : salle de projection */ overflow: hidden; }
+.plein .zone { position: absolute; left: 50%; top: 50%; width: 100vw; height: 100dvh; transform: translate(-50%, -50%); display: grid; place-items: center; touch-action: none; }
+.plein.tourne .zone { width: 100dvh; height: 100vw; transform: translate(-50%, -50%) rotate(90deg); }
+.plein .sl { width: min(100%, calc(100dvh * 16 / 9)); border-radius: 0; box-shadow: none; }
+.plein.tourne .sl { width: min(100%, calc(100vw * 16 / 9)); }
+.plein .pbar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; align-items: center; gap: 10px; padding: 12px 12px calc(16px + env(safe-area-inset-bottom)); }
+.plein .pbar button { height: 44px; padding: 0 16px; border-radius: 999px; background: rgba(40,44,50,.86); font-weight: 800; font-size: 14px; } /* fixe */
+.plein .pbar .num { white-space: nowrap; font-weight: 800; }
+.plein.tourne .pbar { flex-direction: column; left: 0; right: auto; top: 0; width: 74px; padding: 10px 6px; }
+.plein.tourne .pbar button { width: 62px; padding: 0; font-size: 13px; }
+.rcard { display: block; margin-top: 14px; background: var(--panel); border-radius: 22px; padding: 12px 12px 14px; }
+.rcard .sl { border-radius: 13px; }
+.rcard b.t { display: block; font-size: 21px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; margin: 4px 4px 0; }
+.rcard p, .rcard .k { margin: 0 4px; }
+.rcard .k { display: flex; justify-content: space-between; margin-top: 12px; }
+.rcard p { color: var(--mute); font-size: 14px; margin-top: 3px; }
+.fbloc { background: var(--panel); border-radius: 20px; padding: 14px 16px; margin-top: 8px; }
+.fbloc h2 { font-size: 15px; font-weight: 800; color: var(--brand-text); margin-bottom: 4px; }
+.fbloc p + p { margin-top: 6px; }
+.lbl { display: block; margin-top: 16px; }
+.tinput.txt { font: 500 16px/1.4 system-ui, -apple-system, sans-serif; letter-spacing: -.01em; }
+textarea.tinput { height: auto; padding: 12px 14px; resize: vertical; display: block; }
+.sgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sgrid:empty { display: none; }
+.sgrid + .addbtn { margin-top: 10px; }
+.sgrid .ctl { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; font-size: 13px; font-weight: 800; color: var(--mute); }
+.sgrid .ctl button { width: 40px; height: 36px; border-radius: 10px; background: var(--soft); display: grid; place-items: center; }
+.sgrid .ctl button:disabled { opacity: .35; }
+label.addbtn { cursor: pointer; }
+.pech { display: grid; grid-template-columns: 1fr auto auto; gap: 6px; align-items: center; background: var(--panel); border-radius: 16px; padding: 8px 8px 8px 14px; }
+.pech button { min-width: 40px; height: 40px; border-radius: 12px; background: var(--soft); display: grid; place-items: center; font-size: 13px; font-weight: 800; padding: 0 10px; }
+/* Paroles resserrées : copte, puis français, puis arabe juste dessous */
+.lineb { margin-top: 10px; min-height: 0; }
+.lineb small, .lx-l small { line-height: 1.25; }
+.lineb small + small, .lx-l small + small, .paroles small + small, .atr span + span { margin-top: 0 !important; }
+.atr { margin-top: 12px; min-height: 44px; font-size: 16px; line-height: 1.3; color: var(--mute); font-weight: 600; }
+.atr span { display: block; }
+.atr .tr-ar { font-size: 18px; font-family: 'Geeza Pro', 'Noto Naskh Arabic', system-ui, sans-serif; }
 </style>
 </head>
 <body>
@@ -532,14 +616,15 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
   <div class="top"><span class="brand"><img src="../img/marque/logo-etole.png" alt=""><span class="k" id="today">Ven. 4 déc. · 25 Hatour</span></span><a href="#moi"><img src="../img/antoine-rond.jpg?v=3" alt="Moi"></a></div>
   <p class="hello x" id="hello"><span class="sr-only">Bonsoir, Marc</span><span aria-hidden="true">Bonsoir, <span class="lettrine">M</span>arc</span></p>
   <p class="hsub" id="hello-sub"></p>
+  <div class="encours" id="ec-seance"></div>
   <div class="goal card">
     <div class="donut"><span class="num">1/3</span></div>
     <div><b id="seance-t">Séance du soir</b><p>3 chants à travailler, environ 12 minutes. Il en reste deux.</p></div>
   </div>
   <div class="todo">
-    <a class="press" href="#chant"><span class="ic" style="background:var(--go)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Doxologie</b><span class="ok">Fait · par cœur</span></span></a>
+    <a class="press" href="#fiche" data-fiche="Doxologie"><span class="ic" style="background:var(--go)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Doxologie</b><span class="ok">Fait · par cœur</span></span></a>
     <a class="press" href="#chant"><span class="ic" style="background:var(--sky);color:var(--on-sky)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span><b class="ct">Agios</b><span>Les paroles · 4 min</span></span></a>
-    <a class="press" href="#chant"><span class="ic" style="background:var(--sun);color:var(--on-sun)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span><b class="ct">Tiparthenos</b><span>Nouveau, pour Kiahk · 5 min</span></span></a>
+    <a class="press" href="#fiche" data-fiche="Tiparthenos"><span class="ic" style="background:var(--sun);color:var(--on-sun)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span><b class="ct">Tiparthenos</b><span>Nouveau, pour Kiahk · 5 min</span></span></a>
   </div>
   <a class="shortcut press" href="#chants"><span class="ic" style="background:var(--inv);color:var(--on-inv)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><span><b>Mes chants en cours</b><span>5 chants que tu apprends en ce moment</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a>
   <a class="pcard press" href="#parcours" id="pa-card"></a>
@@ -551,7 +636,7 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
   <div class="card valid"><img src="../img/antoine-rond.jpg?v=3" alt=""><p id="valid-msg"><b>Doxologie</b> validée le 27 nov. par le serviteur du cours de Saint Antoine.</p></div>
   <div class="card reply" id="reply-card" hidden></div>
   <nav class="tabs" aria-label="Navigation">
-    <a href="#accueil" aria-current="page">Séance</a><a href="#biblio">Bibliothèque</a><a href="#cours">Cours</a><a href="#moi">Moi</a>
+    <a href="#accueil" aria-current="page">Séance</a><a href="#biblio">Chants</a><a href="#rites">Rites</a><a href="#cours">Cours</a><a href="#moi">Moi</a>
   </nav>
 </section>
 
@@ -563,27 +648,27 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
   <p class="sub">Ce que tu apprends en ce moment avec ton cours. Tous les chants sont dans la bibliothèque.</p>
   <div class="filters"><span class="on">À travailler</span><span>Kiahk</span><span>Vus au cours</span><span>Validés</span></div>
   <div class="mast">
-    <div class="grp"><span>Nativité · paroles animées, à essayer</span><span>2</span></div>
+    <div class="grp"><span>Nativité · paroles animées</span><span>2</span></div>
     <a class="press" href="#apprendre" data-lec="genethlion"><b class="ct">Genethlion</b><small>9:31</small></a>
     <a class="press" href="#apprendre" data-lec="pijinmisi"><b><span class="cop tc" lang="cop" aria-hidden="true">Pijinmici</span><span class="sr-only">Pijinmisi</span><span class="ph" aria-hidden="true">Pijinmisi + 2</span></b><small>12:12</small></a>
     <div class="grp"><span id="kiahk-grp">Kiahk · dans 6 jours</span><span>2 / 63</span></div>
-    <a class="press" href="#chant"><b class="ct">Tiparthenos</b><small>Nouveau</small></a>
-    <a class="press" href="#chant"><b>Hos de Kiahk</b><small>À reprendre</small></a>
+    <a class="press" href="#fiche" data-fiche="Tiparthenos"><b class="ct">Tiparthenos</b><small>Nouveau</small></a>
+    <a class="press" href="#fiche" data-fiche="Hos de kiahk"><b>Hos de Kiahk</b><small>À reprendre</small></a>
     <div class="grp"><span>Semaine sainte</span><span>5 / 44</span></div>
     <a class="press" href="#chant"><b class="ct">Agios</b><small id="agios-lbl">Les paroles</small></a>
     <div class="grp"><span>Nayrouz</span><span>9 / 17</span></div>
-    <a class="press" href="#chant"><b>Doxologie</b><small class="pill g">Validé</small></a>
-    <a class="press" href="#chant"><b>Quatrain</b><small>Par cœur</small></a>
+    <a class="press" href="#fiche" data-fiche="Doxologie"><b>Doxologie</b><small class="pill g">Validé</small></a>
+    <a class="press" href="#fiche" data-fiche="Quatrain"><b>Quatrain</b><small>Par cœur</small></a>
   </div>
   <nav class="tabs" aria-label="Navigation">
-    <a href="#accueil" aria-current="page">Séance</a><a href="#biblio">Bibliothèque</a><a href="#cours">Cours</a><a href="#moi">Moi</a>
+    <a href="#accueil" aria-current="page">Séance</a><a href="#biblio">Chants</a><a href="#rites">Rites</a><a href="#cours">Cours</a><a href="#moi">Moi</a>
   </nav>
 </section>
 
 <!-- ==================== UN CHANT (atelier) ==================== -->
 <section class="screen pad" id="s-chant" data-player>
   <div class="status"><span>23:12</span><i><b></b></i></div>
-  <div class="bk"><a href="#chants"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>Semaine sainte</a><span style="display:flex;gap:6px"><span class="pill g offline">Hors ligne</span><span class="pill g">Niveau : les paroles</span></span></div>
+  <div class="bk"><a href="#chants"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>Semaine sainte</a><span style="display:flex;gap:6px"><span class="pill g offline">Hors ligne</span><button class="infob press" data-infos aria-haspopup="dialog"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.01"/></svg>Plus d’infos</button></span></div>
   <h1 class="ttl x"><span class="sr-only">Agios</span><span aria-hidden="true"><span class="lettrine">A</span><span class="cop tc" lang="cop">gioc</span><span class="ph">Agios</span></span></h1>
   <div class="wave">
     <div class="phr" id="phr"></div>
@@ -610,7 +695,7 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
 <!-- ==================== APPRENDRE UN CHANT (paroles calées lettre par lettre) ==================== -->
 <section class="screen pad" id="s-apprendre">
   <div class="status"><span>23:12</span><i><b></b></i></div>
-  <div class="bk"><a href="#chants" id="lx-back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>Mes chants</a><span class="pill g">Essai</span></div>
+  <div class="bk"><a href="#chants" id="lx-back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>Mes chants</a><button class="infob press" data-infos aria-haspopup="dialog"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.01"/></svg>Plus d’infos</button></div>
   <h1 class="ttl x" id="lx-t"></h1>
   <div class="seg3 lx-parts" id="lx-parts" role="group" aria-label="Chant de l’enregistrement"></div>
   <div class="wave">
@@ -639,6 +724,7 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
   <p class="sub">Le diacre chante la phrase. Puis le son se coupe : chante-la seul, sans regarder. Ensuite, réécoute et sois honnête.</p>
   <div class="stage">
     <div class="big-ring" id="ring"><div><span><small id="phase">Prêt ?</small><b id="phrase" class="cop">Agioc A;anatoc</b></span></div></div>
+    <p class="atr" id="atoi-tr"></p>
     <div class="steps"><span id="st1">1 · Écoute</span><span id="st2">2 · À toi</span><span id="st3">3 · Réécoute</span></div>
   </div>
   <p id="atoi-msg"></p>
@@ -672,7 +758,7 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
   </div>
   <div id="rec-sent" hidden>
     <div class="okbox" style="display:block"><span class="ic" style="background:var(--brand);color:var(--on-brand)"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span><b>Envoyé à ton serviteur</b><p class="sub">Il l’écoutera avant le prochain cours. Tu seras prévenu de sa réponse.</p></div>
-    <p class="note" style="text-align:center">Pour la démo : va dans Moi › Voir l’espace serviteur › Faire réciter.</p>
+    <p class="note sans-espace" style="text-align:center">Pour la démo : va dans Moi › Voir l’espace serviteur › Faire réciter.</p>
   </div>
   <div id="rec-reply" hidden><div class="card reply" id="rec-reply-body" style="margin-top:18px"></div></div>
   <button class="btn line press" id="rec-again" style="margin-top:12px" hidden>Envoyer un nouvel essai</button>
@@ -686,14 +772,10 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
   <a class="next press" href="#present"><div><span>Prochain cours</span><b data-next="Cap">Samedi 5 déc. · 16 h</b></div><span class="pill" id="next-pill" style="background:var(--rec);color:var(--on-rec)">Présent</span></a>
   <div class="sec"><h2>Parcours du cours</h2></div>
   <a class="pcard press" href="#parcours" id="pa-card2" style="margin-top:0"></a>
-  <div class="sec"><h2>Vus au cours</h2><span>par date</span></div>
-  <div class="timeline">
-    <a class="press" href="#chant"><span class="date"><b>28</b>nov.</span><span><b class="t ct">Agios</b><small id="agios-cours-s">À savoir par cœur pour le 12 déc.</small></span><span class="pill y" id="agios-cours-p">En cours</span></a>
-    <a class="press" href="#chant"><span class="date"><b>21</b>nov.</span><span><b class="t">Quatrain</b><small>Révision</small></span><span class="pill b">Paroles</span></a>
-    <a class="press" href="#chant"><span class="date"><b>20</b>sept.</span><span><b class="t">Doxologie</b><small>Validée le 27 nov.</small></span><span class="pill g">Validé</span></a>
-  </div>
+  <div class="sec"><h2>Vu au caté</h2><a href="#historique">Tout l’historique</a></div>
+  <div id="ec-cours"></div>
   <nav class="tabs" aria-label="Navigation">
-    <a href="#accueil">Séance</a><a href="#biblio">Bibliothèque</a><a href="#cours" aria-current="page">Cours</a><a href="#moi">Moi</a>
+    <a href="#accueil">Séance</a><a href="#biblio">Chants</a><a href="#rites">Rites</a><a href="#cours" aria-current="page">Cours</a><a href="#moi">Moi</a>
   </nav>
 </section>
 
@@ -720,7 +802,7 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
     <div class="pgrid" id="lib-grid"></div>
   </div>
   <nav class="tabs" aria-label="Navigation">
-    <a href="#accueil">Séance</a><a href="#biblio" aria-current="page">Bibliothèque</a><a href="#cours">Cours</a><a href="#moi">Moi</a>
+    <a href="#accueil">Séance</a><a href="#biblio" aria-current="page">Chants</a><a href="#rites">Rites</a><a href="#cours">Cours</a><a href="#moi">Moi</a>
   </nav>
 </section>
 
@@ -730,9 +812,8 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
   <div class="bk"><a href="#biblio"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>Bibliothèque</a></div>
   <div class="phead"><span class="picon" id="per-icon"></span><div><h1 class="h1 x" id="per-t"></h1><p class="sub" id="per-sub"></p></div></div>
   <div id="per-list"></div>
-  <p class="note">Maquette : chaque chant ouvre l’atelier d’Agios.</p>
-  <nav class="tabs" aria-label="Navigation">
-    <a href="#accueil">Séance</a><a href="#biblio" aria-current="page">Bibliothèque</a><a href="#cours">Cours</a><a href="#moi">Moi</a>
+    <nav class="tabs" aria-label="Navigation">
+    <a href="#accueil">Séance</a><a href="#biblio" aria-current="page">Chants</a><a href="#rites">Rites</a><a href="#cours">Cours</a><a href="#moi">Moi</a>
   </nav>
 </section>
 
@@ -741,10 +822,10 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
   <div class="status"><span>23:12</span><i><b></b></i></div>
   <div class="bk"><a href="#moi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>Moi</a><a href="#historique">Historique</a></div>
   <h1 class="h1 x" id="mois-t">Ce mois-ci</h1>
-  <p class="sub" id="mois-sub">Les chants que ton serviteur enseigne au catéchisme ce mois-ci.</p>
-  <div class="timeline" id="mois-list" style="margin-top:14px"></div>
+  <p class="sub" id="mois-sub"></p>
+  <div id="mois-list"></div>
   <nav class="tabs" aria-label="Navigation">
-    <a href="#accueil">Séance</a><a href="#biblio">Bibliothèque</a><a href="#cours">Cours</a><a href="#moi" aria-current="page">Moi</a>
+    <a href="#accueil">Séance</a><a href="#biblio">Chants</a><a href="#rites">Rites</a><a href="#cours">Cours</a><a href="#moi" aria-current="page">Moi</a>
   </nav>
 </section>
 
@@ -753,11 +834,12 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
   <div class="status"><span>23:12</span><i><b></b></i></div>
   <div class="bk"><a href="#moi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>Moi</a><a href="#mois">Ce mois-ci</a></div>
   <h1 class="h1 x">Historique</h1>
-  <p class="sub">Les chants appris les mois précédents.</p>
-  <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sr-only">Rechercher dans l’historique</span><input type="search" id="hist-q" placeholder="Un chant, en français ou en phonétique" autocomplete="off"></label>
+  <p class="sub">Tout ce que tu as vu au caté, semaine après semaine.</p>
+  <div class="seg2" id="hist-f" role="group" aria-label="Filtrer"><button data-f="tout" aria-pressed="true">Tout</button><button data-f="rite" aria-pressed="false">Rites</button><button data-f="chant" aria-pressed="false">Chants</button></div>
+  <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sr-only">Rechercher dans l’historique</span><input type="search" id="hist-q" placeholder="Un rite ou un chant" autocomplete="off"></label>
   <div id="hist-list"></div>
   <nav class="tabs" aria-label="Navigation">
-    <a href="#accueil">Séance</a><a href="#biblio">Bibliothèque</a><a href="#cours">Cours</a><a href="#moi" aria-current="page">Moi</a>
+    <a href="#accueil">Séance</a><a href="#biblio">Chants</a><a href="#rites">Rites</a><a href="#cours">Cours</a><a href="#moi" aria-current="page">Moi</a>
   </nav>
 </section>
 
@@ -766,21 +848,20 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
   <div class="status"><span>23:12</span><i><b></b></i></div>
   <div class="me"><span class="av"><span class="lettrine">M</span></span><div><b>Marc</b><p>Élève · Cours de Saint Antoine<br>Paroisse Archange Michel</p></div></div>
   <div class="mcards">
-    <a class="m1 press" href="#mois"><span class="k" id="mois-k">Ce mois-ci</span><b class="x num" id="mois-n">0</b><small id="mois-sub2">chants appris ce mois-ci au catéchisme</small></a>
-    <a class="press" href="#historique"><span class="k">Historique</span><b class="x num" id="hist-n">0</b><small>chants appris les mois précédents</small></a>
+    <a class="m1 press" href="#mois"><span class="k" id="mois-k">Ce mois-ci</span><b class="x num" id="mois-n">0</b><small id="mois-sub2"></small></a>
+    <a class="press" href="#historique"><span class="k">Historique</span><b class="x num" id="hist-n">0</b><small>semaines de caté à revoir</small></a>
   </div>
   <div class="sec"><h2>Cette semaine</h2><span>minutes par soir</span></div>
   <div class="card"><div class="week"><div><i style="--h:30px"></i>sam.</div><div><i class="z"></i>dim.</div><div><i style="--h:44px"></i>lun.</div><div><i style="--h:22px"></i>mar.</div><div><i style="--h:50px"></i>mer.</div><div><i style="--h:36px"></i>jeu.</div><div><i style="--h:18px"></i>ven.</div></div></div>
 
   <div class="sec"><h2>Apparence</h2></div>
   <div class="list">
-    <div><span>Couleur<small id="teinte-nom">Vert studio</small></span><div class="swatches" data-set="teinte" id="teintes"></div></div>
     <div><span>Thème<small>Auto suit le téléphone</small></span><div class="seg3" data-set="theme"><button data-v="light">Clair</button><button data-v="dark">Sombre</button><button data-v="auto">Auto</button></div></div>
     <div><span>Taille des paroles</span><div class="seg3" data-set="size"><button data-v="m" aria-label="Normale">A</button><button data-v="l" aria-label="Grande" style="font-size:15px">A</button><button data-v="xl" aria-label="Très grande" style="font-size:18px">A</button></div></div>
   </div>
   <div class="sec"><h2>Paroles et écoute</h2></div>
   <div class="list">
-    <div><span>Traduction sous le copte</span><div class="seg3" data-set="tr"><button data-v="fr">Français</button><button data-v="ar">عربي</button></div></div>
+    <div><span>Traduction</span><div class="seg3" data-set="tr"><button data-v="deux">Les deux</button><button data-v="fr">Français</button><button data-v="ar">عربي</button></div></div>
     <div class="preview card" style="display:block;border-radius:0"><b class="cop" lang="cop" aria-hidden="true">Agioc `o :eoc</b><span class="sr-only">Agios o Theos</span><small class="tr-fr">Saint Dieu</small><small class="tr-ar" dir="rtl" lang="ar">قدوس الله</small></div>
     <div><span>Vitesse par défaut<small>Commence lentement</small></span><div class="seg3" data-set="speed"><button data-v="0.75">0,75×</button><button data-v="1">1×</button><button data-v="1.25">1,25×</button></div></div>
     <div><span>Répéter chaque phrase<small>Avant de passer à la suivante</small></span><button class="sw" role="switch" data-set-sw="repeat" aria-label="Répéter chaque phrase"></button></div>
@@ -800,28 +881,30 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
     <button class="rowbtn" data-sheet="#pw"><span>Mot de passe</span><span class="val">Changer<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
   </div>
   <p class="note">Pour changer de cours ou de paroisse, demande à un serviteur de ta paroisse.</p>
-  <a class="servlink press" href="#serv"><div><b>Voir l’espace serviteur</b><span>Pour la démo : ce que voit le serviteur du cours</span></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a>
+  <a class="servlink press sans-espace" href="#serv"><div><b>Voir l’espace serviteur</b><span>Pour la démo : ce que voit le serviteur du cours</span></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a>
   <a class="btn line press" href="#connexion" style="margin-top:12px;color:var(--r-text)">Se déconnecter</a>
   <button class="btn press" id="reset-demo" style="margin-top:4px;color:var(--mute);font-weight:700;font-size:14px">Remettre la démo à zéro</button>
   <div class="credits"><span class="plate"><img src="../img/marque/logo-diocese.png" alt="Diocèse copte orthodoxe de Paris et du Nord de la France"></span><p>Une application du <b>Diocèse copte orthodoxe de Paris et du Nord de la France</b></p><small>Chants du Diacre</small></div>
   <nav class="tabs" aria-label="Navigation">
-    <a href="#accueil">Séance</a><a href="#biblio">Bibliothèque</a><a href="#cours">Cours</a><a href="#moi" aria-current="page">Moi</a>
+    <a href="#accueil">Séance</a><a href="#biblio">Chants</a><a href="#rites">Rites</a><a href="#cours">Cours</a><a href="#moi" aria-current="page">Moi</a>
   </nav>
 </section>
 
 <!-- ==================== SERVITEUR : ACCUEIL ==================== -->
 <section class="screen pad" id="s-serv">
   <div class="status"><span>23:12</span><i><b></b></i></div>
-  <div class="servhead"><span class="pill">Espace serviteur</span><a href="#moi">Quitter</a></div>
+  <div class="servhead"><span class="pill">Espace serviteur</span><a class="sans-espace" href="#moi">Quitter</a></div>
   <h1 class="h1 x">Cours de Saint Antoine</h1>
   <p class="sub">Paroisse Archange Michel · 12 élèves · <span data-next="min">samedi 5 déc.</span>, 16 h</p>
   <div class="actions">
     <a class="a1 press" href="#appel"><span>Pendant le cours</span><b>Lancer l’appel</b></a>
     <a class="a2 press" href="#reciter"><span>Au cours ou à distance</span><b>Faire réciter</b></a>
     <a class="press" href="#tableau"><span>Suivi</span><b>Tableau du cours</b></a>
-    <a class="press" href="#serv"><span>Après le cours</span><b>Noter les chants vus</b></a>
+    <a class="press" href="#programme"><span>Rites et chants</span><b>Programme du caté</b></a>
   </div>
   <a class="servlink press" href="#reciter" id="serv-inbox"></a>
+  <div class="sec"><h2>Ce que voient tes élèves</h2><a href="#pedit" data-nouveau>+ Ajouter</a></div>
+  <div class="encours" id="ec-serv" style="margin-top:0"></div>
   <div class="sec"><h2>Parcours de chants</h2><a href="#pcreer">+ Nouveau</a></div>
   <a class="pcard press" href="#psuivi" id="ps-card" style="margin-top:0"></a>
   <div class="alert"><b class="num" style="font-size:22px">4</b><span>élèves n’ont pas encore écouté Tiparthenos. <span id="kiahk-alert">Kiahk commence dans 6 jours.</span></span></div>
@@ -832,7 +915,7 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
     <div><span>Marc<small>Doxologie · validée le 27 nov.</small></span><span class="pill g">Validé</span></div>
   </div>
   <nav class="tabs serv" aria-label="Navigation serviteur">
-    <a href="#serv" aria-current="page">Cours</a><a href="#appel">Appel</a><a href="#reciter">Réciter</a><a href="#tableau">Tableau</a>
+    <a href="#serv" aria-current="page">Cours</a><a href="#programme">Programme</a><a href="#appel">Appel</a><a href="#reciter">Réciter</a><a href="#tableau">Tableau</a>
   </nav>
 </section>
 
@@ -853,7 +936,7 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
   <button class="btn dark press" style="margin-top:12px" onclick="location.hash='#serv'">Clôturer l’appel</button>
   <p class="note">Les absents passent dans l’onglet « Absences » de l’espace serviteur.</p>
   <nav class="tabs serv" aria-label="Navigation serviteur">
-    <a href="#serv">Cours</a><a href="#appel" aria-current="page">Appel</a><a href="#reciter">Réciter</a><a href="#tableau">Tableau</a>
+    <a href="#serv">Cours</a><a href="#programme">Programme</a><a href="#appel" aria-current="page">Appel</a><a href="#reciter">Réciter</a><a href="#tableau">Tableau</a>
   </nav>
 </section>
 
@@ -878,7 +961,7 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
   </div>
   </div>
   <nav class="tabs serv" aria-label="Navigation serviteur">
-    <a href="#serv">Cours</a><a href="#appel">Appel</a><a href="#reciter" aria-current="page">Réciter</a><a href="#tableau">Tableau</a>
+    <a href="#serv">Cours</a><a href="#programme">Programme</a><a href="#appel">Appel</a><a href="#reciter" aria-current="page">Réciter</a><a href="#tableau">Tableau</a>
   </nav>
 </section>
 
@@ -910,7 +993,7 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
     <p class="note">Les présences ne sont visibles que par les serviteurs : les élèves ne les voient pas dans leur appli.</p>
   </div>
   <nav class="tabs serv" aria-label="Navigation serviteur">
-    <a href="#serv">Cours</a><a href="#appel">Appel</a><a href="#reciter">Réciter</a><a href="#tableau" aria-current="page">Tableau</a>
+    <a href="#serv">Cours</a><a href="#programme">Programme</a><a href="#appel">Appel</a><a href="#reciter">Réciter</a><a href="#tableau" aria-current="page">Tableau</a>
   </nav>
 </section>
 
@@ -926,7 +1009,7 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
   </div>
   <div class="steps2" id="pa-steps"></div>
   <nav class="tabs" aria-label="Navigation">
-    <a href="#accueil" aria-current="page">Séance</a><a href="#biblio">Bibliothèque</a><a href="#cours">Cours</a><a href="#moi">Moi</a>
+    <a href="#accueil" aria-current="page">Séance</a><a href="#biblio">Chants</a><a href="#rites">Rites</a><a href="#cours">Cours</a><a href="#moi">Moi</a>
   </nav>
 </section>
 
@@ -953,7 +1036,7 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
   <button class="btn brand press" id="pb-publish" style="margin-top:16px">Publier le parcours</button>
   <p class="note" style="text-align:center">Les élèves le verront tout de suite dans leur séance.</p>
   <nav class="tabs serv" aria-label="Navigation serviteur">
-    <a href="#serv" aria-current="page">Cours</a><a href="#appel">Appel</a><a href="#reciter">Réciter</a><a href="#tableau">Tableau</a>
+    <a href="#serv" aria-current="page">Cours</a><a href="#programme">Programme</a><a href="#appel">Appel</a><a href="#reciter">Réciter</a><a href="#tableau">Tableau</a>
   </nav>
 </section>
 
@@ -969,8 +1052,95 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
   <button class="btn line press" id="ps-remind" style="margin-top:14px">Relancer les élèves en retard</button>
   <a class="btn line press" href="#pcreer" style="margin-top:8px">Modifier le parcours</a>
   <nav class="tabs serv" aria-label="Navigation serviteur">
-    <a href="#serv" aria-current="page">Cours</a><a href="#appel">Appel</a><a href="#reciter">Réciter</a><a href="#tableau">Tableau</a>
+    <a href="#serv" aria-current="page">Cours</a><a href="#programme">Programme</a><a href="#appel">Appel</a><a href="#reciter">Réciter</a><a href="#tableau">Tableau</a>
   </nav>
+</section>
+
+<!-- ==================== RITES (élève) ==================== -->
+<section class="screen pad" id="s-rites">
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <h1 class="h1 x">Rites</h1>
+  <p class="sub">Un point de rite par semaine, avec les slides du caté.</p>
+  <div id="rites-now"></div>
+  <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sr-only">Rechercher un rite</span><input type="search" id="rites-q" placeholder="Rechercher un rite" autocomplete="off"></label>
+  <div id="rites-list"></div>
+  <nav class="tabs" aria-label="Navigation">
+    <a href="#accueil">Séance</a><a href="#biblio">Chants</a><a href="#rites" aria-current="page">Rites</a><a href="#cours">Cours</a><a href="#moi">Moi</a>
+  </nav>
+</section>
+
+<!-- ==================== UN RITE : slides ==================== -->
+<section class="screen pad" id="s-rite">
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <div class="bk"><a href="#rites" data-retour><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>Retour</a><span class="k" id="ri-date"></span></div>
+  <h1 class="x" id="ri-t" style="font-size:32px;margin-top:12px"></h1>
+  <p class="sub" id="ri-r"></p>
+  <div id="ri-vue"></div>
+  <div id="ri-chants"></div>
+</section>
+
+<!-- ==================== FICHE D'UN CHANT (sans atelier) ==================== -->
+<section class="screen pad" id="s-fiche">
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <div class="bk"><a href="#biblio" data-retour><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>Retour</a></div>
+  <h1 class="ttl x" id="fi-t"></h1>
+  <div id="fi-corps"></div>
+</section>
+
+<!-- ==================== SERVITEUR : PROGRAMME ==================== -->
+<section class="screen pad" id="s-programme">
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <div class="servhead"><span class="pill">Programme du caté</span><a href="#serv">Fermer</a></div>
+  <div class="seg2" id="pg-seg"><button data-v="semaines" aria-pressed="true">Semaines</button><button data-v="chants" aria-pressed="false">Points rite des chants</button></div>
+  <div id="pg-semaines">
+    <a class="btn brand press" href="#pedit" data-nouveau style="margin-top:14px">+ Ajouter une semaine</a>
+    <div id="pg-list"></div>
+  </div>
+  <div id="pg-chants" hidden>
+    <p class="note" style="margin-top:12px">Ce que l’élève lit en touchant « Plus d’infos » sur un chant.</p>
+    <label class="search" style="margin-top:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sr-only">Rechercher un chant</span><input type="search" id="pg-q" placeholder="Un chant de la bibliothèque" autocomplete="off"></label>
+    <div id="pg-res"></div>
+  </div>
+  <nav class="tabs serv" aria-label="Navigation serviteur">
+    <a href="#serv">Cours</a><a href="#programme" aria-current="page">Programme</a><a href="#appel">Appel</a><a href="#reciter">Réciter</a><a href="#tableau">Tableau</a>
+  </nav>
+</section>
+
+<!-- ==================== SERVITEUR : UNE SEMAINE ==================== -->
+<section class="screen pad" id="s-pedit">
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <div class="servhead"><span class="pill" id="pe-pill">Nouvelle semaine</span><a href="#programme">Annuler</a></div>
+  <label class="k lbl" for="pe-date">Date du caté</label>
+  <input class="tinput txt" id="pe-date" type="date">
+  <div class="sec"><h2>Point de rite</h2></div>
+  <label class="k lbl" for="pe-t" style="margin-top:0">Titre</label>
+  <input class="tinput" id="pe-t" maxlength="60" autocomplete="off" placeholder="Ex. L’encensoir d’or">
+  <label class="k lbl" for="pe-r">L’essentiel en une ou deux phrases</label>
+  <textarea class="tinput txt" id="pe-r" rows="3" maxlength="400" placeholder="Ce que les jeunes doivent retenir"></textarea>
+  <div class="sec"><h2>Slides</h2><span id="pe-n"></span></div>
+  <div class="sgrid" id="pe-slides"></div>
+  <label class="addbtn press"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span id="pe-imp">Importer un PDF ou des images</span><input class="sr-only" type="file" id="pe-file" accept="application/pdf,image/*" multiple></label>
+  <p class="note">Tes slides sont sur PowerPoint ou Canva ? Exporte-les en PDF, puis importe le PDF ici.</p>
+  <div class="sec"><h2>Chants vus</h2><span id="pe-cn"></span></div>
+  <div class="blist" id="pe-chants" style="margin-top:0"></div>
+  <button class="addbtn press" data-sheet="#chantsheet"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Ajouter un chant</button>
+  <button class="btn brand press" id="pe-pub" style="margin-top:20px">Publier pour les élèves</button>
+  <button class="btn line press" id="pe-brou" style="margin-top:8px">Garder en brouillon</button>
+  <button class="btn press" id="pe-del" style="margin-top:4px;color:var(--r-text)">Supprimer cette semaine</button>
+</section>
+
+<!-- ==================== SERVITEUR : POINT RITE D'UN CHANT ==================== -->
+<section class="screen pad" id="s-pinfo">
+  <div class="status"><span>23:12</span><i><b></b></i></div>
+  <div class="servhead"><span class="pill">Point rite d’un chant</span><a href="#programme" data-retour>Annuler</a></div>
+  <h1 class="ttl x" id="pi-t" style="font-size:36px"></h1>
+  <label class="k lbl" for="pi-r">Point rite : les petites infos</label>
+  <textarea class="tinput txt" id="pi-r" rows="4" placeholder="D’où vient ce chant, sa langue, son air…"></textarea>
+  <label class="k lbl" for="pi-s">Signification</label>
+  <textarea class="tinput txt" id="pi-s" rows="4" placeholder="Ce que le chant veut dire"></textarea>
+  <label class="k lbl" for="pi-q">Quand le chanter</label>
+  <textarea class="tinput txt" id="pi-q" rows="3" placeholder="Ex. À la Nativité, après le Synaxaire"></textarea>
+  <button class="btn brand press" id="pi-ok" style="margin-top:16px">Enregistrer</button>
 </section>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -986,7 +1156,21 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
   <div class="inp">Confirmer</div>
   <button class="btn brand press" id="pw-save" style="margin-top:14px">Enregistrer</button>
 </div>
+<div class="sheet" id="infosheet" role="dialog" aria-modal="true" aria-labelledby="if-t">
+  <h2 id="if-t"></h2>
+  <p class="sub" id="if-per"></p>
+  <div class="seg2" id="if-seg"><button data-v="r" aria-pressed="true">Point rite</button><button data-v="s" aria-pressed="false">Signification</button><button data-v="q" aria-pressed="false">Quand ?</button></div>
+  <div class="iftxt" id="if-txt" aria-live="polite"></div>
+  <div id="if-lien"></div>
+  <button class="btn line press" data-close style="margin-top:12px">Fermer</button>
+</div>
+<div class="sheet" id="chantsheet" role="dialog" aria-label="Ajouter un chant">
+  <h2>Ajouter un chant</h2>
+  <label class="search" style="margin-top:12px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sr-only">Rechercher un chant</span><input type="search" id="cs-q" placeholder="Un chant, en français ou en phonétique" autocomplete="off"></label>
+  <div class="pick" id="cs-pick"></div>
+</div>
 <div class="sheet-bg" id="sheet-bg"></div>
+<div class="plein" id="plein" role="dialog" aria-modal="true" aria-label="Slides en plein écran" hidden></div>
 
 <script>
 (function () {
@@ -1000,6 +1184,21 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
   box.innerHTML = html;
 })();
 </script>
+<script>
+/* Deux liens, deux espaces : ?espace=servi ne montre que le côté élève, ?espace=serviteur que le côté serviteur.
+   Dans la vraie appli, c'est le compte qui décide ; ici c'est l'adresse. */
+(function () {
+  var E = new URLSearchParams(location.search).get('espace'), SERV = 'serv programme pedit pinfo appel reciter tableau pcreer psuivi'.split(' '), LIRE = ['rite', 'fiche', 'chant', 'apprendre'];
+  if (E !== 'servi' && E !== 'serviteur') return;
+  document.documentElement.dataset.espace = E;
+  document.title = E === 'servi' ? 'Chants du Diacre' : 'Serviteur · Chants du Diacre';
+  function garde() {
+    var h = location.hash.slice(1), s = SERV.indexOf(h) > -1;
+    if (E === 'servi' ? s : !s && LIRE.indexOf(h) < 0) history.replaceState(null, '', E === 'servi' ? '#accueil' : '#serv');
+  }
+  addEventListener('hashchange', garde); garde();
+})();
+</script>
 <script src="screens.js"></script>
 <script>
 (function () {
@@ -1009,6 +1208,10 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
   var steps = [document.getElementById('st1'), document.getElementById('st2'), document.getElementById('st3')];
   var plan = [['Écoute', 3000, 'var(--sky)'], ['À toi, chante seul', 4000, 'var(--rec)'], ['Réécoute', 3000, 'var(--go)']];
   var X = null, tour = 0;   // X = section choisie d'un vrai enregistrement, sinon la démo d'Agios
+  function trad() {
+    var t = X ? { fr: X.fr, ar: X.ar } : { fr: 'Saint immortel', ar: 'قدوس الحي الذي لا يموت' }, el = document.getElementById('atoi-tr'); el.textContent = '';
+    ['fr', 'ar'].forEach(function (l) { var s = document.createElement('span'); s.className = 'tr-' + l; s.textContent = t[l]; if (l === 'ar') { s.lang = 'ar'; s.dir = 'rtl'; } el.appendChild(s); });
+  }
   function run(i, id) {
     if (id !== tour) return;
     if (X) X.joue(i === 0 || i === 2);
@@ -1024,7 +1227,7 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
     if (location.hash !== '#atoi') return;
     document.getElementById('atoi-pill').textContent = X ? X.nom + ' · ' + X.pill : 'Agios · phrase 3 sur 5';
     var ph = document.getElementById('phrase'); ph.className = 'cop'; ph.textContent = X ? X.cop : 'Agioc A;anatoc';
-    phase.textContent = 'Prêt ?'; ring.style.setProperty('--r', 0); steps.forEach(function (s) { s.classList.remove('on'); });
+    trad(); phase.textContent = 'Prêt ?'; ring.style.setProperty('--r', 0); steps.forEach(function (s) { s.classList.remove('on'); });
     verdict.classList.remove('show'); msg.textContent = ''; go.style.display = ''; go.textContent = 'Commencer';
   }
   addEventListener('hashchange', prete); addEventListener('load', prete);
@@ -1037,22 +1240,24 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
 
   // ---------- État de la démo (gardé dans le téléphone, comme la vraie appli) ----------
   var KEY = 'studio-demo';
-  var D = { envoi: null, reply: null, teinte: 'vert', theme: 'light', size: 'm', tr: 'fr', speed: '1', hour: '21', repeat: false, offline: false, reminder: true, notifvalid: true, notifnew: true, present: false, agios: null,
+  var D = { envoi: null, reply: null, teinte: 'vert', theme: 'light', size: 'm', v: 2, tr: 'deux', speed: '1', hour: '21', repeat: false, offline: false, reminder: true, notifvalid: true, notifnew: true, present: false, agios: null,
     parcours: { title: 'Prêt pour Kiahk', weeks: 2, final: true, lock: true, notif: true, steps: [['Doxologie de Kiahk', 'o'], ['Shere ne Maria', 'p'], ['Tiparthenos', 'p'], ['Hos de Kiahk', 'c'], ['Aspasmos Adam', 'c']] } };
   var clone = function (o) { return JSON.parse(JSON.stringify(o)); };
-  var S; try { S = Object.assign(clone(D), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = clone(D); }
-  if (S.tr !== 'ar') S.tr = 'fr';
+  var S; 
+  function lire() {
+    var o; try { o = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { o = {}; }
+    if (o.v !== 2) { o.v = 2; o.tr = 'deux'; }   // avant : français ou arabe ; maintenant les deux par défaut
+    o.teinte = 'vert';                            // plus de choix de couleur dans l'appli
+    S = Object.assign(clone(D), o);
+  }
+  lire();
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   var $ = function (id) { return document.getElementById(id); };
   var root = document.documentElement, mq = matchMedia('(prefers-color-scheme: dark)');
   // Teintes : la liste vient de teintes.css (--teintes), le nom et la pastille de chaque bloc
   var Q = new URLSearchParams(location.search), FORCE = { teinte: Q.get('teinte'), theme: Q.get('theme') };
   var css = function (k) { return getComputedStyle(root).getPropertyValue(k).trim().replace(/^"|"$/g, ''); };
-  var TEINTES = css('--teintes').split(/\s+/).filter(Boolean).map(function (id) {
-    root.dataset.teinte = id; root.dataset.theme = 'light'; return { id: id, nom: css('--teinte-nom'), c: css('--brand') };
-  });
-  $('teintes').innerHTML = TEINTES.map(function (t) { return '<button data-v="' + t.id + '" style="--c:' + t.c + '" aria-label="' + t.nom + '" title="' + t.nom + '"></button>'; }).join('');
-  var orig = {}; ['agios-lbl', 'agios-cours-s', 'agios-cours-p', 'valid-msg'].forEach(function (id) { orig[id] = $(id).outerHTML; });
+  var orig = {}; ['agios-lbl', 'valid-msg'].forEach(function (id) { orig[id] = $(id).outerHTML; });
 
   var tt; function toast(m) { var t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(function () { t.classList.remove('show'); }, 2200); }
   var fmt = function (v) { return String(v).replace('.', ',') + '×'; };
@@ -1062,7 +1267,6 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
     var th = FORCE.theme || S.theme, dark = th === 'auto' ? mq.matches : th === 'dark';
     root.dataset.teinte = FORCE.teinte || S.teinte; root.dataset.theme = dark ? 'dark' : 'light';
     document.querySelector('meta[name=theme-color]').content = css('--bg');
-    $('teinte-nom').textContent = css('--teinte-nom');
     root.dataset.size = S.size; root.dataset.tr = S.tr; root.dataset.offline = S.offline ? '1' : '0';
     document.querySelectorAll('[data-set]').forEach(function (g) { g.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === String(S[g.dataset.set]))); }); });
     document.querySelectorAll('[data-set-sw]').forEach(function (w) { w.setAttribute('aria-checked', String(!!S[w.dataset.setSw])); });
@@ -1080,19 +1284,15 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
     countAppel();
 
     // Agios validé ou à retravailler par le serviteur
-    ['agios-lbl', 'agios-cours-s', 'agios-cours-p', 'valid-msg'].forEach(function (id) { var el = $(id); el.outerHTML = orig[id]; });
+    ['agios-lbl', 'valid-msg'].forEach(function (id) { var el = $(id); el.outerHTML = orig[id]; });
     var marc = $('stu-marc'); marc.classList.remove('ok', 'ko'); marc.querySelector('.res').textContent = '';
     var lv = $('lv-marc'); if (lv) lv.remove();
     if (S.agios === 'ok') {
       $('agios-lbl').outerHTML = '<small id="agios-lbl" class="pill g">Validé</small>';
-      $('agios-cours-s').textContent = 'Validé aujourd’hui par ton serviteur';
-      $('agios-cours-p').className = 'pill g'; $('agios-cours-p').textContent = 'Validé';
       $('valid-msg').innerHTML = '<b>' + tHTML('Agios') + '</b> validé aujourd’hui par le serviteur du cours de Saint Antoine. Bravo !';
       marc.classList.add('ok'); marc.querySelector('.res').textContent = 'Validé aujourd’hui. Marc voit « Validé » dans son appli.';
     } else if (S.agios === 'ko') {
       $('agios-lbl').outerHTML = '<small id="agios-lbl" class="pill r">À retravailler</small>';
-      $('agios-cours-s').textContent = 'Ton serviteur te le redemande samedi';
-      $('agios-cours-p').className = 'pill r'; $('agios-cours-p').textContent = 'À revoir';
       $('valid-msg').innerHTML = '<b>' + tHTML('Agios') + '</b> : ton serviteur te demande de le retravailler. Il revient dans ta séance du soir.';
       marc.classList.add('ko'); marc.querySelector('.res').textContent = 'À retravailler. Agios revient dans la séance du soir de Marc.';
     }
@@ -1110,8 +1310,7 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
       var k = g.dataset.set; S[k] = b.dataset.v; save(); render();
       if (k === 'speed') { toast('Les chants démarreront à ' + fmt(S.speed)); setSpeed(S.speed); }
       if (k === 'hour' && S.reminder) toast('Rappel déplacé à ' + S.hour + ' h');
-      if (k === 'teinte') toast('Couleur : ' + css('--teinte-nom'));
-      if (k === 'tr') toast(S.tr === 'ar' ? 'Traduction en arabe sous le copte' : 'Traduction en français sous le copte');
+      if (k === 'tr') toast({ deux: 'Français et arabe sous le copte', ar: 'Traduction en arabe sous le copte', fr: 'Traduction en français sous le copte' }[S.tr]);
     });
   });
   // Interrupteurs
@@ -1144,7 +1343,7 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
   $('sheet-bg').addEventListener('click', closeSheets);
   $('pw-save').addEventListener('click', function () { closeSheets(); toast('Mot de passe modifié'); });
   // Remise à zéro
-  $('reset-demo').addEventListener('click', function () { var keep = S.teinte; S = clone(D); S.teinte = keep; recState = 'idle'; draft = clone(S.parcours); save(); render(); setSpeed(S.speed); toast('Démo remise à zéro'); });
+  $('reset-demo').addEventListener('click', function () { S = clone(D); if (window.CATE) CATE.zero(); recState = 'idle'; draft = clone(S.parcours); save(); render(); setSpeed(S.speed); toast('Démo remise à zéro'); });
 
   // Présence : toucher la caméra simule le scan
   var cam = $('cam'), pres = $('s-present');
@@ -1338,7 +1537,7 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
     if (!p) { p = perByName('Chants annuels de la messe'); k = 'Toute l’année'; }
     return { p: p, k: k };
   }
-  function songRow(t, sub) { if (COP[t]) sub = phOf(t) + (sub ? ' · ' + sub : ''); var lec = { 'Genethlion': 'genethlion', 'Iparthenos / pijinmisi': 'pijinmisi' }[t]; return '<a class="press" href="' + (lec ? '#apprendre" data-lec="' + lec + '" data-de="periode' : '#chant') + '"><span><b>' + tHTML(t) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' + CHEV + '</a>'; }
+  function songRow(t, sub) { if (COP[t]) sub = phOf(t) + (sub ? ' · ' + sub : ''); var lec = { 'Genethlion': 'genethlion', 'Iparthenos / pijinmisi': 'pijinmisi' }[t]; return '<a class="press" href="' + (lec ? '#apprendre" data-lec="' + lec + '" data-de="periode' : t === 'Agios' ? '#chant' : '#fiche" data-fiche="' + esc(t)) + '"><span><b>' + tHTML(t) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' + CHEV + '</a>'; }
   function renderBiblio() {
     var m = periodeDuMoment(), total = B.periodes.reduce(function (a, p) { return a + p.chants.length; }, 0);
     $('lib-sub').textContent = 'La référence du diacre : ' + total + ' chants, classés selon les périodes de l’année.';
@@ -1368,49 +1567,6 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
     }).join('') || '<p class="empty-note">Aucun chant pour l’instant.</p>';
   }
   document.addEventListener('click', function (e) { var a = e.target.closest('[data-per]'); if (a) { curPer = a.dataset.per; renderPeriode(); } });
-
-  // ---------- Ce mois-ci (catéchisme du serviteur) et historique ----------
-  // Un chant par samedi de cours ; ceux des samedis à venir sont « prévus ».
-  var MOIS = [['Agios', 'Trisagion · Saint Dieu', 'Semaine sainte', 'agios'], ['Tiparthenos', 'La Vierge', 'Kiahk', 'nouveau'], ['Shere ne Maria', 'Salut à toi, Marie', 'Kiahk', 'nouveau'], ['Hos de Kiahk', 'Louange de Kiahk', 'Kiahk', 'nouveau']];
-  var HIST = [
-    [['Doxologia', 'Doxologie', 'Nayrouz'], ['Quatrain', 'Quatrain de Nayrouz', 'Nayrouz'], ['Fai etafenf', 'Voici celui qui s’est offert', 'Semaine sainte'], ['Taichori', 'L’encensoir d’or', 'Semaine sainte']],
-    [['Esmo epchois', 'Bénissez le Seigneur', 'Tasbeha générale'], ['Ten thenou', 'Levons-nous', 'Tasbeha générale'], ['Epouro', 'Roi de la paix', 'Chants annuels de la messe']],
-    [['Ekhristos anesti', 'Le Christ est ressuscité', 'Résurrection'], ['Omonoguenis', 'Fils unique', 'Semaine sainte'], ['Aripsalin', 'Chantez', 'Tasbeha générale'], ['O ouniatk', 'Ô bienheureux', 'Chants annuels de la messe']]
-  ];
-  var ST = { appris: ['g', 'Appris'], cours: ['y', 'En cours'], revoir: ['r', 'À revoir'], nouveau: ['b', 'Nouveau'], prevu: ['', 'Prévu'] };
-  function mname(off) { var d = SAL.now(); d = new Date(d.getFullYear(), d.getMonth() + off, 1); return cap(d.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })); }
-  function moisItems() {
-    var d = SAL.now(), x = new Date(d.getFullYear(), d.getMonth(), 1), out = [];
-    while (x.getMonth() === d.getMonth()) { if (x.getDay() === 6) out.push(new Date(x)); x.setDate(x.getDate() + 1); }
-    var today = new Date(d); today.setHours(23, 59, 0, 0);
-    return out.slice(0, MOIS.length).map(function (sat, i) {
-      var m = MOIS[i], past = sat <= today;
-      var st = !past ? 'prevu' : m[3] === 'agios' ? (S.agios === 'ok' ? 'appris' : S.agios === 'ko' ? 'revoir' : 'cours') : m[3];
-      return { m: m, d: sat, st: st, past: past };
-    });
-  }
-  function renderMois() {
-    var it = moisItems(), done = it.filter(function (x) { return x.past; }), appris = done.filter(function (x) { return x.st === 'appris'; }).length;
-    $('mois-k').textContent = mname(0).split(' ')[0];
-    $('mois-n').textContent = appris;
-    $('mois-sub2').textContent = 'appris sur ' + done.length + ' enseigné' + (done.length > 1 ? 's' : '') + ' au catéchisme';
-    $('mois-t').textContent = mname(0);
-    $('mois-sub').textContent = done.length ? appris + ' chant' + (appris > 1 ? 's' : '') + ' appris sur ' + done.length + ' enseigné' + (done.length > 1 ? 's' : '') + ' par ton serviteur ce mois-ci.' : 'Pas encore de cours ce mois-ci.';
-    $('mois-list').innerHTML = it.map(function (x) {
-      var s2 = ST[x.st];
-      return '<a class="press" href="#chant"' + (x.past ? '' : ' style="opacity:.6"') + '><span class="date"><b>' + x.d.getDate() + '</b>' + x.d.toLocaleDateString('fr-FR', { month: 'short' }) + '</span><span><b class="t">' + tHTML(x.m[0], true) + '</b><small>' + esc(x.m[1]) + ' · ' + esc(x.m[2]) + '</small></span>' + (s2[0] ? '<span class="pill ' + s2[0] + '">' + s2[1] + '</span>' : '<span class="k">' + s2[1] + '</span>') + '</a>';
-    }).join('');
-    $('hist-n').textContent = HIST.reduce(function (a, l) { return a + l.length; }, 0);
-  }
-  function renderHist() {
-    var raw = $('hist-q').value.trim(), q = fold(raw), out = '';
-    HIST.forEach(function (list, i) {
-      var rows = list.filter(function (c) { return !q || fold(c.join(' ')).indexOf(q) > -1; });
-      if (rows.length) out += '<div class="sec"><h2>' + mname(-(i + 1)) + '</h2><span>' + rows.length + ' chant' + (rows.length > 1 ? 's' : '') + '</span></div><div class="slist">' + rows.map(function (c) { return songRow(c[0], c[1] + ' · ' + c[2]); }).join('') + '</div>';
-    });
-    $('hist-list').innerHTML = out || '<p class="empty-note">Aucun chant appris ne correspond à « ' + esc(raw) + ' ».</p>';
-  }
-  $('hist-q').addEventListener('input', renderHist);
 
   // ---------- Lecteurs audio simulés (enregistrements, messages vocaux) ----------
   function wbars(n, seed) { var h = ''; for (var i = 0; i < n; i++) { seed = (seed * 9301 + 49297) % 233280; h += '<i style="--h:' + (20 + Math.round(seed / 233280 * 80)) + '%"></i>'; } return h; }
@@ -1541,15 +1697,20 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.4 system-ui, -
     $('kiahk-grp').textContent = 'Kiahk · ' + k.txt;
     $('kiahk-alert').textContent = k.txt === 'en ce moment' ? 'On est en Kiahk.' : 'Kiahk commence ' + k.txt + '.';
     if (S.present) $('present-when').textContent = 'Cours de Saint Antoine · aujourd’hui à ' + (S.presentAt || hm(SAL.now()));
-    renderBiblio(); renderPeriode(); renderMois(); renderHist(); renderEnvoi(); renderInbox(); renderPresences();
+    renderBiblio(); renderPeriode(); renderEnvoi(); renderInbox(); renderPresences(); if (window.CATE) CATE.render();
   }
 
+  window.STUDIO = { $: $, esc: esc, tHTML: tHTML, phOf: phOf, fold: fold, toast: toast, cap: cap, closeSheets: closeSheets, SAL: SAL, B: B, FR: FR, CHEV: CHEV, etat: function () { return S; } };
+  // L'autre lien, ouvert dans le même navigateur, voit tout de suite ce qui change
+  addEventListener('storage', function (e) { if (e.key === KEY && recState === 'idle') { lire(); render(); } });
   render(); setSpeed(S.speed); renderBuilder(); clock(); setInterval(clock, 20000);
   if (location.hash === '#present') pres.classList.toggle('done', S.present);
 })();
 </script>
+<script src="cate-donnees.js?v=1"></script>
+<script src="cate.js?v=1"></script>
 <script src="calage.js"></script>
-<script src="lecture.js"></script>
+<script src="lecture.js?v=2"></script>
 <script>
 /* Atelier de palettes (palettes.html) : la page qui affiche cette maquette peut y essayer une palette
    (les mêmes variables que teintes.css, en clair et en sombre) et changer d'écran. Sans atelier, rien ne change. */

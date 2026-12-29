@@ -645,7 +645,7 @@ function getV(id, name, fam) {
 const votes = id => (S.votes[id] || [0, 0]).reduce((a, b) => a + b, 0);
 
 let frames = [], screens = [];
-const LABELS = { connexion: 'Connexion', accueil: 'Séance', biblio: 'Bibliothèque', periode: 'Période', chants: 'En cours', chant: 'Atelier', atoi: 'À toi', envoi: 'Réciter à distance', mois: 'Ce mois-ci', historique: 'Historique', cours: 'Cours', present: 'Présence', moi: 'Moi', serv: 'Serviteur', appel: 'Appel', reciter: 'Réciter', tableau: 'Tableau', parcours: 'Parcours', psuivi: 'Suivi parcours', pcreer: 'Créer parcours' };
+const LABELS = { connexion: 'Connexion', accueil: 'Séance', biblio: 'Bibliothèque', periode: 'Période', chants: 'En cours', chant: 'Atelier', atoi: 'À toi', envoi: 'Réciter à distance', mois: 'Ce mois-ci', rites: 'Rites', rite: 'Un rite', fiche: 'Fiche chant', programme: 'Programme', pedit: 'Une semaine', pinfo: 'Point rite', apprendre: 'Apprendre', historique: 'Historique', cours: 'Cours', present: 'Présence', moi: 'Moi', serv: 'Serviteur', appel: 'Appel', reciter: 'Réciter', tableau: 'Tableau', parcours: 'Parcours', psuivi: 'Suivi parcours', pcreer: 'Créer parcours' };
 const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.6-4.5-9.5-9.3C1.1 7.7 3.3 4.2 6.9 4.2c2.1 0 3.6 1.1 5.1 3 1.5-1.9 3-3 5.1-3 3.6 0 5.8 3.5 4.4 7-1.9 4.8-9.5 9.3-9.5 9.3z"/></svg>';
 const SWK = ['brand', 'inv', 'night', 'go', 'sky', 'sun', 'rec', 'bg'];
 const SWN = ['marque', 'boutons foncés', 'connexion', 'réussi', 'oreille', 'paroles', 'présence', 'fond'];
